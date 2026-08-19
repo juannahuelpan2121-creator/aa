@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "0b0b63dbe2577febfe8a",
   "position": {
-    "x": 26,
-    "y": 168,
+    "x": 24,
+    "y": 178,
     "z": 3000,
-    "height": 178,
-    "width": 420,
+    "height": 186,
+    "width": 430,
     "tabOrder": 3000
   },
   "visual": {
@@ -393,7 +393,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% Neto total por Campus'"
+                  "Value": "'% Neto total por campus'"
                 }
               }
             },

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "a828662da056a6f369b8",
   "position": {
-    "x": 26,
-    "y": 514,
+    "x": 24,
+    "y": 518,
     "z": 3000,
-    "height": 150,
-    "width": 464,
+    "height": 138,
+    "width": 468,
     "tabOrder": 3000
   },
   "visual": {
@@ -420,7 +420,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Evolutivo % Neto Total'"
+                  "Value": "'Evolutivo del % Neto'"
                 }
               }
             },

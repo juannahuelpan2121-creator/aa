@@ -934,6 +934,369 @@ RETURN
 
 > **Por qué así.** La ficha resuelve sus cifras con las mismas medidas del panel, así el texto nunca queda desalineado respecto de los gráficos.
 
+#### `[Ficha Definiciones HTML]`
+
+```dax
+Ficha Definiciones HTML =
+-- Ayuda contextual del panel: responde qué mide el indicador y qué queda
+-- fuera, sin sacar al usuario del informe. Se abre desde el ícono de
+-- información del encabezado y se cierra con el fondo atenuado.
+VAR _categorias = [Nº Categorías]
+VAR _preguntas  = [Nº Preguntas]
+VAR _periodo    = [Periodo Seleccionado]
+
+VAR _fuente = "font-family:Arial,'Segoe UI',sans-serif;color:#1F2933;"
+VAR _h2     = "font-size:14px;font-weight:700;color:#112B42;margin:0 0 8px 0;"
+VAR _p      = "margin:0 0 18px 0;font-size:13px;line-height:1.5;color:#3C4753;"
+VAR _formula =
+    "display:inline-block;background:#F3F5F8;border-left:3px solid #C6B27F;" &
+    "padding:10px 16px;border-radius:0 6px 6px 0;font-family:Consolas,monospace;" &
+    "font-size:13px;color:#112B42;margin:0 0 18px 0;"
+VAR _celda = "padding:7px 12px;font-size:12px;border-bottom:1px solid #E5E7EB;"
+VAR _cab =
+    "padding:7px 12px;font-size:11px;font-weight:700;letter-spacing:.04em;" &
+    "text-transform:uppercase;color:#001E61;background:#EAF1FB;text-align:left;"
+
+VAR _filas =
+    CONCATENATEX (
+        SUMMARIZE (
+            encuesta,
+            encuesta[categoria],
+            encuesta[categoria_orden]
+        ),
+        "<tr><td style=""" & _celda & """>" & encuesta[categoria] &
+        "</td><td style=""" & _celda & "text-align:right;font-weight:700;"">" &
+        FORMAT ( CALCULATE ( [Nº Preguntas] ), "0" ) & "</td></tr>",
+        "",
+        encuesta[categoria_orden], ASC
+    )
+RETURN
+    "<div style=""" & _fuente &
+    "background:#FFFFFF;border-radius:10px;padding:26px 30px;height:100%;" &
+    "box-sizing:border-box;overflow:auto;"">" &
+
+    "<p style='margin:0 0 4px 0;font-size:11px;font-weight:700;letter-spacing:.14em;" &
+    "text-transform:uppercase;color:#C6B27F;'>Definiciones</p>" &
+    "<p style='margin:0 0 20px 0;font-size:20px;font-weight:700;color:#112B42;'>" &
+    "Cómo leer este panel</p>" &
+
+    "<p style=""" & _h2 & """>Qué mide el Neto</p>" &
+    "<div style=""" & _formula & """>Neto = ((5 + 4) &minus; (1 + 2)) / (1+2+3+4+5)</div>" &
+    "<p style=""" & _p & """>Promotores son las respuestas 4 y 5; detractores, las 1 y 2. " &
+    "Las respuestas <b>0, 6 y 7</b> quedan excluidas del indicador: corresponden a " &
+    "«no aplica» o «no sabe» y no expresan satisfacción.</p>" &
+
+    "<p style=""" & _h2 & """>Instrumento vigente</p>" &
+    "<p style=""" & _p & """>Periodo <b>" & _periodo & "</b> · " &
+    FORMAT ( _categorias, "0" ) & " categorías · " &
+    FORMAT ( _preguntas, "0" ) & " preguntas.</p>" &
+    "<table style='width:100%;border-collapse:collapse;margin:0 0 18px 0;'>" &
+    "<thead><tr><th style=""" & _cab & """>Categoría</th>" &
+    "<th style=""" & _cab & "text-align:right;"">Preguntas</th></tr></thead>" &
+    "<tbody>" & _filas & "</tbody></table>" &
+
+    "<p style=""" & _h2 & """>Tasa de respuesta</p>" &
+    "<p style=""" & _p & """>Encuestas efectivamente respondidas sobre el universo " &
+    "convocado. Un respondente contesta varias preguntas, por lo que el cálculo " &
+    "consolida por NRC antes de agregar.</p>" &
+
+    "<p style='margin:22px 0 0 0;font-size:12px;color:#6B7683;'>" &
+    "Reporte elaborado por la Dirección General de Planificación.</p>" &
+    "</div>"
+```
+
+### 08 Tarjetas HTML
+
+#### `[Card Neto HTML]`
+
+```dax
+Card Neto HTML =
+-- Resultado del periodo y variación en puntos frente al periodo anterior.
+VAR _izq  = [% Neto]
+VAR _der  = [% Neto Periodo Anterior]
+VAR _chip = [Δ Neto vs Periodo Anterior]
+VAR _hayComparacion =
+    NOT ISBLANK ( _izq ) && NOT ISBLANK ( _der ) && NOT ISBLANK ( _chip )
+
+-- Un guion largo comunica «sin dato» mejor que un cero.
+VAR _fIzq  = IF ( ISBLANK ( _izq ),  "—", FORMAT ( _izq,  "0.0 %" ) )
+VAR _fDer  = IF ( ISBLANK ( _der ),  "—", FORMAT ( _der,  "0.0 %" ) )
+VAR _fChip = IF ( ISBLANK ( _chip ), "—", FORMAT ( _chip, "+0.0;-0.0;0.0" ) & " pp" )
+
+-- Paleta de estado del chip (kit MODUSS).
+VAR _buenoFondo  = "#E1F9EE"
+VAR _buenoTinta  = "#007350"
+VAR _neutroFondo = "#EEF2F7"
+VAR _neutroTinta = "#112B42"
+VAR _maloFondo   = "#FFEAEA"
+VAR _maloTinta   = "#B00020"
+VAR _acento = "#C6B27F"
+-- Subir es bueno: verde por encima de cero, rojo por debajo.
+VAR _fondoChip =
+    SWITCH (
+        TRUE (),
+        NOT _hayComparacion, _neutroFondo,
+        _chip > 0, _buenoFondo,
+        _chip < 0, _maloFondo,
+        _neutroFondo
+    )
+VAR _tintaChip =
+    SWITCH (
+        TRUE (),
+        NOT _hayComparacion, _neutroTinta,
+        _chip > 0, _buenoTinta,
+        _chip < 0, _maloTinta,
+        _neutroTinta
+    )
+RETURN
+    "<style>html,body{margin:0!important;padding:0!important;width:100%;height:100%;overflow:hidden!important;}#_w{display:flex;flex-direction:column;width:100%;height:100vh;box-sizing:border-box;border-left:4px solid " & _acento & ";border-radius:9px 0 0 9px;padding:12px 18px 12px 20px;background:#FFFFFF;font-family:Arial,'Segoe UI',sans-serif;}#_h{flex:0 0 auto;padding:0;}#_t{font-size:13px;font-weight:700;line-height:1.2;color:#112B42;}#_s{margin-top:4px;font-size:11px;font-weight:400;line-height:1.2;color:#58616E;}#_v{flex:1;min-height:0;display:flex;justify-content:space-between;align-items:center;gap:10px;}.val{font-size:23px;font-weight:700;line-height:1.15;color:#112B42;white-space:nowrap;}.lab{font-size:12px;font-weight:400;line-height:1.35;color:#112B42;white-space:nowrap;}.chip{padding:4px 12px;border-radius:1000px;font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap;}</style>" &
+    "<div id='_w'><div id='_h'>" &
+    "<div id='_t'>Neto de la encuesta</div>" &
+    "<div id='_s'>Resultado del periodo y variación en puntos frente al periodo anterior.</div>" &
+    "</div><div id='_v'>" &
+    "<div style='flex:1;display:flex;flex-direction:column;gap:2px;'>" &
+    "<div class='val'>" & _fIzq & "</div><div class='lab'>Periodo actual</div></div>" &
+    "<div style='display:flex;flex-direction:column;align-items:center;gap:6px;'>" &
+    "<div class='chip' style='background:" & _fondoChip & ";color:" & _tintaChip & ";'>" &
+    _fChip & "</div><div class='lab'>Variación (pp)</div></div>" &
+    "<div style='flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:2px;'>" &
+    "<div class='val'>" & _fDer & "</div><div class='lab'>Periodo anterior</div></div>" &
+    "</div></div>"
+```
+
+#### `[Card Tasa Respuesta HTML]`
+
+```dax
+Card Tasa Respuesta HTML =
+-- Encuestas respondidas sobre el universo convocado en el periodo.
+VAR _izq  = [Encuestas Respondidas]
+VAR _der  = [Total Encuestas]
+VAR _chip = [% Tasa Respuesta]
+VAR _hayComparacion =
+    NOT ISBLANK ( _izq ) && NOT ISBLANK ( _der ) && NOT ISBLANK ( _chip )
+
+-- Un guion largo comunica «sin dato» mejor que un cero.
+VAR _fIzq  = IF ( ISBLANK ( _izq ),  "—", FORMAT ( _izq,  "#,0" ) )
+VAR _fDer  = IF ( ISBLANK ( _der ),  "—", FORMAT ( _der,  "#,0" ) )
+VAR _fChip = IF ( ISBLANK ( _chip ), "—", FORMAT ( _chip, "0.0 %" ) )
+
+-- Paleta de estado del chip (kit MODUSS).
+VAR _buenoFondo  = "#E1F9EE"
+VAR _buenoTinta  = "#007350"
+VAR _neutroFondo = "#EEF2F7"
+VAR _neutroTinta = "#112B42"
+VAR _maloFondo   = "#FFEAEA"
+VAR _maloTinta   = "#B00020"
+VAR _acento = "#112B42"
+-- Indicador informativo: el chip se mantiene neutro, porque una brecha
+-- alta o baja no es por sí misma buena ni mala.
+VAR _fondoChip = _neutroFondo
+VAR _tintaChip = _neutroTinta
+RETURN
+    "<style>html,body{margin:0!important;padding:0!important;width:100%;height:100%;overflow:hidden!important;}#_w{display:flex;flex-direction:column;width:100%;height:100vh;box-sizing:border-box;border-left:4px solid " & _acento & ";border-radius:9px 0 0 9px;padding:12px 18px 12px 20px;background:#FFFFFF;font-family:Arial,'Segoe UI',sans-serif;}#_h{flex:0 0 auto;padding:0;}#_t{font-size:13px;font-weight:700;line-height:1.2;color:#112B42;}#_s{margin-top:4px;font-size:11px;font-weight:400;line-height:1.2;color:#58616E;}#_v{flex:1;min-height:0;display:flex;justify-content:space-between;align-items:center;gap:10px;}.val{font-size:23px;font-weight:700;line-height:1.15;color:#112B42;white-space:nowrap;}.lab{font-size:12px;font-weight:400;line-height:1.35;color:#112B42;white-space:nowrap;}.chip{padding:4px 12px;border-radius:1000px;font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap;}</style>" &
+    "<div id='_w'><div id='_h'>" &
+    "<div id='_t'>Cobertura de la aplicación</div>" &
+    "<div id='_s'>Encuestas respondidas sobre el universo convocado en el periodo.</div>" &
+    "</div><div id='_v'>" &
+    "<div style='flex:1;display:flex;flex-direction:column;gap:2px;'>" &
+    "<div class='val'>" & _fIzq & "</div><div class='lab'>Respondidas</div></div>" &
+    "<div style='display:flex;flex-direction:column;align-items:center;gap:6px;'>" &
+    "<div class='chip' style='background:" & _fondoChip & ";color:" & _tintaChip & ";'>" &
+    _fChip & "</div><div class='lab'>Tasa de respuesta</div></div>" &
+    "<div style='flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:2px;'>" &
+    "<div class='val'>" & _fDer & "</div><div class='lab'>Enviadas</div></div>" &
+    "</div></div>"
+```
+
+#### `[Card Servicios HTML]`
+
+```dax
+Card Servicios HTML =
+-- Neto de las preguntas 1 a 13 comparado con el Neto de todo el instrumento.
+VAR _izq  = [% Neto Servicios]
+VAR _der  = [% Neto]
+VAR _chip = [% Neto Servicios] - [% Neto]
+VAR _hayComparacion =
+    NOT ISBLANK ( _izq ) && NOT ISBLANK ( _der ) && NOT ISBLANK ( _chip )
+
+-- Un guion largo comunica «sin dato» mejor que un cero.
+VAR _fIzq  = IF ( ISBLANK ( _izq ),  "—", FORMAT ( _izq,  "0.0 %" ) )
+VAR _fDer  = IF ( ISBLANK ( _der ),  "—", FORMAT ( _der,  "0.0 %" ) )
+VAR _fChip = IF ( ISBLANK ( _chip ), "—", FORMAT ( _chip, "+0.0;-0.0;0.0" ) & " pp" )
+
+-- Paleta de estado del chip (kit MODUSS).
+VAR _buenoFondo  = "#E1F9EE"
+VAR _buenoTinta  = "#007350"
+VAR _neutroFondo = "#EEF2F7"
+VAR _neutroTinta = "#112B42"
+VAR _maloFondo   = "#FFEAEA"
+VAR _maloTinta   = "#B00020"
+VAR _acento = "#8FA8BF"
+-- Subir es bueno: verde por encima de cero, rojo por debajo.
+VAR _fondoChip =
+    SWITCH (
+        TRUE (),
+        NOT _hayComparacion, _neutroFondo,
+        _chip > 0, _buenoFondo,
+        _chip < 0, _maloFondo,
+        _neutroFondo
+    )
+VAR _tintaChip =
+    SWITCH (
+        TRUE (),
+        NOT _hayComparacion, _neutroTinta,
+        _chip > 0, _buenoTinta,
+        _chip < 0, _maloTinta,
+        _neutroTinta
+    )
+RETURN
+    "<style>html,body{margin:0!important;padding:0!important;width:100%;height:100%;overflow:hidden!important;}#_w{display:flex;flex-direction:column;width:100%;height:100vh;box-sizing:border-box;border-left:4px solid " & _acento & ";border-radius:9px 0 0 9px;padding:12px 18px 12px 20px;background:#FFFFFF;font-family:Arial,'Segoe UI',sans-serif;}#_h{flex:0 0 auto;padding:0;}#_t{font-size:13px;font-weight:700;line-height:1.2;color:#112B42;}#_s{margin-top:4px;font-size:11px;font-weight:400;line-height:1.2;color:#58616E;}#_v{flex:1;min-height:0;display:flex;justify-content:space-between;align-items:center;gap:10px;}.val{font-size:23px;font-weight:700;line-height:1.15;color:#112B42;white-space:nowrap;}.lab{font-size:12px;font-weight:400;line-height:1.35;color:#112B42;white-space:nowrap;}.chip{padding:4px 12px;border-radius:1000px;font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap;}</style>" &
+    "<div id='_w'><div id='_h'>" &
+    "<div id='_t'>Servicios frente al total</div>" &
+    "<div id='_s'>Neto de las preguntas 1 a 13 comparado con el Neto de todo el instrumento.</div>" &
+    "</div><div id='_v'>" &
+    "<div style='flex:1;display:flex;flex-direction:column;gap:2px;'>" &
+    "<div class='val'>" & _fIzq & "</div><div class='lab'>Servicios (P1–13)</div></div>" &
+    "<div style='display:flex;flex-direction:column;align-items:center;gap:6px;'>" &
+    "<div class='chip' style='background:" & _fondoChip & ";color:" & _tintaChip & ";'>" &
+    _fChip & "</div><div class='lab'>Diferencia (pp)</div></div>" &
+    "<div style='flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:2px;'>" &
+    "<div class='val'>" & _fDer & "</div><div class='lab'>Neto total</div></div>" &
+    "</div></div>"
+```
+
+#### `[Card Satisfacción HTML]`
+
+```dax
+Card Satisfacción HTML =
+-- Preguntas 14 y 15 del instrumento, y la brecha entre ambas.
+VAR _izq  = [% Satisfacción General]
+VAR _der  = [% Recomendación]
+VAR _chip = [% Satisfacción General] - [% Recomendación]
+VAR _hayComparacion =
+    NOT ISBLANK ( _izq ) && NOT ISBLANK ( _der ) && NOT ISBLANK ( _chip )
+
+-- Un guion largo comunica «sin dato» mejor que un cero.
+VAR _fIzq  = IF ( ISBLANK ( _izq ),  "—", FORMAT ( _izq,  "0.0 %" ) )
+VAR _fDer  = IF ( ISBLANK ( _der ),  "—", FORMAT ( _der,  "0.0 %" ) )
+VAR _fChip = IF ( ISBLANK ( _chip ), "—", FORMAT ( _chip, "+0.0;-0.0;0.0" ) & " pp" )
+
+-- Paleta de estado del chip (kit MODUSS).
+VAR _buenoFondo  = "#E1F9EE"
+VAR _buenoTinta  = "#007350"
+VAR _neutroFondo = "#EEF2F7"
+VAR _neutroTinta = "#112B42"
+VAR _maloFondo   = "#FFEAEA"
+VAR _maloTinta   = "#B00020"
+VAR _acento = "#F0997A"
+-- Indicador informativo: el chip se mantiene neutro, porque una brecha
+-- alta o baja no es por sí misma buena ni mala.
+VAR _fondoChip = _neutroFondo
+VAR _tintaChip = _neutroTinta
+RETURN
+    "<style>html,body{margin:0!important;padding:0!important;width:100%;height:100%;overflow:hidden!important;}#_w{display:flex;flex-direction:column;width:100%;height:100vh;box-sizing:border-box;border-left:4px solid " & _acento & ";border-radius:9px 0 0 9px;padding:12px 18px 12px 20px;background:#FFFFFF;font-family:Arial,'Segoe UI',sans-serif;}#_h{flex:0 0 auto;padding:0;}#_t{font-size:13px;font-weight:700;line-height:1.2;color:#112B42;}#_s{margin-top:4px;font-size:11px;font-weight:400;line-height:1.2;color:#58616E;}#_v{flex:1;min-height:0;display:flex;justify-content:space-between;align-items:center;gap:10px;}.val{font-size:23px;font-weight:700;line-height:1.15;color:#112B42;white-space:nowrap;}.lab{font-size:12px;font-weight:400;line-height:1.35;color:#112B42;white-space:nowrap;}.chip{padding:4px 12px;border-radius:1000px;font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap;}</style>" &
+    "<div id='_w'><div id='_h'>" &
+    "<div id='_t'>Satisfacción y recomendación</div>" &
+    "<div id='_s'>Preguntas 14 y 15 del instrumento, y la brecha entre ambas.</div>" &
+    "</div><div id='_v'>" &
+    "<div style='flex:1;display:flex;flex-direction:column;gap:2px;'>" &
+    "<div class='val'>" & _fIzq & "</div><div class='lab'>Satisfacción general</div></div>" &
+    "<div style='display:flex;flex-direction:column;align-items:center;gap:6px;'>" &
+    "<div class='chip' style='background:" & _fondoChip & ";color:" & _tintaChip & ";'>" &
+    _fChip & "</div><div class='lab'>Brecha (pp)</div></div>" &
+    "<div style='flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:2px;'>" &
+    "<div class='val'>" & _fDer & "</div><div class='lab'>Recomendación</div></div>" &
+    "</div></div>"
+```
+
+#### `[Card Nuevos Antiguos HTML]`
+
+```dax
+Card Nuevos Antiguos HTML =
+-- Neto por segmento de estudiante y brecha en puntos porcentuales.
+VAR _izq  = [% Neto Nuevos]
+VAR _der  = [% Neto Antiguos]
+VAR _chip = [Brecha Nuevos vs Antiguos]
+VAR _hayComparacion =
+    NOT ISBLANK ( _izq ) && NOT ISBLANK ( _der ) && NOT ISBLANK ( _chip )
+
+-- Un guion largo comunica «sin dato» mejor que un cero.
+VAR _fIzq  = IF ( ISBLANK ( _izq ),  "—", FORMAT ( _izq,  "0.0 %" ) )
+VAR _fDer  = IF ( ISBLANK ( _der ),  "—", FORMAT ( _der,  "0.0 %" ) )
+VAR _fChip = IF ( ISBLANK ( _chip ), "—", FORMAT ( _chip, "+0.0;-0.0;0.0" ) & " pp" )
+
+-- Paleta de estado del chip (kit MODUSS).
+VAR _buenoFondo  = "#E1F9EE"
+VAR _buenoTinta  = "#007350"
+VAR _neutroFondo = "#EEF2F7"
+VAR _neutroTinta = "#112B42"
+VAR _maloFondo   = "#FFEAEA"
+VAR _maloTinta   = "#B00020"
+VAR _acento = "#C6B27F"
+-- Indicador informativo: el chip se mantiene neutro, porque una brecha
+-- alta o baja no es por sí misma buena ni mala.
+VAR _fondoChip = _neutroFondo
+VAR _tintaChip = _neutroTinta
+RETURN
+    "<style>html,body{margin:0!important;padding:0!important;width:100%;height:100%;overflow:hidden!important;}#_w{display:flex;flex-direction:column;width:100%;height:100vh;box-sizing:border-box;border-left:4px solid " & _acento & ";border-radius:9px 0 0 9px;padding:12px 18px 12px 20px;background:#FFFFFF;font-family:Arial,'Segoe UI',sans-serif;}#_h{flex:0 0 auto;padding:0;}#_t{font-size:13px;font-weight:700;line-height:1.2;color:#112B42;}#_s{margin-top:4px;font-size:11px;font-weight:400;line-height:1.2;color:#58616E;}#_v{flex:1;min-height:0;display:flex;justify-content:space-between;align-items:center;gap:10px;}.val{font-size:23px;font-weight:700;line-height:1.15;color:#112B42;white-space:nowrap;}.lab{font-size:12px;font-weight:400;line-height:1.35;color:#112B42;white-space:nowrap;}.chip{padding:4px 12px;border-radius:1000px;font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap;}</style>" &
+    "<div id='_w'><div id='_h'>" &
+    "<div id='_t'>Nuevos frente a antiguos</div>" &
+    "<div id='_s'>Neto por segmento de estudiante y brecha en puntos porcentuales.</div>" &
+    "</div><div id='_v'>" &
+    "<div style='flex:1;display:flex;flex-direction:column;gap:2px;'>" &
+    "<div class='val'>" & _fIzq & "</div><div class='lab'>Nuevos</div></div>" &
+    "<div style='display:flex;flex-direction:column;align-items:center;gap:6px;'>" &
+    "<div class='chip' style='background:" & _fondoChip & ";color:" & _tintaChip & ";'>" &
+    _fChip & "</div><div class='lab'>Brecha (pp)</div></div>" &
+    "<div style='flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:2px;'>" &
+    "<div class='val'>" & _fDer & "</div><div class='lab'>Antiguos</div></div>" &
+    "</div></div>"
+```
+
+#### `[Card Nivel HTML]`
+
+```dax
+Card Nivel HTML =
+-- Neto por modalidad de estudio y brecha en puntos porcentuales.
+VAR _izq  = [% Neto Pregrado]
+VAR _der  = [% Neto Advance]
+VAR _chip = [Brecha Nivel]
+VAR _hayComparacion =
+    NOT ISBLANK ( _izq ) && NOT ISBLANK ( _der ) && NOT ISBLANK ( _chip )
+
+-- Un guion largo comunica «sin dato» mejor que un cero.
+VAR _fIzq  = IF ( ISBLANK ( _izq ),  "—", FORMAT ( _izq,  "0.0 %" ) )
+VAR _fDer  = IF ( ISBLANK ( _der ),  "—", FORMAT ( _der,  "0.0 %" ) )
+VAR _fChip = IF ( ISBLANK ( _chip ), "—", FORMAT ( _chip, "+0.0;-0.0;0.0" ) & " pp" )
+
+-- Paleta de estado del chip (kit MODUSS).
+VAR _buenoFondo  = "#E1F9EE"
+VAR _buenoTinta  = "#007350"
+VAR _neutroFondo = "#EEF2F7"
+VAR _neutroTinta = "#112B42"
+VAR _maloFondo   = "#FFEAEA"
+VAR _maloTinta   = "#B00020"
+VAR _acento = "#112B42"
+-- Indicador informativo: el chip se mantiene neutro, porque una brecha
+-- alta o baja no es por sí misma buena ni mala.
+VAR _fondoChip = _neutroFondo
+VAR _tintaChip = _neutroTinta
+RETURN
+    "<style>html,body{margin:0!important;padding:0!important;width:100%;height:100%;overflow:hidden!important;}#_w{display:flex;flex-direction:column;width:100%;height:100vh;box-sizing:border-box;border-left:4px solid " & _acento & ";border-radius:9px 0 0 9px;padding:12px 18px 12px 20px;background:#FFFFFF;font-family:Arial,'Segoe UI',sans-serif;}#_h{flex:0 0 auto;padding:0;}#_t{font-size:13px;font-weight:700;line-height:1.2;color:#112B42;}#_s{margin-top:4px;font-size:11px;font-weight:400;line-height:1.2;color:#58616E;}#_v{flex:1;min-height:0;display:flex;justify-content:space-between;align-items:center;gap:10px;}.val{font-size:23px;font-weight:700;line-height:1.15;color:#112B42;white-space:nowrap;}.lab{font-size:12px;font-weight:400;line-height:1.35;color:#112B42;white-space:nowrap;}.chip{padding:4px 12px;border-radius:1000px;font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap;}</style>" &
+    "<div id='_w'><div id='_h'>" &
+    "<div id='_t'>Presencial frente a Advance</div>" &
+    "<div id='_s'>Neto por modalidad de estudio y brecha en puntos porcentuales.</div>" &
+    "</div><div id='_v'>" &
+    "<div style='flex:1;display:flex;flex-direction:column;gap:2px;'>" &
+    "<div class='val'>" & _fIzq & "</div><div class='lab'>Presencial</div></div>" &
+    "<div style='display:flex;flex-direction:column;align-items:center;gap:6px;'>" &
+    "<div class='chip' style='background:" & _fondoChip & ";color:" & _tintaChip & ";'>" &
+    _fChip & "</div><div class='lab'>Brecha (pp)</div></div>" &
+    "<div style='flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:2px;'>" &
+    "<div class='val'>" & _fDer & "</div><div class='lab'>Advance</div></div>" &
+    "</div></div>"
+```
+
 ## 3. Tabla desconectada `dim_segmento`
 
 El anillo «Segmentación de satisfacción» necesita un eje categórico, y las tres

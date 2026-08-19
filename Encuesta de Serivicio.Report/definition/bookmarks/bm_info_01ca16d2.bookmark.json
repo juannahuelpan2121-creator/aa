@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Neto Carrera · INFO",
+  "name": "bm_info_01ca16d2",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "g_filtros_01ca16d2",
+      "g_menu_01ca16d2",
+      "g_info_01ca16d2",
+      "b4b9fa721237bc9c426a",
+      "12697af187d8f46cba4d",
+      "02959011fb098778a97a",
+      "1035d1a7c948e26c3a4a",
+      "74c18c6280a039454a33",
+      "f146a422447419902bbd",
+      "2007d0f9fc3289cb9586",
+      "a7c94b902fb01ca98562",
+      "f87f0032994f2c33b4a4",
+      "00814c516d162f5d4f92",
+      "6e341e671d9145422b09",
+      "4ac7d07108c721c28e50",
+      "4afb80131dd49b62682d",
+      "3955b11d90f71e57d3b2",
+      "5e0208a5f789d7f77e70",
+      "d70c771fcce4369e7d69",
+      "4914289afdf5e4cafdf3",
+      "cc402a9922263b7f16bf"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "01ca16d23ac2f13295d0",
+    "sections": {
+      "01ca16d23ac2f13295d0": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "g_filtros_01ca16d2": {
+            "isHidden": true
+          },
+          "g_menu_01ca16d2": {
+            "isHidden": true
+          },
+          "g_info_01ca16d2": {
+            "isHidden": false
+          }
+        }
+      }
+    },
+    "objects": {}
+  }
+}

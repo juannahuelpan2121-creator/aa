@@ -1,0 +1,110 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "bm_off_4bead4ba"
+    },
+    {
+      "name": "bm_filtros_4bead4ba"
+    },
+    {
+      "name": "bm_menu_4bead4ba"
+    },
+    {
+      "name": "bm_off_c1a90668"
+    },
+    {
+      "name": "bm_filtros_c1a90668"
+    },
+    {
+      "name": "bm_menu_c1a90668"
+    },
+    {
+      "name": "bm_info_c1a90668"
+    },
+    {
+      "name": "bm_off_936ccab5"
+    },
+    {
+      "name": "bm_filtros_936ccab5"
+    },
+    {
+      "name": "bm_menu_936ccab5"
+    },
+    {
+      "name": "bm_info_936ccab5"
+    },
+    {
+      "name": "bm_off_025d456b"
+    },
+    {
+      "name": "bm_filtros_025d456b"
+    },
+    {
+      "name": "bm_menu_025d456b"
+    },
+    {
+      "name": "bm_info_025d456b"
+    },
+    {
+      "name": "bm_off_cd00f6cd"
+    },
+    {
+      "name": "bm_filtros_cd00f6cd"
+    },
+    {
+      "name": "bm_menu_cd00f6cd"
+    },
+    {
+      "name": "bm_info_cd00f6cd"
+    },
+    {
+      "name": "bm_off_fc34b930"
+    },
+    {
+      "name": "bm_filtros_fc34b930"
+    },
+    {
+      "name": "bm_menu_fc34b930"
+    },
+    {
+      "name": "bm_info_fc34b930"
+    },
+    {
+      "name": "bm_off_01ca16d2"
+    },
+    {
+      "name": "bm_filtros_01ca16d2"
+    },
+    {
+      "name": "bm_menu_01ca16d2"
+    },
+    {
+      "name": "bm_info_01ca16d2"
+    },
+    {
+      "name": "bm_off_2735d775"
+    },
+    {
+      "name": "bm_filtros_2735d775"
+    },
+    {
+      "name": "bm_menu_2735d775"
+    },
+    {
+      "name": "bm_info_2735d775"
+    },
+    {
+      "name": "bm_off_3aab702c"
+    },
+    {
+      "name": "bm_filtros_3aab702c"
+    },
+    {
+      "name": "bm_menu_3aab702c"
+    },
+    {
+      "name": "bm_info_3aab702c"
+    }
+  ]
+}

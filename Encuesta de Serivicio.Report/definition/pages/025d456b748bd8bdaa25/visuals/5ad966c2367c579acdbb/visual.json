@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "5ad966c2367c579acdbb",
   "position": {
-    "x": 26,
-    "y": 436,
+    "x": 24,
+    "y": 496,
     "z": 3000,
-    "height": 220,
-    "width": 1228,
+    "height": 160,
+    "width": 1232,
     "tabOrder": 3000
   },
   "visual": {
@@ -77,8 +77,8 @@
                 }
               },
               "queryRef": "_Medidas Encuesta.% Satisfacción General",
-              "nativeQueryRef": "% Neto Satisfacción General",
-              "displayName": "% Neto Satisfacción General"
+              "nativeQueryRef": "% Satisfacción General",
+              "displayName": "% Satisfacción General"
             },
             {
               "field": {
@@ -92,8 +92,8 @@
                 }
               },
               "queryRef": "_Medidas Encuesta.% Recomendación",
-              "nativeQueryRef": "% Neto Recomendación",
-              "displayName": "% Neto Recomendación"
+              "nativeQueryRef": "% Recomendación",
+              "displayName": "% Recomendación"
             }
           ]
         }
@@ -513,7 +513,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% Neto por Campus'"
+                  "Value": "'Apertura del % Neto por campus'"
                 }
               }
             },

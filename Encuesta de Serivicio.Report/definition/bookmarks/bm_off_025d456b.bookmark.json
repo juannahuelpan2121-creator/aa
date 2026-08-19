@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Apertura % Neto · OFF",
+  "name": "bm_off_025d456b",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "g_filtros_025d456b",
+      "g_menu_025d456b",
+      "g_info_025d456b",
+      "7f79456d42215717aad8",
+      "d62a69a8cfd8cf2f86b6",
+      "798c347500f4e1fb8e6c",
+      "330ce7d3aa5a24e9fdc6",
+      "6f71eae710a529711a49",
+      "8016905553324eda8b35",
+      "5a815c0d28fb4a471159",
+      "57f427d196b2ba1f8625",
+      "585728f874f795105d8e",
+      "aa4ab391d5f722da1a18",
+      "dbb3908ffa33dc432fc8",
+      "dc89447649a1326fd331",
+      "2fe323b58d061b866091",
+      "4da09f83765f6057c5eb",
+      "785a3bc16eb258071676",
+      "fc67c9da54105d48e11f",
+      "598a1d1aafbd31382a61",
+      "520b850b9cd8eb7f2264",
+      "645edf0a0611cad9731c",
+      "0821d51932b60a4e688f"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "025d456b748bd8bdaa25",
+    "sections": {
+      "025d456b748bd8bdaa25": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "g_filtros_025d456b": {
+            "isHidden": true
+          },
+          "g_menu_025d456b": {
+            "isHidden": true
+          },
+          "g_info_025d456b": {
+            "isHidden": true
+          }
+        }
+      }
+    },
+    "objects": {}
+  }
+}

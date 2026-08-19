@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "d52803aa929c6dc3b133",
   "position": {
-    "x": 742,
-    "y": 168,
+    "x": 736,
+    "y": 310,
     "z": 3000,
-    "height": 496,
-    "width": 512,
+    "height": 346,
+    "width": 520,
     "tabOrder": 3000
   },
   "visual": {
@@ -410,7 +410,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Carreras por % Neto'"
+                  "Value": "'Carreras ordenadas por % Neto'"
                 }
               }
             },

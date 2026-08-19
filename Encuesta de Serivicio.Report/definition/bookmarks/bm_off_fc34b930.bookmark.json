@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Neto Evolutivo-Preguntas · OFF",
+  "name": "bm_off_fc34b930",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "g_filtros_fc34b930",
+      "g_menu_fc34b930",
+      "g_info_fc34b930",
+      "8f8c8f5a0c0104cbe90e",
+      "751ca0c21e6fdca2e878",
+      "248b32ad3d16962ffd94",
+      "272fa611f414f3e544f2",
+      "4a37889902e4d1056fb9",
+      "0137be2b1011c0ca1738",
+      "f4b60a318330115add75",
+      "2ca6da29be9df79a5474",
+      "61d4f4fc37d86a5689d6",
+      "31c50f91c0b5771b4e1b",
+      "0f7b6e11c52e416fa7b6",
+      "ad7453fdea74a4a1d45d",
+      "2d82bdffcaebd942cf2c",
+      "a527902e3df5f99e757b",
+      "a92f023f1041245fd3e2",
+      "d447a8487116c5ad2b6f",
+      "cd5a1ee99e788169b16f",
+      "b2adc23780d1b219484e"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "fc34b930ef0bc235c6d4",
+    "sections": {
+      "fc34b930ef0bc235c6d4": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "g_filtros_fc34b930": {
+            "isHidden": true
+          },
+          "g_menu_fc34b930": {
+            "isHidden": true
+          },
+          "g_info_fc34b930": {
+            "isHidden": true
+          }
+        }
+      }
+    },
+    "objects": {}
+  }
+}

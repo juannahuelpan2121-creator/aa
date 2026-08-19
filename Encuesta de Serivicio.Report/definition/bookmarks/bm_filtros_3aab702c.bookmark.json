@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Comparativo Nuevos_Antiguos · FILTROS",
+  "name": "bm_filtros_3aab702c",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "g_filtros_3aab702c",
+      "g_menu_3aab702c",
+      "g_info_3aab702c",
+      "ae465a3296da61125c2d",
+      "727a052d503eb105e4d2",
+      "2ce827cba234b0e83eb4",
+      "5ecf6a34c51090d6baa3",
+      "f856ce557218df84d66c",
+      "c925d76a90d5ca300901",
+      "75ce568b4fc66ba315d9",
+      "3b3baa6e9116683b33dd",
+      "e025e90a916bb6993191",
+      "cb53bb2b9c35c4b493e9",
+      "5556b9bc602cc7d3b776",
+      "1a272978aa3ce2ffb375",
+      "abc45deb639a5f736b78",
+      "3508c424d3fdbbc4b598",
+      "1bc885ec8347e980546a",
+      "31c7b6716241434dc754",
+      "3b66e6bbc40a111d603e",
+      "b276151f2a55654330f8"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "3aab702c9b712ac2bd0e",
+    "sections": {
+      "3aab702c9b712ac2bd0e": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "g_filtros_3aab702c": {
+            "isHidden": false
+          },
+          "g_menu_3aab702c": {
+            "isHidden": true
+          },
+          "g_info_3aab702c": {
+            "isHidden": true
+          }
+        }
+      }
+    },
+    "objects": {}
+  }
+}

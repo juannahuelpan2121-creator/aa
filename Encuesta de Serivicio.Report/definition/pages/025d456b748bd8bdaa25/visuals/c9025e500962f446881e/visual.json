@@ -5,7 +5,7 @@
     "x": 26,
     "y": 660,
     "z": 9500,
-    "height": 52,
+    "height": 48,
     "width": 1228,
     "tabOrder": 9500
   },
@@ -22,7 +22,7 @@
                     "value": "Nota: ",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#1F2933",
+                      "color": "#5B6672",
                       "fontFamily": "Arial",
                       "fontWeight": "bold"
                     }
@@ -31,7 +31,7 @@
                     "value": "El Neto de la encuesta se calcula con la siguiente fórmula (5+4)-(1+2)/1+2+3+4+5. Las respuestas 0, 6 y 7 son excluidas del indicador.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#1F2933",
+                      "color": "#5B6672",
                       "fontFamily": "Arial"
                     }
                   }
@@ -41,10 +41,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Neto Servicios se refiere al neto calculado de las preguntas de la 1 a la pregunta 13.",
+                    "value": "Neto Servicios corresponde al Neto de las preguntas 1 a 13.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#1F2933",
+                      "color": "#5B6672",
                       "fontFamily": "Arial"
                     }
                   }
@@ -57,6 +57,19 @@
       ]
     },
     "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "background": [
         {
           "properties": {
@@ -83,7 +96,7 @@
           }
         }
       ],
-      "visualHeader": [
+      "title": [
         {
           "properties": {
             "show": {

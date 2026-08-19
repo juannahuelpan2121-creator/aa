@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "2e3ba59555625cb7f6f1",
+  "position": {
+    "x": 26,
+    "y": 660,
+    "z": 9500,
+    "height": 30,
+    "width": 1228,
+    "tabOrder": 9500
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Nota: ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#5B6672",
+                      "fontFamily": "Arial",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "El Neto de la encuesta se calcula con la siguiente fórmula (5+4)-(1+2)/1+2+3+4+5. Las respuestas 0, 6 y 7 son excluidas del indicador.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#5B6672",
+                      "fontFamily": "Arial"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

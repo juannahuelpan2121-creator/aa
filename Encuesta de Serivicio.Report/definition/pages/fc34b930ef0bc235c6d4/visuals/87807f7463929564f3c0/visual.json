@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "87807f7463929564f3c0",
   "position": {
-    "x": 800,
-    "y": 436,
+    "x": 796,
+    "y": 496,
     "z": 3000,
-    "height": 228,
-    "width": 454,
+    "height": 160,
+    "width": 460,
     "tabOrder": 3000
   },
   "visual": {
@@ -47,8 +47,8 @@
                 }
               },
               "queryRef": "_Medidas Encuesta.Δ Neto vs Periodo Anterior",
-              "nativeQueryRef": "Δ vs periodo anterior",
-              "displayName": "Δ vs periodo anterior"
+              "nativeQueryRef": "Δ pp",
+              "displayName": "Δ pp"
             }
           ]
         }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "1af8d2dbbefb3307a7c0",
   "position": {
-    "x": 26,
-    "y": 294,
+    "x": 24,
+    "y": 308,
     "z": 3000,
-    "height": 212,
-    "width": 464,
+    "height": 196,
+    "width": 468,
     "tabOrder": 3000
   },
   "visual": {
@@ -47,8 +47,8 @@
                 }
               },
               "queryRef": "_Medidas Encuesta.% Segmentación Satisfacción",
-              "nativeQueryRef": "Segmentación",
-              "displayName": "Segmentación"
+              "nativeQueryRef": "Participación",
+              "displayName": "Participación"
             }
           ]
         }

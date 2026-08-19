@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "8d9a5e575c2b2c199280",
   "position": {
-    "x": 26,
-    "y": 168,
+    "x": 24,
+    "y": 178,
     "z": 3000,
-    "height": 496,
-    "width": 704,
+    "height": 478,
+    "width": 700,
     "tabOrder": 3000
   },
   "visual": {
@@ -78,8 +78,8 @@
                 }
               },
               "queryRef": "_Medidas Encuesta.% Neto Servicios",
-              "nativeQueryRef": "% Neto Servicios",
-              "displayName": "% Neto Servicios"
+              "nativeQueryRef": "Servicios",
+              "displayName": "Servicios"
             },
             {
               "field": {
@@ -93,8 +93,8 @@
                 }
               },
               "queryRef": "_Medidas Encuesta.% Satisfacción General",
-              "nativeQueryRef": "% Satisfacción",
-              "displayName": "% Satisfacción"
+              "nativeQueryRef": "Satisfacción",
+              "displayName": "Satisfacción"
             },
             {
               "field": {
@@ -108,8 +108,8 @@
                 }
               },
               "queryRef": "_Medidas Encuesta.% Recomendación",
-              "nativeQueryRef": "% Recomendación",
-              "displayName": "% Recomendación"
+              "nativeQueryRef": "Recomendación",
+              "displayName": "Recomendación"
             },
             {
               "field": {
@@ -123,8 +123,8 @@
                 }
               },
               "queryRef": "_Medidas Encuesta.% Tasa Respuesta",
-              "nativeQueryRef": "Tasa Respuesta",
-              "displayName": "Tasa Respuesta"
+              "nativeQueryRef": "Tasa resp.",
+              "displayName": "Tasa resp."
             }
           ]
         }
@@ -523,7 +523,67 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Neto por facultad y carrera'"
+                }
+              }
+            },
+            "heading": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Normal'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#112B42'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Arial'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

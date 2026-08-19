@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Metodología · MENU",
+  "name": "bm_menu_4bead4ba",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "g_filtros_4bead4ba",
+      "g_menu_4bead4ba",
+      "f41150a5bf82e29d8c1c",
+      "4b3513db1996aad55164",
+      "19fcd7eaf2a8858d8e92",
+      "e7e70fce3975780b2cc4",
+      "a049873363f8694bb625",
+      "f827d7bd83950dd8ab7c",
+      "08743d5f8c600914d1db",
+      "beb6ee12c6a08222a549",
+      "b7f732d8624c17ea38f3",
+      "151efeb296dd6702a20f",
+      "c1ab4282d5cc63078ee8",
+      "9bce1e38bb90ab7bde3e"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "4bead4ba861ed699565e",
+    "sections": {
+      "4bead4ba861ed699565e": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "g_filtros_4bead4ba": {
+            "isHidden": true
+          },
+          "g_menu_4bead4ba": {
+            "isHidden": false
+          }
+        }
+      }
+    },
+    "objects": {}
+  }
+}

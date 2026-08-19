@@ -21,11 +21,12 @@ se entrega sin datos importados: hay que configurar las credenciales del DSN
 
 ## Qué contiene
 
-- **34 medidas DAX** en la tabla dedicada `_Medidas Encuesta`, organizadas en
-  siete carpetas de visualización.
+- **41 medidas DAX** en la tabla dedicada `_Medidas Encuesta`, organizadas en
+  ocho carpetas de visualización, incluidas seis tarjetas KPI en HTML.
 - **7 columnas calculadas** sobre `encuesta` que dan eje a los visuales por
   pregunta y categoría.
-- **9 páginas** sobre una retícula común de 1280 × 720.
+- **9 páginas** sobre una retícula común de 1280 × 720, con paneles laterales
+  de **Filtros**, **Menu** e **Info** accionados por marcador (35 marcadores).
 - Tema `encuesta_servicio_uss.json` con la paleta institucional.
 
 El indicador troncal es el **Neto**: `(5+4) - (1+2)` sobre las notas 1 a 5.
