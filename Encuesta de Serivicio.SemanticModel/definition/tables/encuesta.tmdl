@@ -301,6 +301,145 @@ table encuesta
 
 		annotation SummarizationSetBy = Automatic
 
+
+	column nro_pregunta =
+			-- Nº correlativo de la pregunta dentro del instrumento (1..16).
+			-- 'secuencia' viene de svbtesd_sdef_seq_num; se normaliza por si el
+			-- correlativo del origen arranca en 0.
+			VAR _seqMin =
+			    CALCULATE ( MIN ( encuesta[secuencia] ), ALL ( encuesta ) )
+			VAR _offset = IF ( _seqMin = 0, 1, 0 )
+			RETURN
+			    encuesta[secuencia] + _offset
+		dataType: int64
+		formatString: 0
+		lineageTag: d8cb450c-7905-4336-bac4-bec2f44821d6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column pregunta_corta =
+			-- Etiqueta corta de cada pregunta, tal como se rotula en el panel.
+			SWITCH (
+			    encuesta[nro_pregunta],
+			    1, "1. Baños limpios",
+			    2, "2. Salas limpias",
+			    3, "3. Espacios alimentación limpia/suficiente",
+			    4, "4. Espacios comunes adecuados",
+			    5, "5. Campus seguro",
+			    6, "6. Equipamiento en salas",
+			    7, "7. Equipamiento en labs/talleres",
+			    8, "8. Acceso a director carrera",
+			    9, "9. Acceso a secretario carrera",
+			    10, "10. Respuesta Registros Académicos",
+			    11, "11. Wifi adecuado",
+			    12, "12. Web actualizada",
+			    13, "13. Plataformas estables",
+			    14, "14. Satisfacción general",
+			    15, "15. Recomendación",
+			    16, "16. Orgullo",
+			    "Otra pregunta"
+			)
+		dataType: string
+		lineageTag: d7d770be-f1d0-44d2-b227-9fbf10890b6d
+		summarizeBy: none
+		sortByColumn: nro_pregunta
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria_orden =
+			-- Orden de la categoría (1..5) para ejes y matrices.
+			SWITCH (
+			    TRUE (),
+			    encuesta[nro_pregunta] >= 1
+			        && encuesta[nro_pregunta] <= 5, 1,
+			    encuesta[nro_pregunta] >= 6
+			        && encuesta[nro_pregunta] <= 7, 2,
+			    encuesta[nro_pregunta] >= 8
+			        && encuesta[nro_pregunta] <= 10, 3,
+			    encuesta[nro_pregunta] >= 11
+			        && encuesta[nro_pregunta] <= 13, 4,
+			    encuesta[nro_pregunta] >= 14
+			        && encuesta[nro_pregunta] <= 16, 5,
+			    6
+			)
+		dataType: int64
+		formatString: 0
+		lineageTag: 86e37a84-e164-4658-a40c-ec460fe40778
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria =
+			-- Categoría del instrumento a la que pertenece la pregunta.
+			SWITCH (
+			    TRUE (),
+			    encuesta[nro_pregunta] >= 1
+			        && encuesta[nro_pregunta] <= 5, "1.Servicios Generales",
+			    encuesta[nro_pregunta] >= 6
+			        && encuesta[nro_pregunta] <= 7, "2.Infraestructura Académica",
+			    encuesta[nro_pregunta] >= 8
+			        && encuesta[nro_pregunta] <= 10, "3.Gestión estudiantil y apoyo académico",
+			    encuesta[nro_pregunta] >= 11
+			        && encuesta[nro_pregunta] <= 13, "4.Plataformas e Internet",
+			    encuesta[nro_pregunta] >= 14
+			        && encuesta[nro_pregunta] <= 16, "5.Satisfacción USS",
+			    "6.Sin categoría"
+			)
+		dataType: string
+		lineageTag: d5d8a829-0cd1-4110-906f-90c57e70d7e6
+		summarizeBy: none
+		sortByColumn: categoria_orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_pregunta_servicio =
+			-- 1 para las preguntas 1..13 (bloque de servicios); 0 para 14..16
+			-- (satisfacción, recomendación y orgullo). Sostiene el '% Neto Servicios'.
+			IF ( encuesta[nro_pregunta] <= 13, 1, 0 )
+		dataType: int64
+		formatString: 0
+		lineageTag: ff597c29-d766-4a29-b52a-8f6b36f5d4d5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column segmento_alumno =
+			-- Segmenta 'Nuevos' vs 'Antiguos' a partir del nombre del instrumento
+			-- aplicado en Banner. Si la institución rotula el corte con otro texto,
+			-- basta ajustar los literales de búsqueda de esta columna.
+			VAR _nombre = UPPER ( COALESCE ( encuesta[nombre_encuesta], "" ) )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        CONTAINSSTRING ( _nombre, "NUEVO" ), "Nuevos",
+			        CONTAINSSTRING ( _nombre, "ANTIGU" ), "Antiguos",
+			        CONTAINSSTRING ( _nombre, "CONTINU" ), "Antiguos",
+			        "Antiguos"
+			    )
+		dataType: string
+		lineageTag: 5fda6860-1f78-4968-aac8-b3af03e68927
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column modalidad =
+			-- Modalidad declarada del estudiante. El instrumento presencial es el
+			-- que responden PREGRADO y los niveles no Advance/Online.
+			VAR _nivel = UPPER ( COALESCE ( encuesta[nivel], "" ) )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        CONTAINSSTRING ( _nivel, "ONLINE" ), "Online",
+			        CONTAINSSTRING ( _nivel, "ADVANCE" ), "Advance",
+			        "Presencial"
+			    )
+		dataType: string
+		lineageTag: 26a7d697-2dfb-4a72-9b68-372575daf0dd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition encuesta = m
 		mode: import
 		queryGroup: Dimensiones

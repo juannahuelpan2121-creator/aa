@@ -13,11 +13,11 @@ table 'Medidas Carga Real'
 			            VAR chip_style = "display:inline-flex;align-items:center;min-width:0;max-width:190px;padding:2px 8px;border-radius:999px;background:#EAF1FB;color:#001E61;font-family:Arial,Segoe UI,sans-serif;font-size:11px;line-height:20px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;"
 			            VAR facultad_full = IF(ISFILTERED(dim_facultad[sap_facultad]), CONCATENATEX(VALUES(dim_facultad[sap_facultad]), dim_facultad[sap_facultad], ", ", dim_facultad[sap_facultad]), "Todos")
 			            VAR facultad_display = IF(LEN(facultad_full) > max_len_texto, LEFT(facultad_full, max_len_texto) & "…", facultad_full)
-			            VAR ciudad_full = IF(ISFILTERED(encuesta[CAMPUS]), CONCATENATEX(VALUES(encuesta[CAMPUS]), encuesta[CAMPUS], ", ", encuesta[CAMPUS]), "Todos")
+			            VAR ciudad_full = IF(ISFILTERED(dim_campus[campus]), CONCATENATEX(VALUES(dim_campus[campus]), dim_campus[campus], ", ", dim_campus[campus]), "Todos")
 			            VAR ciudad_display = IF(LEN(ciudad_full) > max_len_texto, LEFT(ciudad_full, max_len_texto) & "…", ciudad_full)
-			            VAR carrera_agrupada_full = IF(ISFILTERED(encuesta[CARRERA]), CONCATENATEX(VALUES(encuesta[CARRERA]), encuesta[CARRERA], ", ", encuesta[CARRERA]), "Todos")
+			            VAR carrera_agrupada_full = IF(ISFILTERED(dim_carrera[banner_carrera]), CONCATENATEX(VALUES(dim_carrera[banner_carrera]), dim_carrera[banner_carrera], ", ", dim_carrera[banner_carrera]), "Todos")
 			            VAR carrera_agrupada_display = IF(LEN(carrera_agrupada_full) > max_len_texto, LEFT(carrera_agrupada_full, max_len_texto) & "…", carrera_agrupada_full)
-			            VAR carrera_full = IF(ISFILTERED(encuesta[CARRERA]), CONCATENATEX(VALUES(encuesta[CARRERA]), encuesta[CARRERA], ", ", encuesta[CARRERA]), "Todos")
+			            VAR carrera_full = IF(ISFILTERED(dim_carrera[banner_carrera]), CONCATENATEX(VALUES(dim_carrera[banner_carrera]), dim_carrera[banner_carrera], ", ", dim_carrera[banner_carrera]), "Todos")
 			            VAR carrera_display = IF(LEN(carrera_full) > max_len_texto, LEFT(carrera_full, max_len_texto) & "…", carrera_full)
 			            VAR chip_facultad = "<span style='" & chip_style & "' title='" & facultad_full & "'>Facultad: <b>" & facultad_display & "</b></span>"
 			            VAR chip_ciudad = "<span style='" & chip_style & "' title='" & ciudad_full & "'>Campus: <b>" & ciudad_display & "</b></span>"
@@ -26,7 +26,7 @@ table 'Medidas Carga Real'
 			            VAR chip_geo = chip_ciudad
 			            VAR nivel_full = IF(ISFILTERED(dim_carrera[nivel_academico]), CONCATENATEX(VALUES(dim_carrera[nivel_academico]), dim_carrera[nivel_academico], ", "), "Todos")
 			            VAR nivel_display = IF(LEN(nivel_full) > max_len_texto, LEFT(nivel_full, max_len_texto) & "…", nivel_full)
-			            VAR anio_full = IF(ISFILTERED(encuesta[PERIODO]), CONCATENATEX(VALUES(encuesta[PERIODO]), encuesta[PERIODO], ", "), "Todos")
+			            VAR anio_full = IF(ISFILTERED(encuesta[periodo]), CONCATENATEX(VALUES(encuesta[periodo]), encuesta[periodo], ", "), "Todos")
 			            VAR anio_display = IF(LEN(anio_full) > max_len_texto, LEFT(anio_full, max_len_texto) & "…", anio_full)
 			            VAR chip_nivel = "<span style='" & chip_style & "' title='" & nivel_full & "'>Nivel académico: <b>" & nivel_display & "</b></span>"
 			            VAR chip_anio = "<span style='" & chip_style & "' title='" & anio_full & "'>Periodo: <b>" & anio_display & "</b></span>"
@@ -184,21 +184,12 @@ table 'Medidas Carga Real'
 			```
 		lineageTag: f4053397-72a6-4745-89d2-2649b7e745c6
 
-	measure HORAS_FINALES = SUM(encuesta[HORAS_FINALES])
-		formatString: 0
-		lineageTag: bd84ab8e-52bd-4292-aa92-bff94d007002
 
-	measure HORAS_PROGRAMADAS = SUM(encuesta[HORAS_PROGRAMADAS])
-		formatString: 0
-		lineageTag: 2b6ee000-5bcb-486d-8cd7-cf54b6076504
 
-	measure INCRITOS = SUM(encuesta[INSCRITOS])
+	measure INCRITOS = SUM(encuesta[inscritos])
 		formatString: 0
 		lineageTag: 3655f3c5-342d-4e13-ae10-14a2f070206a
 
-	measure VACANTES = SUM(encuesta[VACANTES])
-		formatString: 0
-		lineageTag: d5f4feb1-e5fb-4a64-8d05-c99e2a08e6f6
 
 	measure 'Guía Exportar Datos HTML' =
 			

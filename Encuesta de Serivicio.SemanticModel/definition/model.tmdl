@@ -40,7 +40,7 @@ queryGroup RLS
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["dim_nivelacademico","dim_carrera","dim_facultad","dim_campus","AnioOperacion","FechaInicio","FechaFin","query_dim_carrera","query_dim_facultad","query_dim_campus","query_dim_carrera_generica","query_map_sies_banner_codigo","query_empleabilidad_sies_nacional","query_empleabilidad_sies_universidades","mapping_facultad","raw_usuarios","usuarios","rls_usuario_campus","rls_usuario_carrera","rls_usuario_facultad","rls_usuario_nivel_academico","query_encuesta","encuesta","Medidas Carga Real"]
+annotation PBI_QueryOrder = ["dim_nivelacademico","dim_carrera","dim_facultad","dim_campus","AnioOperacion","FechaInicio","FechaFin","query_dim_carrera","query_dim_facultad","query_dim_campus","query_dim_carrera_generica","query_map_sies_banner_codigo","query_empleabilidad_sies_nacional","query_empleabilidad_sies_universidades","mapping_facultad","raw_usuarios","usuarios","rls_usuario_campus","rls_usuario_carrera","rls_usuario_facultad","rls_usuario_nivel_academico","query_encuesta","encuesta","Medidas Carga Real","_Medidas Encuesta"]
 
 annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode","TMDL-Extension","MCP-PBIModeling"]
 
@@ -49,6 +49,7 @@ ref table dim_carrera
 ref table dim_facultad
 ref table encuesta
 ref table 'Medidas Carga Real'
+ref table '_Medidas Encuesta'
 ref table dim_campus
 ref table usuarios
 ref table rls_usuario_campus

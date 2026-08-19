@@ -1,0 +1,641 @@
+table '_Medidas Encuesta'
+	lineageTag: 95d1bc02-3f5c-4f82-ab67-3d6b422acb6e
+
+	/// Nº de respuestas con nota 4 o 5.
+	measure 'Votos Promotores' =
+			-- Respuestas 4 y 5 de la escala. La consulta origen ya entrega el par
+			-- pre-agregado en 'votos_4_y_5', evitando sumar dos columnas por fila.
+			SUM ( encuesta[votos_4_y_5] )
+		formatString: #,0
+		lineageTag: aa32e965-6505-4725-97c6-f83413c86dd3
+		displayFolder: 01 Bases
+
+	/// Nº de respuestas con nota 1 o 2.
+	measure 'Votos Detractores' =
+			-- Respuestas 1 y 2 de la escala.
+			SUM ( encuesta[votos_1_y_2] )
+		formatString: #,0
+		lineageTag: 1fa535c6-ac25-45fc-a64b-0de5c158d9c7
+		displayFolder: 01 Bases
+
+	/// Nº de respuestas con nota 3.
+	measure 'Votos Neutros' =
+			-- Respuesta 3: el punto medio de la escala.
+			SUM ( encuesta[votos_nota_3] )
+		formatString: #,0
+		lineageTag: f85571f2-eb66-48f2-9a98-78014ed784ef
+		displayFolder: 01 Bases
+
+	/// Respuestas con nota 1 a 5 (excluye 0, 6 y 7).
+	measure 'Base Respuestas Válidas' =
+			-- Denominador del Neto: notas 1+2+3+4+5.
+			-- Se arma sumando los tres bloques ya calculados en vez de volver a
+			-- recorrer la tabla, de modo que el motor reutiliza el mismo escaneo.
+			VAR _promotores  = [Votos Promotores]
+			VAR _detractores = [Votos Detractores]
+			VAR _neutros     = [Votos Neutros]
+			RETURN
+			    _promotores + _detractores + _neutros
+		formatString: #,0
+		lineageTag: 6ad27094-6938-46d7-91fa-27d2f3cca0b9
+		displayFolder: 01 Bases
+
+	/// Respuestas 0, 6 y 7 excluidas del Neto.
+	measure 'Respuestas Excluidas' =
+			-- Notas 0, 6 y 7: quedan fuera del indicador por definición metodológica.
+			-- Se expone como medida para poder auditar cuánto se está descartando.
+			VAR _cero  = SUM ( encuesta[votos_nota_0] )
+			VAR _seis  = SUM ( encuesta[votos_nota_6] )
+			VAR _siete = SUM ( encuesta[votos_nota_7] )
+			RETURN
+			    _cero + _seis + _siete
+		formatString: #,0
+		lineageTag: 79e0e1f2-903c-4703-9396-5e24b40cbe6b
+		displayFolder: 01 Bases
+
+	/// Participación de notas 4 y 5 sobre la base válida.
+	measure '% Promotores' =
+			VAR _base = [Base Respuestas Válidas]
+			RETURN
+			    DIVIDE ( [Votos Promotores], _base )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 923652cc-b495-4f51-8ede-c49cbf5b42fd
+		displayFolder: 02 Neto
+
+	/// Participación de notas 1 y 2 sobre la base válida.
+	measure '% Detractores' =
+			VAR _base = [Base Respuestas Válidas]
+			RETURN
+			    DIVIDE ( [Votos Detractores], _base )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b566e30b-d89b-4dec-9d81-ac2df103540d
+		displayFolder: 02 Neto
+
+	/// Participación de la nota 3 sobre la base válida.
+	measure '% Neutros' =
+			VAR _base = [Base Respuestas Válidas]
+			RETURN
+			    DIVIDE ( [Votos Neutros], _base )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: de9a5ae0-5196-42f0-884b-4167fc8a1dc7
+		displayFolder: 02 Neto
+
+	/// Neto de la encuesta: (4+5)-(1+2) sobre notas 1 a 5.
+	measure '% Neto' =
+			-- Indicador troncal del panel:
+			--     ( votos 5 + votos 4 ) - ( votos 1 + votos 2 )
+			--     -------------------------------------------
+			--            votos 1 + 2 + 3 + 4 + 5
+			-- Equivale a [% Promotores] - [% Detractores]. Se resuelve con una única
+			-- división para no arrastrar dos veces el error de redondeo.
+			VAR _promotores  = [Votos Promotores]
+			VAR _detractores = [Votos Detractores]
+			VAR _base        = [Base Respuestas Válidas]
+			RETURN
+			    DIVIDE ( _promotores - _detractores, _base )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a2da73ca-325d-4a90-945d-abe8c01f8f33
+		displayFolder: 02 Neto
+
+	/// Neto de las preguntas 1 a 13.
+	measure '% Neto Servicios' =
+			-- Neto acotado al bloque de servicios (preguntas 1 a 13); deja fuera
+			-- satisfacción, recomendación y orgullo, que se leen por separado.
+			-- KEEPFILTERS conserva cualquier filtro de pregunta que traiga el visual.
+			CALCULATE (
+			    [% Neto],
+			    KEEPFILTERS ( encuesta[es_pregunta_servicio] = 1 )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a8bbf0d7-9598-4c42-a77d-6dd0c166f82c
+		displayFolder: 02 Neto
+
+	/// Neto de la pregunta 14 (satisfacción general).
+	measure '% Satisfacción General' =
+			-- Pregunta 14 del instrumento.
+			CALCULATE (
+			    [% Neto],
+			    KEEPFILTERS ( encuesta[nro_pregunta] = 14 )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8b92e099-ebee-4e9f-9e71-0f4e38be9389
+		displayFolder: 02 Neto
+
+	/// Neto de la pregunta 15 (recomendación).
+	measure '% Recomendación' =
+			-- Pregunta 15 del instrumento.
+			CALCULATE (
+			    [% Neto],
+			    KEEPFILTERS ( encuesta[nro_pregunta] = 15 )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f76aa6f8-ff72-48d8-8c51-6cc5d4ad5790
+		displayFolder: 02 Neto
+
+	/// Neto de la pregunta 16 (orgullo).
+	measure '% Orgullo' =
+			-- Pregunta 16 del instrumento.
+			CALCULATE (
+			    [% Neto],
+			    KEEPFILTERS ( encuesta[nro_pregunta] = 16 )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c92361d1-ddad-411a-94f5-db372faa59d7
+		displayFolder: 02 Neto
+
+	/// Encuestas enviadas (inscritos del NRC).
+	measure 'Total Encuestas' =
+			-- Universo convocado. 'inscritos' se repite en cada fila del NRC (una por
+			-- pregunta y docente), así que se colapsa a periodo × NRC antes de sumar.
+			VAR _porNrc =
+			    ADDCOLUMNS (
+			        SUMMARIZE ( encuesta, encuesta[periodo], encuesta[nrc] ),
+			        "@inscritos", CALCULATE ( MAX ( encuesta[inscritos] ) )
+			    )
+			RETURN
+			    SUMX ( _porNrc, [@inscritos] )
+		formatString: #,0
+		lineageTag: c106d329-4272-4962-8299-8d10bbbc0e73
+		displayFolder: 03 Tasa de respuesta
+
+	/// Encuestas efectivamente respondidas.
+	measure 'Encuestas Respondidas' =
+			-- Un respondente contesta varias preguntas, por lo que sumar
+			-- 'total_respuestas' multiplicaría por el nº de preguntas. Se consolida en
+			-- dos pasos: primero respuestas por pregunta (sumando docentes del mismo
+			-- NRC) y luego el máximo entre preguntas, que es el nº de personas que
+			-- efectivamente abrió la encuesta.
+			VAR _porPregunta =
+			    ADDCOLUMNS (
+			        SUMMARIZE (
+			            encuesta,
+			            encuesta[periodo],
+			            encuesta[nrc],
+			            encuesta[nro_pregunta]
+			        ),
+			        "@respuestas", CALCULATE ( SUM ( encuesta[total_respuestas] ) )
+			    )
+			VAR _porNrc =
+			    GROUPBY (
+			        _porPregunta,
+			        encuesta[periodo],
+			        encuesta[nrc],
+			        "@respondidas", MAXX ( CURRENTGROUP (), [@respuestas] )
+			    )
+			RETURN
+			    SUMX ( _porNrc, [@respondidas] )
+		formatString: #,0
+		lineageTag: a42674c4-77ca-4669-92e1-7da2ab2b0be1
+		displayFolder: 03 Tasa de respuesta
+
+	/// Respondidas / enviadas.
+	measure '% Tasa Respuesta' =
+			VAR _enviadas   = [Total Encuestas]
+			VAR _respondidas = [Encuestas Respondidas]
+			RETURN
+			    DIVIDE ( _respondidas, _enviadas )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b531c1d5-b38a-4571-841f-35f447d9f5ae
+		displayFolder: 03 Tasa de respuesta
+
+	/// Neto del periodo inmediatamente anterior.
+	measure '% Neto Periodo Anterior' =
+			-- El periodo es texto de ancho fijo (AAAANN), por lo que el orden
+			-- lexicográfico coincide con el cronológico y basta un MAXX acotado.
+			VAR _periodoActual = MAX ( encuesta[periodo] )
+			VAR _periodos =
+			    CALCULATETABLE (
+			        VALUES ( encuesta[periodo] ),
+			        REMOVEFILTERS ( encuesta[periodo] )
+			    )
+			VAR _periodoPrevio =
+			    MAXX (
+			        FILTER ( _periodos, encuesta[periodo] < _periodoActual ),
+			        encuesta[periodo]
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _periodoPrevio ),
+			        CALCULATE (
+			            [% Neto],
+			            REMOVEFILTERS ( encuesta[periodo] ),
+			            encuesta[periodo] = _periodoPrevio
+			        )
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a840690b-bc91-425a-bd40-e6644ecd2d1b
+		displayFolder: 04 Comparativos
+
+	/// Variación en puntos frente al periodo previo.
+	measure 'Δ Neto vs Periodo Anterior' =
+			VAR _actual   = [% Neto]
+			VAR _anterior = [% Neto Periodo Anterior]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _anterior ),
+			        _actual - _anterior
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 9f145a07-471e-4fa2-94d5-5146b27f42e3
+		displayFolder: 04 Comparativos
+
+	/// Neto del segmento de estudiantes nuevos.
+	measure '% Neto Nuevos' =
+			CALCULATE (
+			    [% Neto],
+			    KEEPFILTERS ( encuesta[segmento_alumno] = "Nuevos" )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 0b34470a-ccc0-4e54-8a23-6091c192c5da
+		displayFolder: 04 Comparativos
+
+	/// Neto del segmento de estudiantes antiguos.
+	measure '% Neto Antiguos' =
+			CALCULATE (
+			    [% Neto],
+			    KEEPFILTERS ( encuesta[segmento_alumno] = "Antiguos" )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ed0fb236-e64d-44f0-9390-ca9939fd2fb0
+		displayFolder: 04 Comparativos
+
+	/// Diferencia en puntos entre nuevos y antiguos.
+	measure 'Brecha Nuevos vs Antiguos' =
+			VAR _nuevos   = [% Neto Nuevos]
+			VAR _antiguos = [% Neto Antiguos]
+			RETURN
+			    IF (
+			        NOT ( ISBLANK ( _nuevos ) || ISBLANK ( _antiguos ) ),
+			        _nuevos - _antiguos
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bcc58ac5-74bc-4174-8758-759018397102
+		displayFolder: 04 Comparativos
+
+	/// Neto de la modalidad presencial (pregrado diurno).
+	measure '% Neto Pregrado' =
+			CALCULATE (
+			    [% Neto],
+			    KEEPFILTERS ( encuesta[modalidad] = "Presencial" )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 48acba44-154a-4968-8c64-27e5f4d4aa36
+		displayFolder: 04 Comparativos
+
+	/// Neto de la modalidad Advance.
+	measure '% Neto Advance' =
+			CALCULATE (
+			    [% Neto],
+			    KEEPFILTERS ( encuesta[modalidad] = "Advance" )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f1a1157b-eaa3-4241-b104-ebe477bc2f89
+		displayFolder: 04 Comparativos
+
+	/// Diferencia en puntos entre presencial y Advance.
+	measure 'Brecha Nivel' =
+			VAR _pregrado = [% Neto Pregrado]
+			VAR _advance  = [% Neto Advance]
+			RETURN
+			    IF (
+			        NOT ( ISBLANK ( _pregrado ) || ISBLANK ( _advance ) ),
+			        _pregrado - _advance
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a02a27e5-fd48-462b-afed-9e156261f02c
+		displayFolder: 04 Comparativos
+
+	/// Preguntas distintas del instrumento.
+	measure 'Nº Preguntas' =
+			DISTINCTCOUNT ( encuesta[nro_pregunta] )
+		formatString: 0
+		lineageTag: 6d20789d-da92-4e68-975a-47fa8bdb979d
+		displayFolder: 05 Metodología
+
+	/// Categorías distintas del instrumento.
+	measure 'Nº Categorías' =
+			DISTINCTCOUNT ( encuesta[categoria] )
+		formatString: 0
+		lineageTag: aaeef556-3731-45a1-baab-9485607dcf1d
+		displayFolder: 05 Metodología
+
+	/// Periodo activo como texto.
+	measure 'Periodo Seleccionado' =
+			-- Rótulo del periodo activo; 'Todas' cuando no hay selección puntual.
+			VAR _periodos = VALUES ( encuesta[periodo] )
+			VAR _cuantos  = COUNTROWS ( _periodos )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        _cuantos = 1, CONCATENATEX ( _periodos, encuesta[periodo] ),
+			        _cuantos > 1, "Todas",
+			        "Sin datos"
+			    )
+		lineageTag: 960fb2c6-2fa9-4405-9fbe-16e3b9d5fc6b
+		displayFolder: 05 Metodología
+
+	/// Modalidad activa como texto.
+	measure 'Modalidad Seleccionada' =
+			VAR _modalidades = VALUES ( encuesta[modalidad] )
+			VAR _cuantas     = COUNTROWS ( _modalidades )
+			RETURN
+			    IF (
+			        _cuantas = 1,
+			        CONCATENATEX ( _modalidades, encuesta[modalidad] ),
+			        "Todas"
+			    )
+		lineageTag: c34fc7cc-417e-4b44-9937-ea11d9634366
+		displayFolder: 05 Metodología
+
+	/// Color de celda según la brecha contra el Neto de la fila.
+	measure 'Color Neto vs Total Fila' =
+			-- Devuelve el color de fondo de cada celda de la matriz Campus × Pregunta.
+			-- El punto de comparación es el Neto de la misma fila (pregunta o
+			-- categoría) considerando todos los campus, de modo que el verde y el rojo
+			-- señalan desempeño relativo y no un umbral fijo.
+			VAR _celda = [% Neto]
+			VAR _referencia =
+			    CALCULATE (
+			        [% Neto],
+			        REMOVEFILTERS ( dim_campus ),
+			        REMOVEFILTERS ( encuesta[cod_campus] )
+			    )
+			VAR _brecha = _celda - _referencia
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _celda ), BLANK (),
+			        _brecha >= 0.08, "#A8D5A2",
+			        _brecha >= 0.02, "#D6EAD3",
+			        _brecha <= -0.08, "#F3A9A9",
+			        _brecha <= -0.02, "#FBDCDC",
+			        "#FFFFFF"
+			    )
+		lineageTag: e7abce3d-d18d-4d42-8e15-1ae7c4cb6bfd
+		displayFolder: 06 Formato condicional
+
+	/// Color según tramos absolutos de Neto.
+	measure 'Color Semáforo Neto' =
+			-- Semáforo absoluto para tarjetas y barras sueltas.
+			VAR _neto = [% Neto]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _neto ), BLANK (),
+			        _neto >= 0.5, "#2E7D5B",
+			        _neto >= 0.3, "#CFB47C",
+			        _neto >= 0, "#E08A5B",
+			        "#C0504D"
+			    )
+		lineageTag: 3cd03b50-0994-4553-83cf-b2dc0cf92853
+		displayFolder: 06 Formato condicional
+
+	/// Chips de contexto para la barra de filtros.
+	measure 'Encabezado Encuesta HTML' =
+			-- Encabezado editorial + chips de filtros, sobre la misma retícula y el
+			-- mismo vocabulario CSS que trae el kit en 'Encabezado_Carga_Real'.
+			-- Cada chip refleja el estado real del slicer y muestra 'Todas' cuando no
+			-- hay selección, según pide la guía de diseño.
+			VAR _maxLargo   = 22
+			VAR _estiloChip =
+			    "display:inline-flex;align-items:center;min-width:0;max-width:190px;" &
+			    "padding:2px 10px;border-radius:999px;background:#EAF1FB;color:#001E61;" &
+			    "font-family:Arial,'Segoe UI',sans-serif;font-size:11px;line-height:20px;" &
+			    "margin:0 5px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" &
+			    "box-sizing:border-box;"
+
+			-- Un solo patrón para leer cualquier slicer: valor completo para el
+			-- tooltip y valor recortado para el chip visible.
+			VAR _periodoFull =
+			    IF (
+			        ISFILTERED ( encuesta[periodo] ),
+			        CONCATENATEX ( VALUES ( encuesta[periodo] ), encuesta[periodo], ", " ),
+			        "Todas"
+			    )
+			VAR _campusFull =
+			    IF (
+			        ISFILTERED ( dim_campus[campus] ),
+			        CONCATENATEX ( VALUES ( dim_campus[campus] ), dim_campus[campus], ", " ),
+			        "Todas"
+			    )
+			VAR _facultadFull =
+			    IF (
+			        ISFILTERED ( dim_facultad[sap_facultad] ),
+			        CONCATENATEX ( VALUES ( dim_facultad[sap_facultad] ), dim_facultad[sap_facultad], ", " ),
+			        "Todas"
+			    )
+			VAR _carreraFull =
+			    IF (
+			        ISFILTERED ( dim_carrera[banner_carrera] ),
+			        CONCATENATEX ( VALUES ( dim_carrera[banner_carrera] ), dim_carrera[banner_carrera], ", " ),
+			        "Todas"
+			    )
+			VAR _nivelFull =
+			    IF (
+			        ISFILTERED ( dim_carrera[nivel_academico] ),
+			        CONCATENATEX ( VALUES ( dim_carrera[nivel_academico] ), dim_carrera[nivel_academico], ", " ),
+			        "Todas"
+			    )
+			VAR _chips =
+			    UNION (
+			        ROW ( "orden", 1, "etiqueta", "Nivel académico", "valor", _nivelFull ),
+			        ROW ( "orden", 2, "etiqueta", "Periodo",         "valor", _periodoFull ),
+			        ROW ( "orden", 3, "etiqueta", "Campus",          "valor", _campusFull ),
+			        ROW ( "orden", 4, "etiqueta", "Facultad",        "valor", _facultadFull ),
+			        ROW ( "orden", 5, "etiqueta", "Carrera",         "valor", _carreraFull )
+			    )
+			VAR _chipsHtml =
+			    CONCATENATEX (
+			        _chips,
+			        VAR _valor = [valor]
+			        VAR _corto =
+			            IF ( LEN ( _valor ) > _maxLargo, LEFT ( _valor, _maxLargo ) & "…", _valor )
+			        RETURN
+			            "<span style='" & _estiloChip & "' title='" & [etiqueta] & ": " & _valor & "'>" &
+			            [etiqueta] & ": <b>" & _corto & "</b></span>",
+			        "",
+			        [orden], ASC
+			    )
+			RETURN
+			    "<div style=""font-family:Arial,'Segoe UI',sans-serif;padding:6px 2px 0 2px;"">" &
+			    "<div style='display:flex;flex-wrap:wrap;align-items:center;'>" & _chipsHtml & "</div>" &
+			    "</div>"
+		lineageTag: 0b4ecafa-7707-4508-bae4-5d1074c0c9a9
+		displayFolder: 07 Interfaz HTML
+
+	/// Radar SVG del Neto por categoría.
+	measure 'Radar % Neto Categoría' =
+			-- Radar de 5 vértices dibujado en SVG y entregado al visual HTML Content,
+			-- porque Power BI no trae un radar nativo y el kit ya declara ese visual.
+			-- Todas las coordenadas se emiten como enteros: FORMAT hereda la cultura
+			-- es-ES del modelo y un decimal saldría con coma, rompiendo el SVG.
+			VAR _cx = 250
+			VAR _cy = 210
+			VAR _r  = 132
+
+			VAR _categorias =
+			    ADDCOLUMNS (
+			        SUMMARIZE ( encuesta, encuesta[categoria], encuesta[categoria_orden] ),
+			        "@neto", [% Neto]
+			    )
+			VAR _n = COUNTROWS ( _categorias )
+
+			-- Escala redondeada al múltiplo de 20% superior, con piso de 20%.
+			VAR _pico   = MAXX ( _categorias, ABS ( [@neto] ) )
+			VAR _escala = MAX ( 0.2, CEILING ( _pico * 5, 1 ) / 5 )
+
+			VAR _vertices =
+			    ADDCOLUMNS (
+			        _categorias,
+			        "@angulo", ( [categoria_orden] - 1 ) * 2 * PI () / _n - PI () / 2,
+			        "@radio", DIVIDE ( [@neto], _escala ) * _r
+			    )
+
+			-- Malla de fondo: 4 anillos concéntricos con la forma del polígono.
+			VAR _malla =
+			    CONCATENATEX (
+			        GENERATESERIES ( 1, 4 ),
+			        VAR _factor = [Value] / 4
+			        RETURN
+			            "<polygon points='" &
+			            CONCATENATEX (
+			                _vertices,
+			                FORMAT ( ROUND ( _cx + _r * _factor * COS ( [@angulo] ), 0 ), "0" ) & "," &
+			                FORMAT ( ROUND ( _cy + _r * _factor * SIN ( [@angulo] ), 0 ), "0" ),
+			                " ",
+			                [categoria_orden], ASC
+			            ) & "' fill='none' stroke='#E4E8EF' stroke-width='1'/>",
+			        ""
+			    )
+
+			-- Ejes radiales desde el centro a cada vértice.
+			VAR _ejes =
+			    CONCATENATEX (
+			        _vertices,
+			        "<line x1='" & FORMAT ( _cx, "0" ) & "' y1='" & FORMAT ( _cy, "0" ) &
+			        "' x2='" & FORMAT ( ROUND ( _cx + _r * COS ( [@angulo] ), 0 ), "0" ) &
+			        "' y2='" & FORMAT ( ROUND ( _cy + _r * SIN ( [@angulo] ), 0 ), "0" ) &
+			        "' stroke='#E4E8EF' stroke-width='1'/>",
+			        ""
+			    )
+
+			-- Serie: polígono relleno con el Neto de cada categoría.
+			VAR _serie =
+			    CONCATENATEX (
+			        _vertices,
+			        FORMAT ( ROUND ( _cx + [@radio] * COS ( [@angulo] ), 0 ), "0" ) & "," &
+			        FORMAT ( ROUND ( _cy + [@radio] * SIN ( [@angulo] ), 0 ), "0" ),
+			        " ",
+			        [categoria_orden], ASC
+			    )
+
+			-- Marcas de valor sobre cada vértice.
+			VAR _valores =
+			    CONCATENATEX (
+			        _vertices,
+			        VAR _px = ROUND ( _cx + ( [@radio] + 16 ) * COS ( [@angulo] ), 0 )
+			        VAR _py = ROUND ( _cy + ( [@radio] + 16 ) * SIN ( [@angulo] ), 0 ) + 4
+			        RETURN
+			            "<text x='" & FORMAT ( _px, "0" ) & "' y='" & FORMAT ( _py, "0" ) &
+			            "' text-anchor='middle' font-family=""Arial,'Segoe UI',sans-serif"" " &
+			            "font-size='11' font-weight='600' fill='#112B42'>" &
+			            FORMAT ( [@neto] * 100, "0" ) & "%</text>",
+			        ""
+			    )
+
+			-- Rótulos de categoría, alineados según el cuadrante del vértice.
+			VAR _etiquetas =
+			    CONCATENATEX (
+			        _vertices,
+			        VAR _ex = ROUND ( _cx + ( _r + 34 ) * COS ( [@angulo] ), 0 )
+			        VAR _ey = ROUND ( _cy + ( _r + 34 ) * SIN ( [@angulo] ), 0 ) + 4
+			        VAR _cos = COS ( [@angulo] )
+			        VAR _anclaje =
+			            SWITCH (
+			                TRUE (),
+			                _cos > 0.25, "start",
+			                _cos < -0.25, "end",
+			                "middle"
+			            )
+			        RETURN
+			            "<text x='" & FORMAT ( _ex, "0" ) & "' y='" & FORMAT ( _ey, "0" ) &
+			            "' text-anchor='" & _anclaje &
+			            "' font-family=""Arial,'Segoe UI',sans-serif"" font-size='11' fill='#4A4A4A'>" &
+			            [categoria] & "</text>",
+			        ""
+			    )
+			RETURN
+			    "<div style=""width:100%;height:100%;display:flex;align-items:center;justify-content:center;"">" &
+			    "<svg viewBox='0 0 500 420' preserveAspectRatio='xMidYMid meet' style='width:100%;height:100%;'>" &
+			    _malla & _ejes &
+			    "<polygon points='" & _serie & "' fill='#112B42' fill-opacity='0.12' " &
+			    "stroke='#112B42' stroke-width='2' stroke-linejoin='round'/>" &
+			    _valores & _etiquetas &
+			    "</svg></div>"
+		lineageTag: fe606898-f0de-461e-93f5-9bfc3d049cde
+		displayFolder: 07 Interfaz HTML
+
+	/// Ficha metodológica del instrumento.
+	measure 'Metodología Instrumento HTML' =
+			-- Ficha metodológica de la primera página. Los valores del universo se
+			-- resuelven con las mismas medidas del panel, de modo que el texto nunca
+			-- queda desalineado respecto de los gráficos.
+			VAR _categorias  = [Nº Categorías]
+			VAR _preguntas   = [Nº Preguntas]
+			VAR _enviadas    = [Total Encuestas]
+			VAR _respondidas = [Encuestas Respondidas]
+			VAR _tasa        = [% Tasa Respuesta]
+			VAR _periodo     = [Periodo Seleccionado]
+			VAR _modalidad   = [Modalidad Seleccionada]
+
+			VAR _fuente = "font-family:Arial,'Segoe UI',sans-serif;color:#1F2933;"
+			VAR _titulo = "font-size:15px;font-weight:700;color:#112B42;margin:0 0 6px 0;"
+			VAR _lista  = "margin:0 0 16px 18px;padding:0;font-size:13px;line-height:20px;"
+			VAR _dato   = "font-weight:700;color:#112B42;"
+			RETURN
+			    "<div style=""" & _fuente &
+			    "border:1px solid #D9DEE2;border-radius:6px;background:#FFFFFF;padding:18px 22px;height:100%;box-sizing:border-box;"">" &
+
+			    "<p style=""" & _titulo & """>Instrumento</p>" &
+			    "<ul style=""" & _lista & """>" &
+			    "<li>Encuesta realizada a los estudiantes en cada período para medir el nivel de " &
+			    "satisfacción con respecto a los servicios ofrecidos por la USS.</li>" &
+			    "<li>Dependiendo de la modalidad del estudiante es la encuesta que contesta.</li>" &
+			    "<li>La encuesta tiene <span style=""" & _dato & """>" & FORMAT ( _categorias, "0" ) &
+			    "</span> categorías y un total de <span style=""" & _dato & """>" &
+			    FORMAT ( _preguntas, "0" ) & "</span> preguntas.</li>" &
+			    "</ul>" &
+
+			    "<p style=""" & _titulo & """>Universo</p>" &
+			    "<ul style=""" & _lista & """>" &
+			    "<li>Nivel Pregrado</li>" &
+			    "<li>Período <span style=""" & _dato & """>" & _periodo & "</span></li>" &
+			    "<li>Modalidad <span style=""" & _dato & """>" & _modalidad & "</span></li>" &
+			    "<li>De un total de <span style=""" & _dato & """>" & FORMAT ( _enviadas, "#,0" ) &
+			    "</span> estudiantes, fueron respondidas <span style=""" & _dato & """>" &
+			    FORMAT ( _respondidas, "#,0" ) & "</span> encuestas con una tasa de " &
+			    "<span style=""" & _dato & """>" & FORMAT ( _tasa * 100, "0.0" ) & " %</span></li>" &
+			    "</ul>" &
+
+			    "<p style=""" & _titulo & """>Periodo de Aplicación</p>" &
+			    "<ul style=""" & _lista & """>" &
+			    "<li>De acuerdo a calendario académico de cada año</li>" &
+			    "</ul>" &
+
+			    "<p style='margin:24px 0 0 0;font-size:13px;font-weight:700;color:#112B42;'>" &
+			    "Reporte elaborado por la Dirección General de Planificación</p>" &
+			    "</div>"
+		lineageTag: 157cde8c-0729-4150-9a77-52abd60fa080
+		displayFolder: 07 Interfaz HTML
+
+	partition '_Medidas Encuesta' = m
+		mode: import
+		queryGroup: Medidas
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
