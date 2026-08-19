@@ -1005,6 +1005,8 @@ RETURN
     "</div>"
 ```
 
+> **Por qué así.** Ayuda contextual del ícono de información: responde qué mide el indicador y qué queda fuera, sin sacar al usuario del informe.
+
 ### 08 Tarjetas HTML
 
 #### `[Card Neto HTML]`
@@ -1064,6 +1066,8 @@ RETURN
     "</div></div>"
 ```
 
+> **Por qué así.** Adapta el patrón `Card_Comparativa` del kit: el chip vira a verde o rojo porque en este indicador **subir es bueno**.
+
 #### `[Card Tasa Respuesta HTML]`
 
 ```dax
@@ -1107,6 +1111,8 @@ RETURN
     "<div class='val'>" & _fDer & "</div><div class='lab'>Enviadas</div></div>" &
     "</div></div>"
 ```
+
+> **Por qué así.** El chip queda neutro: la tasa es contexto de cobertura, no un logro que deba semaforizarse.
 
 #### `[Card Servicios HTML]`
 
@@ -1165,6 +1171,8 @@ RETURN
     "</div></div>"
 ```
 
+> **Por qué así.** Compara el bloque de servicios contra el Neto total; si los servicios quedan por debajo, el chip lo marca en rojo.
+
 #### `[Card Satisfacción HTML]`
 
 ```dax
@@ -1208,6 +1216,8 @@ RETURN
     "<div class='val'>" & _fDer & "</div><div class='lab'>Recomendación</div></div>" &
     "</div></div>"
 ```
+
+> **Por qué así.** Brecha entre satisfacción y recomendación. Chip neutro: una brecha amplia no es en sí buena ni mala, es una señal a interpretar.
 
 #### `[Card Nuevos Antiguos HTML]`
 
@@ -1253,6 +1263,8 @@ RETURN
     "</div></div>"
 ```
 
+> **Por qué así.** Chip neutro por la misma razón que la anterior.
+
 #### `[Card Nivel HTML]`
 
 ```dax
@@ -1296,6 +1308,8 @@ RETURN
     "<div class='val'>" & _fDer & "</div><div class='lab'>Advance</div></div>" &
     "</div></div>"
 ```
+
+> **Por qué así.** Presencial contra Advance, con la brecha en puntos.
 
 ## 3. Tabla desconectada `dim_segmento`
 
