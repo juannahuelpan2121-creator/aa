@@ -1,0 +1,1152 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Carga real BOTON ON",
+  "name": "f11f11ba4546182993b8",
+  "options": {
+    "targetVisualNames": [
+      "7659985039625e26d98e",
+      "5d2811971b7402e2215c",
+      "e6ad980606c63eea0a6e"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "e274000c5980b0a02062",
+    "sections": {
+      "e274000c5980b0a02062": {
+        "visualContainers": {
+          "1674a6ae9c35a2329953": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "1974cc18dde0155ca0d0": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "248452c57573ad0b0399": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "e88a6923638cdf7e8eac",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "dim_facultad",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "d"
+                                        }
+                                      },
+                                      "Property": "sap_facultad"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "null"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_facultad"
+                        }
+                      },
+                      "Property": "sap_facultad"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_facultad"
+                        }
+                      },
+                      "Property": "sap_facultad"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "2484ab354bb45a8483ee": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "25557a9d04cb65c59530": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d6578c371c9ed02ce40e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "PERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "false"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "PERIODO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "PERIODO"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "2901b11222ddc60d50a6": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "2cef3691e59410c0aa1b": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "3e6be8c0ea53b60b09d1": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "6c6a44660028c02aed87",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "CAMPUS"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "CAMPUS"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Values"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "carga_real.CAMPUS"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": []
+                  }
+                }
+              ]
+            }
+          },
+          "5830c9c47b404d02043c": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "5cc6225428eb20a400ce": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "5d2811971b7402e2215c": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "62b84ec44485b90381d0": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "660a8013832363822010": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "8453c4247705619eb1a4": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "8b49882a30deec709b02": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "8d99c0c0e564d2947e26": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "984e85e0c63b625a7276": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "9fa59e73b69c0ee49aab": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "aa11bb22cc33dd44ee55": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "517333a6befd0fddb72e",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "dim_nivelacademico",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "d"
+                                        }
+                                      },
+                                      "Property": "nivel_academico"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "null"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_nivelacademico"
+                        }
+                      },
+                      "Property": "nivel_academico"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "ad1702e1e3b850025205",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_carrera"
+                        }
+                      },
+                      "Property": "nivel_academico"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "false"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_carrera"
+                        }
+                      },
+                      "Property": "nivel_academico"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "acbf25f196be7d41c076": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "614941c7542c85905236",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas Carga Real"
+                        }
+                      },
+                      "Property": "Encabezado_Carga_Real"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+              "objects": {}
+            }
+          },
+          "c67184ada96c0766497b": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "d685154a283d108d4867": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "e6ad980606c63eea0a6e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "19affcad80a7ae5020d5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas Carga Real"
+                        }
+                      },
+                      "Property": "Guía Exportar Datos HTML"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+              "objects": {}
+            }
+          },
+          "emp_slicer_carrera_agrupada": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "nb_37f8090fec98e667",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "n",
+                        "Entity": "dim_carrera",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "n"
+                                        }
+                                      },
+                                      "Property": "carrera_banner_agrupada"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "null"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_carrera"
+                        }
+                      },
+                      "Property": "carrera_banner_agrupada"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "a61ead3970c6d51b0adb",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "CARRERA"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "CARRERA"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "emp_tabla_acreditacion": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "70f1d375701b6a9ae32b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "PERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "07aab1730e629037d27a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "COD_CAMPUS"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bb3bfcd2e2407bb83da7",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "CAMPUS"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c30c90727218c26c946d",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "CARRERA"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "099fcc5097390569a866",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "JORNADA"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "299ac3270bd0ed4d3250",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "NRC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b600cf7007bb56e23602",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "MATERIA_CURSO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7c6cd460c567adbbd837",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "ESCUELA"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "86d095474e1775a05cbb",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "NOMBRE"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4c400fb39e9e162c3e87",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "RUT_DOCENTE"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9b62c3b37c07d56b78cd",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "DOCENTE"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "95625488c98dce6bde96",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "GRADO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ef8e38c0b5e8d0093b21",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "DESCRIPTOR_GRADO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "17c96ce81b426092d018",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas Carga Real"
+                        }
+                      },
+                      "Property": "HORAS_PROGRAMADAS"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ee7a701eb842806d4b35",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas Carga Real"
+                        }
+                      },
+                      "Property": "HORAS_FINALES"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6e75e431a7600c90239a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "TIPO_HORARIO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a430357469c40dba87d3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "TIPO_DOCENTE"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "eb2286445dbc98a64ca2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas Carga Real"
+                        }
+                      },
+                      "Property": "VACANTES"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6de6940389d5da0770d7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas Carga Real"
+                        }
+                      },
+                      "Property": "INCRITOS"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2a6877394325804a5091",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "LISTA_CRUZADA"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "23d83fb54b4d8ec07c4e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "SOBREPASO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "78830e4a5e73e2a5598e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "TIPO_REUNION"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c4c5f64e850048d9ca50",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "FECHA_INICIO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "21f8da739e39207058e0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "FECHA_FIN"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6bc23b871b8d7673b908",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "COD_CAT_DOCENTE"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2b386e12baa14dd43944",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "CATEGORIA_DOCENTE"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4d123b1ded5d42111eb3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "EMPRESA"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "encuesta"
+                        }
+                      },
+                      "Property": "CARRERA"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "f76fbdd6b8cdd0412aae": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "fdee49f793e35603961c": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "ff8ba40199239db9753b": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "6a95bca43c897903a153": {
+            "isHidden": true
+          },
+          "7659985039625e26d98e": {
+            "isHidden": false
+          },
+          "e637ec65e255c55902c8": {
+            "isHidden": true
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "visible": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+role RLS_Usuarios
+	modelPermission: read
+
+	tablePermission dim_campus = ```
+				VAR _email = LOWER(USERPRINCIPALNAME())
+				VAR _acceso = CALCULATETABLE(
+					VALUES(rls_usuario_campus[cod_campus]),
+					LOWER(rls_usuario_campus[correo]) = _email
+				)
+				RETURN "ALL" IN _acceso || dim_campus[cod_campus] IN _acceso
+			```
+
+	tablePermission dim_facultad = ```
+				VAR _email = LOWER(USERPRINCIPALNAME())
+				VAR _acceso = CALCULATETABLE(
+					VALUES(rls_usuario_facultad[sap_cod_facultad]),
+					LOWER(rls_usuario_facultad[correo]) = _email
+				)
+				RETURN "ALL" IN _acceso || dim_facultad[sap_cod_facultad] IN _acceso
+			```
+
+	tablePermission dim_carrera = ```
+				VAR _email = LOWER(USERPRINCIPALNAME())
+				VAR _acceso_carrera = CALCULATETABLE(
+					VALUES(rls_usuario_carrera[sap_cod_carrera]),
+					LOWER(rls_usuario_carrera[correo]) = _email
+				)
+				VAR _acceso_nivel = CALCULATETABLE(
+					VALUES(rls_usuario_nivel_academico[nivel_academico]),
+					LOWER(rls_usuario_nivel_academico[correo]) = _email
+				)
+				RETURN
+					("ALL" IN _acceso_carrera || dim_carrera[sap_cod_carrera] IN _acceso_carrera)
+					&& ("ALL" IN _acceso_nivel || dim_carrera[nivel_academico] IN _acceso_nivel)
+			```
+
+	tablePermission dim_nivelacademico =
+			VAR _email = LOWER(USERPRINCIPALNAME())
+			VAR _acceso = CALCULATETABLE(
+			    VALUES(rls_usuario_nivel_academico[nivel_academico]),
+			    LOWER(rls_usuario_nivel_academico[correo]) = _email
+			)
+			RETURN "ALL" IN _acceso || dim_nivelacademico[nivel_academico] IN _acceso
+
+	annotation PBI_Id = 2484bbed5d5b4cf9a9f2e5f5829ed503
+

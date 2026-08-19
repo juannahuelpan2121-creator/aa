@@ -1,0 +1,16 @@
+relationship dim_carrera_cod_facultad_dim_facultad
+	fromColumn: dim_carrera.sap_cod_facultad
+	toColumn: dim_facultad.sap_cod_facultad
+
+relationship dim_carrera_nivel_dim_nivelacademico
+	fromColumn: dim_carrera.cod_nivel_academico
+	toColumn: dim_nivelacademico.cod_nivel_academico
+
+relationship 5707baa7-9062-d92a-23cf-504198cad6aa
+	fromColumn: encuesta.Prefijo_Materia
+	toColumn: dim_carrera.sap_cod_carrera
+
+relationship AutoDetected_e26270f7-8618-4039-bbad-b8e8b98da4ed
+	fromColumn: encuesta.cod_campus
+	toColumn: dim_campus.cod_campus
+

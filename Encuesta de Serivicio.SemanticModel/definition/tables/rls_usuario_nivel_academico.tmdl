@@ -1,0 +1,47 @@
+/// Tabla tecnica RLS por nivel academico. Oculta del panel de campos.
+table rls_usuario_nivel_academico
+	lineageTag: 95a6b7c8-d9ea-4bf2-0314-8596a7b8c9fd
+
+	column correo
+		dataType: string
+		lineageTag: a6b7c8d9-eafb-4c03-1425-96a7b8c9d0fe
+		summarizeBy: none
+		sourceColumn: correo
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel_academico
+		dataType: string
+		lineageTag: b7c8d9ea-fb0c-4d14-2536-a7b8c9d0e1ff
+		summarizeBy: none
+		sourceColumn: nivel_academico
+
+		annotation SummarizationSetBy = Automatic
+
+	partition rls_usuario_nivel_academico = m
+		mode: import
+		queryGroup: RLS
+		source =
+				let
+				    Source = usuarios,
+				
+				    SelectCols = Table.SelectColumns(Source, {"CORREO", "NIVEL_ACADEMICO"}),
+				
+				    Split = Table.TransformColumns(
+				        SelectCols,
+				        {{"NIVEL_ACADEMICO", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv)}}
+				    ),
+				
+				    Expand = Table.ExpandListColumn(Split, "NIVEL_ACADEMICO"),
+				
+				    Filter = Table.SelectRows(Expand, each [NIVEL_ACADEMICO] <> null and [NIVEL_ACADEMICO] <> ""),
+				
+				    Distinct = Table.Distinct(Filter),
+				    #"Renamed Columns" = Table.RenameColumns(Distinct, {{"CORREO", "correo"}, {"NIVEL_ACADEMICO", "nivel_academico"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

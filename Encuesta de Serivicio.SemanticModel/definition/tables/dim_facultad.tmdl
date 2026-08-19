@@ -1,0 +1,42 @@
+table dim_facultad
+	lineageTag: b017e8bc-a780-4739-938a-894f84f9c4e4
+
+	column sap_cod_facultad
+		dataType: string
+		lineageTag: fb104428-6f19-4741-a8bf-6501a2757e71
+		summarizeBy: none
+		sourceColumn: sap_cod_facultad
+
+		annotation SummarizationSetBy = Automatic
+
+	column sap_facultad
+		dataType: string
+		lineageTag: 54d1acf1-12a6-4a59-b4a2-d772ca032245
+		summarizeBy: none
+		sourceColumn: sap_facultad
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_banner
+		dataType: string
+		lineageTag: d0ad6050-a2e4-414a-aa17-5f96cf5cf5f8
+		summarizeBy: none
+		sourceColumn: cod_banner
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_facultad = m
+		mode: import
+		queryGroup: Dimensiones
+		source =
+				let
+				    Origen = Odbc.Query("dsn=uss-athena-datalake-prod", query_dim_facultad),
+				    #"Merged Queries" = Table.NestedJoin(Origen, {"sap_cod_facultad"}, mapping_facultad, {"cod_sap"}, "mapping_facultad", JoinKind.LeftOuter),
+				    #"Expanded mapping_facultad" = Table.ExpandTableColumn(#"Merged Queries", "mapping_facultad", {"cod_banner"}, {"cod_banner"})
+				in
+				    #"Expanded mapping_facultad"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

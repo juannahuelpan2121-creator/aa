@@ -1,0 +1,93 @@
+table dim_carrera
+	lineageTag: 5678d683-6e77-47b8-8b4a-423e8fbc279e
+
+	column sap_cod_carrera
+		dataType: string
+		lineageTag: bf3044e5-f8d6-4611-9ba8-eb4f2aef6352
+		summarizeBy: none
+		sourceColumn: sap_cod_carrera
+
+		annotation SummarizationSetBy = Automatic
+
+	column banner_carrera
+		dataType: string
+		lineageTag: 19b9f572-db4b-47f5-b5a6-b14d5dd770d6
+		summarizeBy: none
+		sourceColumn: banner_carrera
+
+		annotation SummarizationSetBy = Automatic
+
+	column sap_cod_facultad
+		dataType: string
+		lineageTag: fc838116-9c61-4379-b885-59df7e7a6b36
+		summarizeBy: none
+		sourceColumn: sap_cod_facultad
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_cod_carrera = dim_carrera[banner_carrera]& " (" &dim_carrera[sap_cod_carrera]& ")"
+		lineageTag: c22d19a5-f3f1-499f-92ea-02cd27e8429a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrera_banner_agrupada
+		dataType: string
+		lineageTag: 87880e0a-066a-4d02-a8fe-18962ab60bef
+		summarizeBy: none
+		sourceColumn: carrera_banner_agrupada
+
+		annotation SummarizationSetBy = Automatic
+
+	column sap_facultad
+		dataType: string
+		lineageTag: 4496acc6-b41b-4ad7-a015-9c97797b2fb0
+		summarizeBy: none
+		sourceColumn: sap_facultad
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel_academico
+		dataType: string
+		lineageTag: 7caf2590-a01e-4a24-82df-9f2fca978045
+		summarizeBy: none
+		sourceColumn: nivel_academico
+
+		annotation SummarizationSetBy = Automatic
+
+	column clasificacion_nivel
+		dataType: string
+		lineageTag: df83d4c0-bc49-42e2-99a5-ed4fe718551b
+		summarizeBy: none
+		sourceColumn: clasificacion_nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Llave canonica de nivel para relaciones. Administrativo y valores no reconocidos no se convierten en Postgrado.
+	column cod_nivel_academico =
+			VAR NivelFuente = UPPER(TRIM(dim_carrera[nivel_academico]))
+			RETURN
+				SWITCH(
+					NivelFuente,
+					"PREGRADO", "UG",
+					"ADVANCE", "AV",
+					"POSTGRADO", "POST",
+					"SIN_MAPEO"
+				)
+		dataType: string
+		lineageTag: 5f8c3c29-1871-45e6-93b5-41d3996e8707
+		summarizeBy: none
+
+	partition dim_carrera = m
+		mode: import
+		queryGroup: Dimensiones
+		source =
+				let
+				    Origen   = Odbc.Query("dsn=uss-athena-datalake-prod", query_dim_carrera)
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,47 @@
+/// Tabla tecnica RLS por campus. Oculta del panel de campos.
+table rls_usuario_campus
+	lineageTag: 0c1d2e3f-4051-4263-8475-960718293a4b
+
+	column correo
+		dataType: string
+		lineageTag: 1d2e3f40-5162-4374-9586-071829304b5c
+		summarizeBy: none
+		sourceColumn: correo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_campus
+		dataType: string
+		lineageTag: 2e3f4051-6273-4485-a697-182930415c6d
+		summarizeBy: none
+		sourceColumn: cod_campus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition rls_usuario_campus = m
+		mode: import
+		queryGroup: RLS
+		source =
+				let
+				    Source = usuarios,
+				
+				    SelectCols = Table.SelectColumns(Source, {"CORREO", "SEDE"}),
+				
+				    Split = Table.TransformColumns(
+				        SelectCols,
+				        {{"SEDE", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv)}}
+				    ),
+				
+				    Expand = Table.ExpandListColumn(Split, "SEDE"),
+				
+				    Filter = Table.SelectRows(Expand, each [SEDE] <> null and [SEDE] <> ""),
+				
+				    Distinct = Table.Distinct(Filter),
+				    #"Renamed Columns" = Table.RenameColumns(Distinct,{{"CORREO", "correo"}, {"SEDE", "cod_campus"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

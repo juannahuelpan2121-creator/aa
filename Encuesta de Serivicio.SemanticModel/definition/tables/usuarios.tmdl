@@ -1,0 +1,91 @@
+/// Tabla tecnica de usuarios/RLS. Oculta del panel de campos.
+table usuarios
+	lineageTag: a6b8cade-5f70-4912-c2d3-4e5f6a7b8c9d
+
+	column CORREO
+		dataType: string
+		lineageTag: b7c9dbef-6081-4a23-d3e4-5f6a7b8c9d0e
+		summarizeBy: none
+		sourceColumn: CORREO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FACULTAD
+		dataType: string
+		lineageTag: c8daecf0-7192-4b34-e4f5-6a7b8c9d0e1f
+		summarizeBy: none
+		sourceColumn: FACULTAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARRERA
+		dataType: string
+		lineageTag: d9ebfd01-82a3-4c45-f5a6-7b8c9d0e1f2a
+		summarizeBy: none
+		sourceColumn: CARRERA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEDE
+		dataType: string
+		lineageTag: eafc0e12-93b4-4d56-a6b7-8c9d0e1f2a3b
+		summarizeBy: none
+		sourceColumn: SEDE
+
+		annotation SummarizationSetBy = Automatic
+
+	column NIVEL_ACADEMICO
+		dataType: string
+		lineageTag: fb0d1f23-a4c5-4e67-b7c8-9d0e1f2a3b4c
+		summarizeBy: none
+		sourceColumn: NIVEL_ACADEMICO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition usuarios = m
+		mode: import
+		queryGroup: RLS
+		source =
+				let
+				    Source = raw_usuarios,
+				
+				    // Normalizar: correo en minusculas, resto en mayusculas, sin espacios sobrantes
+				    Normalizado = Table.TransformColumns(
+				        Source,
+				        {
+				            {"CORREO", each if _ = null then null else Text.Lower(Text.Trim(Text.From(_))), type nullable text},
+				            {"FACULTAD", each if _ = null then null else Text.Upper(Text.Trim(Text.From(_))), type nullable text},
+				            {"CARRERA", each if _ = null then null else Text.Upper(Text.Trim(Text.From(_))), type nullable text},
+				            {"SEDE", each if _ = null then null else Text.Upper(Text.Trim(Text.From(_))), type nullable text},
+				            {"NIVEL_ACADEMICO", each if _ = null then null else Text.Upper(Text.Trim(Text.From(_))), type nullable text}
+				        }
+				    ),
+				
+				    // Quitar todos los espacios internos en columnas clave
+				    LimpiarEspacios =
+				        Table.TransformColumns(
+				            Normalizado,
+				            {
+				                {"FACULTAD", each Text.Remove(_, {" "}), type text},
+				                {"CARRERA", each Text.Remove(_, {" "}), type text},
+				                {"SEDE", each Text.Remove(_, {" "}), type text}
+				            }
+				        ),
+				
+				    // Reemplazar puntos por comas en columnas clave
+				    ReemplazarPuntos =
+				        Table.TransformColumns(
+				            LimpiarEspacios,
+				            {
+				                {"FACULTAD", each Text.Replace(_, ".", ","), type text},
+				                {"CARRERA", each Text.Replace(_, ".", ","), type text},
+				                {"SEDE", each Text.Replace(_, ".", ","), type text}
+				            }
+				        )
+				in
+				    ReemplazarPuntos
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

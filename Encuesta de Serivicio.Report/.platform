@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Encuesta de Serivicio"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2f862d08-42d1-4b08-a040-8c75cc9d12f3"
+  }
+}

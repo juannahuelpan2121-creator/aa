@@ -1,0 +1,187 @@
+createOrReplace
+
+	ref table 'Medidas Carga Real'
+
+		measure Encabezado_Carga_Real = ```
+				
+				            VAR titulo_base = "Carga Real"
+				            VAR subtitulo_base = "Consolidación de la carga horaria programada y efectiva de docentes por NRC y periodo académico."
+				            VAR area_base = "Dirección General de Control de Gestión y Análisis Institucional"
+				            VAR rotulo_filtros   = "Filtros aplicados:"
+				            VAR max_len_texto    = 10
+				            VAR color_fuente = "#000000"
+				            VAR font_family  = "'Segoe UI', Arial, sans-serif"
+				            VAR chip_style = "display:inline-flex;align-items:center;min-width:0;max-width:190px;padding:2px 8px;border-radius:999px;background:#EAF1FB;color:#001E61;font-family:Arial,Segoe UI,sans-serif;font-size:11px;line-height:20px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;"
+				            VAR facultad_full = IF(ISFILTERED(dim_facultad[sap_facultad]), CONCATENATEX(VALUES(dim_facultad[sap_facultad]), dim_facultad[sap_facultad], ", ", dim_facultad[sap_facultad]), "Todos")
+				            VAR facultad_display = IF(LEN(facultad_full) > max_len_texto, LEFT(facultad_full, max_len_texto) & "…", facultad_full)
+				            VAR ciudad_full = IF(ISFILTERED(carga_real[CAMPUS]), CONCATENATEX(VALUES(carga_real[CAMPUS]), carga_real[CAMPUS], ", ", carga_real[CAMPUS]), "Todos")
+				            VAR ciudad_display = IF(LEN(ciudad_full) > max_len_texto, LEFT(ciudad_full, max_len_texto) & "…", ciudad_full)
+				            VAR carrera_agrupada_full = IF(ISFILTERED(carga_real[CARRERA]), CONCATENATEX(VALUES(carga_real[CARRERA]), carga_real[CARRERA], ", ", carga_real[CARRERA]), "Todos")
+				            VAR carrera_agrupada_display = IF(LEN(carrera_agrupada_full) > max_len_texto, LEFT(carrera_agrupada_full, max_len_texto) & "…", carrera_agrupada_full)
+				            VAR carrera_full = IF(ISFILTERED(carga_real[CARRERA]), CONCATENATEX(VALUES(carga_real[CARRERA]), carga_real[CARRERA], ", ", carga_real[CARRERA]), "Todos")
+				            VAR carrera_display = IF(LEN(carrera_full) > max_len_texto, LEFT(carrera_full, max_len_texto) & "…", carrera_full)
+				            VAR chip_facultad = "<span style='" & chip_style & "' title='" & facultad_full & "'>Facultad: <b>" & facultad_display & "</b></span>"
+				            VAR chip_ciudad = "<span style='" & chip_style & "' title='" & ciudad_full & "'>Ciudad: <b>" & ciudad_display & "</b></span>"
+				            VAR chip_carrera_agrupada = "<span style='" & chip_style & "' title='" & carrera_agrupada_full & "'>Carrera: <b>" & carrera_agrupada_display & "</b></span>"
+				            VAR chip_carrera = "<span style='" & chip_style & "' title='" & carrera_full & "'>Carrera: <b>" & carrera_display & "</b></span>"
+				            VAR chip_geo = chip_ciudad
+				            VAR nivel_full = IF(ISFILTERED(dim_carrera[nivel_academico]), CONCATENATEX(VALUES(dim_carrera[nivel_academico]), dim_carrera[nivel_academico], ", "), "Todos")
+				            VAR nivel_display = IF(LEN(nivel_full) > max_len_texto, LEFT(nivel_full, max_len_texto) & "…", nivel_full)
+				            VAR anio_full = IF(ISFILTERED(carga_real[PERIODO]), CONCATENATEX(VALUES(carga_real[PERIODO]), carga_real[PERIODO], ", "), "Todos")
+				            VAR anio_display = IF(LEN(anio_full) > max_len_texto, LEFT(anio_full, max_len_texto) & "…", anio_full)
+				            VAR chip_nivel = "<span style='" & chip_style & "' title='" & nivel_full & "'>Nivel académico: <b>" & nivel_display & "</b></span>"
+				            VAR chip_anio = "<span style='" & chip_style & "' title='" & anio_full & "'>Periodo: <b>" & anio_display & "</b></span>"
+				            VAR ancho_disponible_chips = 1090
+				            VAR ancho_maximo_chip = 190
+				            VAR ancho_resumen = 82
+				            VAR separacion_chips = 5
+				            VAR padding_chip = 20
+				            VAR px_caracter_etiqueta = 5.8
+				            VAR px_caracter_valor = 6.2
+				            VAR max_caracteres_valor = 28
+				            VAR tabla_filtros_base =
+				                UNION(
+				                    ROW("orden", 1, "nombre", "Nivel académico", "valor", nivel_full, "html", "<span class='uss_chip_hover' title='" & SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE("Nivel académico: " & nivel_full, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"), "'", "&#39;") & "'>" & chip_nivel & "</span>", "ancho", MIN(ancho_maximo_chip, padding_chip + LEN("Nivel académico:") * px_caracter_etiqueta + MIN(max_caracteres_valor, LEN(nivel_full)) * px_caracter_valor)),
+				                    ROW("orden", 2, "nombre", "Periodo", "valor", anio_full, "html", "<span class='uss_chip_hover' title='" & SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE("Periodo: " & anio_full, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"), "'", "&#39;") & "'>" & chip_anio & "</span>", "ancho", MIN(ancho_maximo_chip, padding_chip + LEN("Periodo:") * px_caracter_etiqueta + MIN(max_caracteres_valor, LEN(anio_full)) * px_caracter_valor)),
+				                    ROW("orden", 3, "nombre", "Ciudad", "valor", ciudad_full, "html", "<span class='uss_chip_hover' title='" & SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE("Ciudad: " & ciudad_full, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"), "'", "&#39;") & "'>" & chip_geo & "</span>", "ancho", MIN(ancho_maximo_chip, padding_chip + LEN("Ciudad:") * px_caracter_etiqueta + MIN(max_caracteres_valor, LEN(ciudad_full)) * px_caracter_valor)),
+				                    ROW("orden", 4, "nombre", "Facultad", "valor", facultad_full, "html", "<span class='uss_chip_hover' title='" & SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE("Facultad: " & facultad_full, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"), "'", "&#39;") & "'>" & chip_facultad & "</span>", "ancho", MIN(ancho_maximo_chip, padding_chip + LEN("Facultad:") * px_caracter_etiqueta + MIN(max_caracteres_valor, LEN(facultad_full)) * px_caracter_valor)),
+				                    ROW("orden", 5, "nombre", "Carrera:", "valor", carrera_agrupada_full, "html", "<span class='uss_chip_hover' title='" & SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE("Carrera: " & carrera_agrupada_full, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"), "'", "&#39;") & "'>" & chip_carrera_agrupada & "</span>", "ancho", MIN(ancho_maximo_chip, padding_chip + LEN("Carrera:") * px_caracter_etiqueta + MIN(max_caracteres_valor, LEN(carrera_agrupada_full)) * px_caracter_valor))
+				                )
+				            VAR cantidad_total = COUNTROWS(tabla_filtros_base)
+				            VAR ancho_total =
+				                SUMX(tabla_filtros_base, [ancho]) +
+				                MAX(0, cantidad_total - 1) * separacion_chips
+				            VAR requiere_resumen = ancho_total > ancho_disponible_chips
+				            VAR ancho_para_visibles =
+				                ancho_disponible_chips -
+				                    IF(requiere_resumen, ancho_resumen + separacion_chips, 0)
+				            VAR tabla_acumulada =
+				                ADDCOLUMNS(
+				                    tabla_filtros_base,
+				                    "ancho_acumulado",
+				                        VAR orden_actual = [orden]
+				                        RETURN
+				                            SUMX(
+				                                FILTER(tabla_filtros_base, [orden] <= orden_actual),
+				                                [ancho]
+				                            ) +
+				                            MAX(0, orden_actual - 1) * separacion_chips
+				                )
+				            VAR cantidad_visible =
+				                IF(
+				                    NOT requiere_resumen,
+				                    cantidad_total,
+				                    MAX(
+				                        1,
+				                        COALESCE(
+				                            MAXX(
+				                                FILTER(tabla_acumulada, [ancho_acumulado] <= ancho_para_visibles),
+				                                [orden]
+				                            ),
+				                            1
+				                        )
+				                    )
+				                )
+				            VAR tabla_visible = FILTER(tabla_filtros_base, [orden] <= cantidad_visible)
+				            VAR tabla_oculta = FILTER(tabla_filtros_base, [orden] > cantidad_visible)
+				            VAR cantidad_oculta = COUNTROWS(tabla_oculta)
+				            VAR detalle_oculto =
+				                CONCATENATEX(
+				                    tabla_oculta,
+				                    [nombre] & ": " & [valor],
+				                    " | ",
+				                    [orden],
+				                    ASC
+				                )
+				            VAR detalle_oculto_html =
+				                SUBSTITUTE(
+				                    SUBSTITUTE(
+				                        SUBSTITUTE(
+				                            SUBSTITUTE(detalle_oculto, "&", "&amp;"),
+				                            "<", "&lt;"
+				                        ),
+				                        ">", "&gt;"
+				                    ),
+				                    "'", "&#39;"
+				                )
+				            VAR chips =
+				                CONCATENATEX(tabla_filtros_base, [html], "", [orden], ASC)
+				            VAR chip_resumen =
+				                IF(
+				                    cantidad_oculta > 0,
+				                    "<span class='uss_more' title='Filtros adicionales: " &
+				                        detalle_oculto_html &
+				                        "'>+" & FORMAT(cantidad_oculta, "0") & " filtros</span>",
+				                    ""
+				                )
+				            VAR chips_visibles =
+				                IF(
+				                    requiere_resumen,
+				                    CONCATENATEX(tabla_visible, [html], "", [orden], ASC) & chip_resumen,
+				                    chips
+				                )
+				                        RETURN
+				                            "<style>" &
+				                            "html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;box-sizing:border-box;}" &
+				                            "#uss_header{position:relative;width:100%;height:100vh;min-height:100%;overflow:hidden;box-sizing:border-box;color:#112B42;font-family:Arial,Segoe UI,sans-serif;}" &
+				                            "#uss_divider{position:absolute;left:236px;top:18px;width:2px;height:60px;border-radius:2px;background:#C6B27F;}" &
+				                            "#uss_title_block{position:absolute;left:260px;top:12px;right:260px;overflow:visible;}" &
+				                            "#uss_title_row{display:flex;align-items:center;min-width:0;gap:8px;}" &
+				                            "#uss_title{display:block;min-width:0;font-size:23px;font-weight:700;line-height:29px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#112B42;}" &
+				                            "#uss_subtitle{margin-top:2px;font-size:12px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#58616E;}" &
+				                            "#uss_area{margin-top:0;font-size:9.5px;font-weight:600;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#8A7440;}" &
+				                            "#uss_info{position:static;display:inline-flex;align-items:center;flex:0 0 auto;}" &
+				                            "#uss_info_dot{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#C6B27F;color:#FFFFFF;font-size:11px;font-weight:700;line-height:20px;cursor:default;user-select:none;}" &
+				                            "#uss_info_panel{position:absolute;left:-24px;top:-8px;width:760px;max-width:calc(100vw - 260px);height:calc(100vh - 16px);overflow:hidden;box-sizing:border-box;border:1px solid #D9DEE7;border-left:4px solid #C6B27F;border-radius:8px;background:#FFFFFF;box-shadow:0 6px 18px rgba(17,43,66,.16);z-index:5;color:#334155;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease;}" &
+				                            "#uss_info:hover #uss_info_panel{opacity:1;visibility:visible;pointer-events:auto;}" &
+				                            "#uss_info_scroll{position:absolute;left:22px;right:48px;top:17px;bottom:31px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:6px;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#C6B27F transparent;}" &
+				                            "#uss_info_scroll::-webkit-scrollbar{width:5px;}" &
+				                            "#uss_info_scroll::-webkit-scrollbar-track{background:transparent;}" &
+				                            "#uss_info_scroll::-webkit-scrollbar-thumb{border-radius:999px;background:#C6B27F;}" &
+				                            "#uss_info_grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px;align-items:start;}" &
+				                            ".uss_info_item{min-width:0;padding-left:14px;border-left:1px solid #E8DFC8;}" &
+				                            ".uss_info_item:first-child{padding-left:0;border-left:0;}" &
+				                            ".uss_info_item b{display:block;margin:0 0 3px;color:#8A7440;font-size:10px;line-height:12px;}" &
+				                            ".uss_info_item span{display:block;margin:0;color:#334155;font-size:9px;line-height:12px;}" &
+				                            "#uss_info_source{position:absolute;left:22px;right:48px;bottom:9px;box-sizing:border-box;padding-top:4px;border-top:1px solid #E8EDF3;color:#58616E;font-size:8px;line-height:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}" &
+				                            "#uss_info_source b{color:#8A7440;font-weight:700;}" &
+				                            "#uss_filters{position:absolute;left:20px;right:14px;bottom:14px;height:24px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:visible;}" &
+				                            "#uss_filters_label{flex:0 0 auto;margin-right:2px;font-size:12px;color:#475569;}" &
+				                            ".uss_chip_hover{display:inline-flex;align-items:center;flex:0 0 auto;min-width:0;cursor:default;}" &
+				                            ".uss_chip{position:relative;display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;min-width:0;max-width:190px;height:24px;padding:2px 8px;border-radius:999px;background:#EAF1FB;color:#001E61;font-family:Arial,Segoe UI,sans-serif;font-size:11px;line-height:20px;white-space:nowrap;box-sizing:border-box;cursor:default;}" &
+				                            ".uss_chip_label{flex:0 0 auto;font-weight:400;}" &
+				                            ".uss_chip_value{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;}" &
+				                            ".uss_chip_hover:not([title$='Todos'])>span{background:#F4F0E3!important;border:1px solid #C6B27F!important;color:#112B42!important;padding:1px 7px!important;}" &
+				                            ".uss_chip_hover:not([title$='Todos'])>span b,.uss_chip_hover:not([title$='Todos']) .uss_chip_value{color:#7A6428!important;}" &
+				                            ".uss_more{flex:0 0 auto;padding:0 2px;color:#475569;font-size:11px;font-weight:600;line-height:20px;border-bottom:1px dotted #94A3B8;cursor:default;}" &
+				                            "</style>" &
+				                            "<div id='uss_header'>" &
+				                                "<div id='uss_divider'></div>" &
+				                                "<div id='uss_title_block'>" &
+				                                    "<div id='uss_title_row'>" &
+				                                        "<div id='uss_title'>" & titulo_base & "</div>" &
+				                                        "<span id='uss_info'>" &
+				                                            "<span id='uss_info_dot' aria-label='Información' title='Pasa el cursor para ver más información'>i</span>" &
+				                                            "<div id='uss_info_panel' role='note'>" &
+				                                                "<div id='uss_info_scroll'>" &
+				                                                    "<div id='uss_info_grid'>" &
+				                                                        "<div class='uss_info_item'><b>Cálculo y Reglas</b><span>Horas Finales indica el pago efectivo. Son cero sin inscritos, en listas cruzadas no aprobadas, o con sobrepaso no aprobado.</span></div>" &
+				                                                        "<div class='uss_info_item'><b>Alcance de los Datos</b><span>Incluye solo docentes con asignación formal validada (SIRASGN). Identifica el mayor grado del docente según su historial académico.</span></div>" &
+				                                                        "<div class='uss_info_item'><b>Cómo interpretar</b><span>Comparar horas programadas vs. finales revela dónde se redujo o eliminó la carga académica.</span></div>" &
+				                                                    "</div>" &
+				                                                "</div>" &
+				                                                "<div id='uss_info_source'><b>Fuente:</b> Tablas de esquema Banner9. En caso de que el periodo académico no figure, solicitar actualizar SWRHOHO.</div>" &
+				                                            "</div>" &
+				                                        "</span>" &
+				                                    "</div>" &
+				                                    "<div id='uss_subtitle'>" & subtitulo_base & "</div>" &
+				                                    "<div id='uss_area'>" & area_base & "</div>" &
+				                                "</div>" &
+				                                "<div id='uss_filters'>" &
+				                                    "<span id='uss_filters_label'>Filtros aplicados:</span>" &
+				                                    chips_visibles &
+				                                "</div>" &
+				                            "</div>"
+				```
+			lineageTag: f4053397-72a6-4745-89d2-2649b7e745c6
+

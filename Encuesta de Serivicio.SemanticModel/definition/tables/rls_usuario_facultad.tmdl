@@ -1,0 +1,47 @@
+/// Tabla tecnica RLS por facultad. Oculta del panel de campos.
+table rls_usuario_facultad
+	lineageTag: 62738495-a6b7-48c9-d0e1-5263748596fa
+
+	column correo
+		dataType: string
+		lineageTag: 738495a6-b7c8-49d0-e1f2-63748596a7fb
+		summarizeBy: none
+		sourceColumn: correo
+
+		annotation SummarizationSetBy = Automatic
+
+	column sap_cod_facultad
+		dataType: string
+		lineageTag: 8495a6b7-c8d9-4ae1-f203-748596a7b8fc
+		summarizeBy: none
+		sourceColumn: sap_cod_facultad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition rls_usuario_facultad = m
+		mode: import
+		queryGroup: RLS
+		source =
+				let
+				    Source = usuarios,
+				
+				    SelectCols = Table.SelectColumns(Source, {"CORREO", "FACULTAD"}),
+				
+				    Split = Table.TransformColumns(
+				        SelectCols,
+				        {{"FACULTAD", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv)}}
+				    ),
+				
+				    Expand = Table.ExpandListColumn(Split, "FACULTAD"),
+				
+				    Filter = Table.SelectRows(Expand, each [FACULTAD] <> null and [FACULTAD] <> ""),
+				
+				    Distinct = Table.Distinct(Filter),
+				    #"Renamed Columns" = Table.RenameColumns(Distinct,{{"CORREO", "correo"}, {"FACULTAD", "sap_cod_facultad"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

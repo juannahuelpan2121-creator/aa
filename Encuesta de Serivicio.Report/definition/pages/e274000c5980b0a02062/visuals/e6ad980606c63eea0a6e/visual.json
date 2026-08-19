@@ -1,0 +1,67 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "e6ad980606c63eea0a6e",
+  "position": {
+    "x": 231,
+    "y": 135.625,
+    "z": 2000,
+    "height": 441,
+    "width": 1013,
+    "tabOrder": 12016
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas Carga Real"
+                    }
+                  },
+                  "Property": "Guía Exportar Datos HTML"
+                }
+              },
+              "queryRef": "Medidas Carga Real.Guía Exportar Datos HTML",
+              "nativeQueryRef": "Guía Exportar Datos HTML"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "7659985039625e26d98e"
+}

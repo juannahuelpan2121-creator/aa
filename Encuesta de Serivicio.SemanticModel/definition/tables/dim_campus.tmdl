@@ -1,0 +1,40 @@
+table dim_campus
+	lineageTag: c2d4e6a8-1b3c-45d7-8e9f-0a1b2c3d4e5f
+
+	column cod_campus
+		dataType: string
+		lineageTag: d3e5f7b9-2c4d-46e8-9f0a-1b2c3d4e5f6a
+		summarizeBy: none
+		sourceColumn: cod_campus
+
+		annotation SummarizationSetBy = Automatic
+
+	column campus
+		dataType: string
+		lineageTag: e4f6a8ca-3d5e-47f9-a0b1-2c3d4e5f6a7b
+		summarizeBy: none
+		sourceColumn: campus
+
+		annotation SummarizationSetBy = Automatic
+
+	column sedename
+		dataType: string
+		lineageTag: f5a7b9db-4e6f-4801-b1c2-3d4e5f6a7b8c
+		summarizeBy: none
+		sourceColumn: sedename
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_campus = m
+		mode: import
+		queryGroup: Dimensiones
+		source =
+				let
+				    Origen = Odbc.Query("dsn=uss-athena-datalake-prod", query_dim_campus)
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

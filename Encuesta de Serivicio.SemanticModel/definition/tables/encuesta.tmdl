@@ -1,0 +1,316 @@
+table encuesta
+	lineageTag: 8206e51f-972e-4905-bc81-9f4132de514c
+
+	column Prefijo_Materia = LEFT('encuesta'[MATERIA_CURSO], 4)
+		lineageTag: 8381f6e3-f2db-4708-9799-5da77ef5e99c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodo
+		dataType: string
+		lineageTag: 838af67a-2292-429c-aa46-bd51a825759b
+		summarizeBy: none
+		sourceColumn: periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column año
+		dataType: string
+		lineageTag: 588aaa76-5e60-4399-bd46-3a12a75d231d
+		summarizeBy: none
+		sourceColumn: año
+
+		annotation SummarizationSetBy = Automatic
+
+	column nrc
+		dataType: string
+		lineageTag: 5eac3dbd-5e9f-478e-925d-76ce3c0d3681
+		summarizeBy: none
+		sourceColumn: nrc
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_encuesta
+		dataType: string
+		lineageTag: f5eb682c-6df3-4951-83e3-99c1028df296
+		summarizeBy: none
+		sourceColumn: codigo_encuesta
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_encuesta
+		dataType: string
+		lineageTag: f38fba9e-cf8e-4917-9d4b-053a7e7c6b6f
+		summarizeBy: none
+		sourceColumn: nombre_encuesta
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_pregunta
+		dataType: string
+		lineageTag: f78100d6-7b82-4f84-97bc-79afc8d9ae09
+		summarizeBy: none
+		sourceColumn: codigo_pregunta
+
+		annotation SummarizationSetBy = Automatic
+
+	column texto_pregunta
+		dataType: string
+		lineageTag: f98a75be-2423-42a6-a974-c85ef622c98c
+		summarizeBy: none
+		sourceColumn: texto_pregunta
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_pregunta_area
+		dataType: string
+		lineageTag: 498b774a-1ffe-4711-83e0-129cb9716918
+		summarizeBy: none
+		sourceColumn: tipo_pregunta_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column secuencia
+		dataType: int64
+		formatString: 0
+		lineageTag: dfb9f451-cb6f-4238-99b7-33e90ba8c735
+		summarizeBy: sum
+		sourceColumn: secuencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column titulo_oficial_curso
+		dataType: string
+		lineageTag: 9f9a047b-91e7-4f62-aaf3-d53a75268344
+		summarizeBy: none
+		sourceColumn: titulo_oficial_curso
+
+		annotation SummarizationSetBy = Automatic
+
+	column seccion
+		dataType: string
+		lineageTag: 3202fa97-cb91-474c-a34b-d8f537f4ca94
+		summarizeBy: none
+		sourceColumn: seccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_asignatura
+		dataType: string
+		lineageTag: 1fa1d75f-6ceb-4683-8202-54a11359ae9c
+		summarizeBy: none
+		sourceColumn: cod_asignatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel
+		dataType: string
+		lineageTag: 6eb5fb14-c91f-4b31-bc10-431ec720175d
+		summarizeBy: none
+		sourceColumn: nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_campus
+		dataType: string
+		lineageTag: 2c53ccf4-e1eb-4ee2-8aad-8aefc9574e06
+		summarizeBy: none
+		sourceColumn: cod_campus
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_facultad
+		dataType: string
+		lineageTag: 9105e49a-a87b-44bc-ac43-11fcd7e21c21
+		summarizeBy: none
+		sourceColumn: cod_facultad
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado_nrc
+		dataType: string
+		lineageTag: fa8e02e5-2914-4e78-a587-c8d52def0804
+		summarizeBy: none
+		sourceColumn: estado_nrc
+
+		annotation SummarizationSetBy = Automatic
+
+	column componente
+		dataType: string
+		lineageTag: 3280056c-5cca-4b70-841b-b33e6ef640ee
+		summarizeBy: none
+		sourceColumn: componente
+
+		annotation SummarizationSetBy = Automatic
+
+	column inscritos
+		dataType: int64
+		formatString: 0
+		lineageTag: 51179c43-348c-4c62-b9e3-ba656815bf40
+		summarizeBy: sum
+		sourceColumn: inscritos
+
+		annotation SummarizationSetBy = Automatic
+
+	column calificable
+		dataType: string
+		lineageTag: 284fbd85-0718-4e2c-ae4b-538e82dc4b2c
+		summarizeBy: none
+		sourceColumn: calificable
+
+		annotation SummarizationSetBy = Automatic
+
+	column pidm_docente
+		dataType: int64
+		formatString: 0
+		lineageTag: b486f715-0fcc-4fd0-a309-15b1e95d16c7
+		summarizeBy: sum
+		sourceColumn: pidm_docente
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_docente
+		dataType: string
+		lineageTag: 8c95d05c-cce9-49c0-a2a1-feaf05ecc8cb
+		summarizeBy: none
+		sourceColumn: cod_docente
+
+		annotation SummarizationSetBy = Automatic
+
+	column apellido_docente
+		dataType: string
+		lineageTag: fad47546-46b5-4f1d-ad24-e2e0effb00e9
+		summarizeBy: none
+		sourceColumn: apellido_docente
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_docente
+		dataType: string
+		lineageTag: af72fb80-bdc2-4d85-bdb9-49941e2c09b5
+		summarizeBy: none
+		sourceColumn: nombre_docente
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_respuestas
+		dataType: int64
+		formatString: 0
+		lineageTag: d0bb8119-c775-4abd-be29-8dd66182d4ff
+		summarizeBy: sum
+		sourceColumn: total_respuestas
+
+		annotation SummarizationSetBy = Automatic
+
+	column ponderación_pregunta
+		dataType: string
+		lineageTag: 06a33d9c-9bc1-47e2-a8a8-504e0e054de8
+		summarizeBy: none
+		sourceColumn: ponderación_pregunta
+
+		annotation SummarizationSetBy = Automatic
+
+	column votos_nota_0
+		dataType: int64
+		formatString: 0
+		lineageTag: fd0187c3-87eb-4d3d-8a79-ccf5994aa2a3
+		summarizeBy: sum
+		sourceColumn: votos_nota_0
+
+		annotation SummarizationSetBy = Automatic
+
+	column votos_nota_1
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ed79d31-d7a2-4c8e-8588-863738057627
+		summarizeBy: sum
+		sourceColumn: votos_nota_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column votos_nota_2
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fabc5a7-9557-4708-a76a-78847781e630
+		summarizeBy: sum
+		sourceColumn: votos_nota_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column votos_nota_3
+		dataType: int64
+		formatString: 0
+		lineageTag: ac26a7e5-0b15-4e4e-804a-891722aafc98
+		summarizeBy: sum
+		sourceColumn: votos_nota_3
+
+		annotation SummarizationSetBy = Automatic
+
+	column votos_nota_4
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a1b6646-7568-44b5-8740-3619b8479b78
+		summarizeBy: sum
+		sourceColumn: votos_nota_4
+
+		annotation SummarizationSetBy = Automatic
+
+	column votos_nota_5
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c897f6c-68af-4a29-93ba-2486f106aecb
+		summarizeBy: sum
+		sourceColumn: votos_nota_5
+
+		annotation SummarizationSetBy = Automatic
+
+	column votos_nota_6
+		dataType: int64
+		formatString: 0
+		lineageTag: ca24e1c4-2ba1-4065-bc4f-fa2b6d2647b7
+		summarizeBy: sum
+		sourceColumn: votos_nota_6
+
+		annotation SummarizationSetBy = Automatic
+
+	column votos_nota_7
+		dataType: int64
+		formatString: 0
+		lineageTag: 32a0665c-f965-43cd-b4e9-a1ce9ff85787
+		summarizeBy: sum
+		sourceColumn: votos_nota_7
+
+		annotation SummarizationSetBy = Automatic
+
+	column votos_1_y_2
+		dataType: int64
+		formatString: 0
+		lineageTag: 358c1bb0-d96d-4ac9-9717-3f5dd4806800
+		summarizeBy: sum
+		sourceColumn: votos_1_y_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column votos_4_y_5
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f582b44-ef1c-4ed8-9932-79ce140b0c70
+		summarizeBy: sum
+		sourceColumn: votos_4_y_5
+
+		annotation SummarizationSetBy = Automatic
+
+	partition encuesta = m
+		mode: import
+		queryGroup: Dimensiones
+		source =
+				let
+				    Origen   = Odbc.Query("dsn=uss-athena-datalake-prod", query_encuesta)
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

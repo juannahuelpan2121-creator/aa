@@ -1,0 +1,1162 @@
+expression AnioOperacion = 2026 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: b37ae21a-d9c8-42d8-bb06-55f5488c60ce
+	queryGroup: Parámetros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Number
+
+expression FechaInicio = #date(2022, 1, 1) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+	lineageTag: 34f62787-4e85-475d-8b14-ec839321464c
+	queryGroup: Parámetros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Date
+
+expression FechaFin = #date(2026, 1, 1) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+	lineageTag: bef97b6f-3eb4-4488-8525-42bac18d710b
+	queryGroup: Parámetros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Date
+
+expression query_dim_carrera =
+		let
+				    Source = "
+				WITH csks_enriquecido AS (
+				    SELECT
+				        a.*,
+				        substr(a.kostl, 5, 4) AS sap_cod_carrera,
+				        substr(a.khinr, 1, 4) AS sap_cod_facultad,
+				        trim(split_part(b.descript, '-', 2)) AS nivel_academico,
+				        trim(split_part(b.descript, '-', 3)) AS clasificacion_nivel,
+				        b.descript AS sap_descripcion_jerarquia
+				    FROM uss_datalake_stage.sap_odata_co_csks AS a
+				    INNER JOIN uss_datalake_stage.sap_odata_fi_setheadert AS b
+				        ON  a.khinr    = b.setname
+				        AND b.setclass = '0101'
+				        AND b.langu    = 'ES'
+				    WHERE a.bukrs = '1000'
+				),
+				carreras_base AS (
+				    SELECT
+				        x.sap_cod_carrera,
+				        d.stvmajr_desc AS banner_carrera,
+				        CASE
+				            WHEN d.stvmajr_desc IS NULL THEN NULL
+				            ELSE trim(
+				                regexp_replace(
+				                    regexp_replace(
+				                        regexp_replace(
+				                            upper(d.stvmajr_desc),
+				                            '\s*\([^)]*\)',
+				                            ''
+				                        ),
+				                        '[\s\.](ADVANCE|ADVAN|ADVA|ADV|AV|VESPERTINO|VESPERT|VESPE|VESP|VES|ONLINE|ONL|SEMIPRESENCIAL|SEMIPRESENCIA|SEMIPRESEN|SEMIPRESENC|SEMIPRESE|SEMIPRES|SEMIPRE|SEMIP|SEMI|AOL|TRIMESTRAL|INICIAL|9TR)$',
+				                        ''
+				                    ),
+				                    '(\s{2,}|\.$)',
+				                    ' '
+				                )
+				            )
+				        END AS carrera_banner_agrupada,
+				        x.sap_cod_facultad,
+				        c.descript AS sap_facultad,
+				        x.nivel_academico,
+				        x.clasificacion_nivel,
+				        row_number() OVER (
+				            PARTITION BY x.sap_cod_carrera
+				            ORDER BY x.sap_cod_facultad
+				        ) AS rn
+				    FROM csks_enriquecido x
+				    LEFT JOIN uss_datalake_stage.sap_odata_fi_setheadert c
+				        ON substr(x.khinr, 1, 4) = c.setname
+				        AND c.setclass = '0101'
+				        AND c.langu    = 'ES'
+				    LEFT JOIN uss_datalake_stage.banner_oracle_saturn_stvmajr d
+				        ON x.sap_cod_carrera = d.stvmajr_code
+				    WHERE x.nivel_academico <> 'Administrativo'
+				)
+				SELECT
+				    sap_cod_carrera,
+				    banner_carrera,
+				    carrera_banner_agrupada,
+				    sap_cod_facultad,
+				    sap_facultad,
+				    nivel_academico,
+				    clasificacion_nivel
+				FROM carreras_base
+				WHERE rn = 1
+				"
+				in
+				    Source
+	lineageTag: 28c1798e-c235-4c67-8126-338cb249a871
+	queryGroup: Queries\Dimensiones
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression query_dim_facultad =
+		let
+				    Source = "
+				WITH csks_enriquecido AS (
+				    SELECT
+				        substr(a.khinr, 1, 4) AS sap_cod_facultad,
+				        c.descript            AS sap_facultad,
+		
+				        row_number() OVER (
+				            PARTITION BY substr(a.khinr, 1, 4)
+				            ORDER BY c.descript
+				        ) AS rn
+		
+				    FROM uss_datalake_stage.sap_odata_co_csks AS a
+		
+				    INNER JOIN uss_datalake_stage.sap_odata_fi_setheadert AS b
+				        ON  a.khinr    = b.setname
+				        AND b.setclass = '0101'
+				        AND b.langu    = 'ES'
+		
+				    LEFT JOIN uss_datalake_stage.sap_odata_fi_setheadert AS c
+				        ON substr(a.khinr, 1, 4) = c.setname
+				        AND c.setclass = '0101'
+				        AND c.langu    = 'ES'
+		
+				    WHERE a.bukrs = '1000'
+				)
+		
+				SELECT
+				    sap_cod_facultad,
+				    sap_facultad
+				FROM csks_enriquecido
+				WHERE rn = 1
+				"
+				in
+				    Source
+	lineageTag: 0500fd0f-de20-4723-970b-559fbbe2e324
+	queryGroup: Queries\Dimensiones
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression query_dim_carrera_generica =
+		let
+		    Source =
+		"
+		WITH oferta_ultima AS (
+		    SELECT *,
+		        ROW_NUMBER() OVER (
+		            PARTITION BY codigo_carrera
+		            ORDER BY CAST(anio_publicacion AS integer) DESC
+		        ) AS rn
+		    FROM uss_datalake_stage.sies_excel_carreras_buscador
+		    WHERE codigo_institucion = 39
+		),
+		generica_ultima AS (
+		    SELECT *,
+		        ROW_NUMBER() OVER (
+		            PARTITION BY nombre_carrera_generica
+		            ORDER BY CAST(anio_publicacion AS integer) DESC
+		        ) AS rn
+		    FROM uss_datalake_stage.sies_excel_empleabilidad_ingresos
+		    WHERE codigo_institucion = 39
+		),
+		canonica AS (
+		    SELECT DISTINCT
+		        UPPER(TRIM(carrera_generica)) AS carrera_generica_key,
+		        carrera_generica_canonica
+		    FROM uss_datalake_stage.sies_excel_estadisticas_carrera
+		),
+		banner_sies AS (
+		    SELECT DISTINCT
+		        REGEXP_EXTRACT(govsdav_value, 'C[0-9]+') AS c_sies,
+		        TRY_CAST(govsdav_pk_parenttab AS bigint) AS curr_rule
+		    FROM uss_datalake_stage.banner_oracle_baninst1_govsdav
+		    WHERE govsdav_table_name = 'SOBCURR'
+		      AND govsdav_attr_name = 'SIES_COD'
+		      AND govsdav_value IS NOT NULL
+		),
+		majors AS (
+		    SELECT DISTINCT
+		        TRY_CAST(sorcmjr_curr_rule AS bigint) AS curr_rule,
+		        sorcmjr_majr_code
+		    FROM uss_datalake_stage.banner_oracle_saturn_sorcmjr
+		),
+		descripciones AS (
+		    SELECT DISTINCT
+		        stvmajr_code,
+		        stvmajr_desc
+		    FROM uss_datalake_stage.banner_oracle_saturn_stvmajr
+		),
+		dim_base AS (
+		    SELECT DISTINCT
+		        o.codigo_carrera,
+		        REGEXP_EXTRACT(o.codigo_carrera, 'C[0-9]+') AS codigo_c_sies,
+		        b.curr_rule,
+		        CASE
+		            WHEN UPPER(REGEXP_EXTRACT(o.codigo_carrera, 'C[0-9]+')) = 'C123' THEN 'AECO'
+		            WHEN m.sorcmjr_majr_code = 'DERV' THEN 'DERT'
+		            WHEN m.sorcmjr_majr_code = 'ICOV' THEN 'ICOM'
+		            WHEN m.sorcmjr_majr_code = 'TRSV' THEN 'TRSA'
+		            ELSE m.sorcmjr_majr_code
+		        END AS codigo_carrera_banner,
+		        o.codigo_institucion,
+		        o.nombre_institucion,
+		        o.tipo_institucion,
+		        o.nombre_carrera,
+		        COALESCE(
+		            g.nombre_carrera_generica,
+		            o.area_carrera_generica
+		        ) AS carrera_generica,
+		        c.carrera_generica_canonica,
+		        o.area_conocimiento,
+		        o.nivel_carrera,
+		        o.region,
+		        o.sede,
+		        o.jornada
+		    FROM oferta_ultima o
+		    LEFT JOIN generica_ultima g
+		        ON g.rn = 1
+		       AND UPPER(TRIM(g.nombre_carrera_generica)) =
+		           UPPER(TRIM(o.area_carrera_generica))
+		    LEFT JOIN canonica c
+		        ON c.carrera_generica_key = UPPER(
+		            TRIM(
+		                COALESCE(
+		                    g.nombre_carrera_generica,
+		                    o.area_carrera_generica
+		                )
+		            )
+		        )
+		    LEFT JOIN banner_sies b
+		        ON b.c_sies = REGEXP_EXTRACT(o.codigo_carrera, 'C[0-9]+')
+		    LEFT JOIN majors m
+		        ON m.curr_rule = b.curr_rule
+		    WHERE o.rn = 1
+		)
+		SELECT DISTINCT
+		    db.codigo_carrera AS cod_unico_carrera,
+		    db.codigo_c_sies,
+		    db.curr_rule,
+		    db.codigo_carrera_banner AS cod_carrera,
+		    d.stvmajr_desc AS descripcion_carrera_banner,
+		    db.codigo_institucion,
+		    db.nombre_institucion,
+		    db.tipo_institucion,
+		    db.nombre_carrera,
+		    db.carrera_generica,
+		    db.carrera_generica_canonica,
+		    db.area_conocimiento AS area_del_conocimiento,
+		    db.nivel_carrera,
+		    CASE
+		        WHEN REGEXP_LIKE(db.codigo_carrera, '^I39S6C[0-9]+J4') THEN 'ONLINE'
+		        WHEN REGEXP_LIKE(db.codigo_carrera, '^I39S2C') THEN 'CONCEPCIÓN'
+		        WHEN REGEXP_LIKE(db.codigo_carrera, '^I39S6C') THEN 'SANTIAGO'
+		        WHEN REGEXP_LIKE(db.codigo_carrera, '^I39S7C') THEN 'VALDIVIA'
+		        WHEN REGEXP_LIKE(db.codigo_carrera, '^I39S8C') THEN 'PATAGONIA'
+		        ELSE UPPER(db.sede)
+		    END AS ciudad,
+		    CASE
+		        WHEN REGEXP_LIKE(db.codigo_carrera, '^I39S2C') THEN 'Biobío'
+		        WHEN REGEXP_LIKE(db.codigo_carrera, '^I39S6C') THEN 'Metropolitana'
+		        WHEN REGEXP_LIKE(db.codigo_carrera, '^I39S7C') THEN 'Los Ríos'
+		        WHEN REGEXP_LIKE(db.codigo_carrera, '^I39S8C') THEN 'Los Lagos'
+		        ELSE db.region
+		    END AS region,
+		    db.sede AS sede_sies,
+		    db.jornada
+		FROM dim_base db
+		LEFT JOIN descripciones d
+		    ON d.stvmajr_code = db.codigo_carrera_banner
+		ORDER BY db.nombre_carrera, db.sede, db.jornada
+		"
+		in
+		    Source
+	lineageTag: bec475a4-e083-41d2-bff0-6fdf62b5ba0a
+	queryGroup: Queries\Dimensiones
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression query_map_sies_banner_codigo =
+		let
+		    Source =
+		"
+		WITH major_admision AS (
+		    SELECT regla_curricular_banner, cod_carrera
+		    FROM (
+		        SELECT
+		            sorcmjr_curr_rule AS regla_curricular_banner,
+		            UPPER(TRIM(sorcmjr_majr_code)) AS cod_carrera,
+		            ROW_NUMBER() OVER (
+		                PARTITION BY sorcmjr_curr_rule
+		                ORDER BY sorcmjr_cmjr_rule DESC
+		            ) AS rn
+		        FROM uss_datalake_stage.banner_oracle_saturn_sorcmjr
+		        WHERE UPPER(TRIM(sorcmjr_adm_ind)) = 'Y'
+		          AND NULLIF(TRIM(sorcmjr_majr_code), '') IS NOT NULL
+		    )
+		    WHERE rn = 1
+		),
+		atributos_govsdav AS (
+		    SELECT
+		        TRY_CAST(govsdav_pk_parenttab AS BIGINT) AS regla_curricular_banner,
+		        MAX(
+		            CASE
+		                WHEN UPPER(TRIM(govsdav_attr_name)) = 'SIES_COD'
+		                THEN UPPER(TRIM(COALESCE(govsdav_value, govsdav_value_as_char)))
+		            END
+		        ) AS codigo_sies_sin_institucion
+		    FROM uss_datalake_stage.banner_oracle_baninst1_govsdav
+		    WHERE UPPER(TRIM(govsdav_table_name)) = 'SOBCURR'
+		    GROUP BY TRY_CAST(govsdav_pk_parenttab AS BIGINT)
+		),
+		candidatos AS (
+		    SELECT DISTINCT
+		        g.codigo_sies_sin_institucion,
+		        s.sobcurr_curr_rule AS regla_curricular_banner,
+		        UPPER(TRIM(s.sobcurr_program)) AS programa_banner,
+		        m.cod_carrera,
+		        UPPER(TRIM(s.sobcurr_levl_code)) AS nivel_banner,
+		        UPPER(TRIM(s.sobcurr_camp_code)) AS campus_banner
+		    FROM atributos_govsdav g
+		    JOIN uss_datalake_stage.banner_oracle_saturn_sobcurr s
+		      ON g.regla_curricular_banner = s.sobcurr_curr_rule
+		    JOIN major_admision m
+		      ON m.regla_curricular_banner = s.sobcurr_curr_rule
+		    WHERE NULLIF(g.codigo_sies_sin_institucion, '') IS NOT NULL
+		),
+		ranked AS (
+		    SELECT
+		        c.*,
+		        ROW_NUMBER() OVER (
+		            PARTITION BY c.codigo_sies_sin_institucion
+		            ORDER BY c.regla_curricular_banner DESC, c.campus_banner DESC
+		        ) AS rn
+		    FROM candidatos c
+		),
+		selected AS (
+		    SELECT
+		        codigo_sies_sin_institucion,
+		        regla_curricular_banner,
+		        programa_banner,
+		        cod_carrera,
+		        nivel_banner,
+		        campus_banner
+		    FROM ranked
+		    WHERE rn = 1
+		),
+		versionless_unique AS (
+		    SELECT
+		        REGEXP_REPLACE(codigo_sies_sin_institucion, 'V[0-9]+$', '') AS codigo_sies_sin_version
+		    FROM selected
+		    WHERE REGEXP_LIKE(codigo_sies_sin_institucion, 'V[0-9]+$')
+		    GROUP BY 1
+		    HAVING COUNT(*) = 1
+		),
+		lookup_rows AS (
+		    SELECT
+		        codigo_sies_sin_institucion,
+		        regla_curricular_banner,
+		        programa_banner,
+		        cod_carrera,
+		        nivel_banner,
+		        campus_banner
+		    FROM selected
+		
+		    UNION ALL
+		
+		    SELECT
+		        u.codigo_sies_sin_version AS codigo_sies_sin_institucion,
+		        s.regla_curricular_banner,
+		        s.programa_banner,
+		        s.cod_carrera,
+		        s.nivel_banner,
+		        s.campus_banner
+		    FROM selected s
+		    JOIN versionless_unique u
+		      ON u.codigo_sies_sin_version = REGEXP_REPLACE(s.codigo_sies_sin_institucion, 'V[0-9]+$', '')
+		    WHERE REGEXP_LIKE(s.codigo_sies_sin_institucion, 'V[0-9]+$')
+		      AND NOT EXISTS (
+		          SELECT 1
+		          FROM selected exacta
+		          WHERE exacta.codigo_sies_sin_institucion = u.codigo_sies_sin_version
+		      )
+		)
+		SELECT
+		    codigo_sies_sin_institucion,
+		    regla_curricular_banner,
+		    programa_banner,
+		    cod_carrera,
+		    nivel_banner AS cod_nivel_banner,
+		    CASE
+		        WHEN nivel_banner = 'UG' THEN 'UG'
+		        WHEN nivel_banner = 'AV' THEN 'AV'
+		        WHEN NULLIF(nivel_banner, '') IS NOT NULL THEN 'POST'
+		        ELSE NULL
+		    END AS cod_nivel_academico,
+		    campus_banner AS cod_campus
+		FROM lookup_rows
+		"
+		in
+		    Source
+	lineageTag: ee7dd93a-f885-4d81-8c2a-a8c79b8c8375
+	queryGroup: Queries\Dimensiones
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression query_empleabilidad_sies_nacional =
+		let
+		    Source =
+		"
+		
+		select
+		    anio_publicacion - 1 as anio,
+		    carrera_generica,
+		    cast(empleabilidad_1er_ano as decimal(10,6)) as empleabilidad_1er_anio
+		from uss_datalake_stage.sies_excel_estadisticas_carrera
+		where tipo_institucion = 'Universidades'
+		
+		"
+		in
+		    Source
+	lineageTag: ed5585da-268b-438c-8f09-37fd482fbd87
+	queryGroup: Queries\Detalles
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression query_empleabilidad_sies_universidades =
+		let
+		    Source =
+		    "
+		select
+		    a.anio_publicacion as anio,
+		    a.codigo_institucion,
+		    a.nombre_institucion,
+		    a.acreditacion_institucion as acreditacion_anios,
+		    a.nombre_carrera_generica as carrera_generica,
+		    cast(a.empleabilidad_1er_ano as double) as empleabilidad_1er_anio
+		from uss_datalake_stage.sies_excel_empleabilidad_ingresos a
+		where a.tipo_institucion in ('Universidades','Universidad')
+		"
+		in
+		    Source
+	lineageTag: 0a1b2c3d-0001-4000-8000-000000000010
+	queryGroup: Queries\Detalles
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression mapping_facultad =
+		let
+			Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("Pc9LDsIwDIThu2TdRcObZdQWyKIQpdJIqOr9r4HHdLL8ZNn5s67hkfoYupDfYetcB9NQpKNpHKSTKVXpbJra7MK9SbpSWbqZZkh3atwVe9OniS2DXohsKS8XqnfWKnGGJnZikdiJJLET2OU3MUu+lyXuFd2MvveU+D98/1q8BVa9/QA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [cod_sap = _t, cod_banner = _t]),
+			#"Changed Type" = Table.TransformColumnTypes(Source,{{"cod_banner", type text}, {"cod_sap", type text}})
+		in
+			#"Changed Type"
+	lineageTag: 10aa79a5-b31e-4ad4-b752-1dc38c8e5484
+	queryGroup: Queries\Dimensiones
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression query_encuesta = ```
+		let
+		    Source = "
+		    WITH SeccionesTerminos AS (
+		    SELECT DISTINCT ssbsect_term_code, ssbsect_subj_code, ssbsect_crse_numb
+		    FROM uss_datalake_stage.banner_oracle_saturn_ssbsect
+		),
+		CursoEfectivo AS (
+		    SELECT
+		        st.ssbsect_term_code,
+		        st.ssbsect_subj_code,
+		        st.ssbsect_crse_numb,
+		        c.scbcrse_title,
+		        c.scbcrse_coll_code,
+		        ROW_NUMBER() OVER (
+		            PARTITION BY st.ssbsect_term_code, st.ssbsect_subj_code, st.ssbsect_crse_numb
+		            ORDER BY c.scbcrse_eff_term DESC
+		        ) as rn
+		    FROM SeccionesTerminos st
+		    INNER JOIN uss_datalake_stage.banner_oracle_saturn_scbcrse c
+		        ON st.ssbsect_subj_code = c.scbcrse_subj_code
+		       AND st.ssbsect_crse_numb = c.scbcrse_crse_numb
+		       AND c.scbcrse_eff_term <= st.ssbsect_term_code
+		),
+		NivelEfectivo AS (
+		    SELECT
+		        st.ssbsect_term_code,
+		        st.ssbsect_subj_code,
+		        st.ssbsect_crse_numb,
+		        l.scrlevl_levl_code,
+		        ROW_NUMBER() OVER (
+		            PARTITION BY st.ssbsect_term_code, st.ssbsect_subj_code, st.ssbsect_crse_numb
+		            ORDER BY l.scrlevl_eff_term DESC
+		        ) as rn
+		    FROM SeccionesTerminos st
+		    INNER JOIN uss_datalake_stage.banner_oracle_saturn_scrlevl l
+		        ON st.ssbsect_subj_code = l.scrlevl_subj_code
+		       AND st.ssbsect_crse_numb = l.scrlevl_crse_numb
+		       AND l.scrlevl_eff_term <= st.ssbsect_term_code
+		)
+		
+		SELECT
+		    a.svbtesd_term_code                                    AS ""periodo"",
+		    k.stvterm_acyr_code                                    AS ""año"",
+		    a.svbtesd_crn                                          AS ""nrc"",
+		    a.svbtesd_tssc_code                                    AS ""codigo_encuesta"",
+		    e.svvtssc_desc                                         AS ""nombre_encuesta"",
+		    a.svbtesd_qcod_code                                    AS ""codigo_pregunta"",
+		    g.svbqcod_desc                                         AS ""texto_pregunta"",
+		    f.svvteqa_desc                                         AS ""tipo_pregunta_area"",
+		    a.svbtesd_sdef_seq_num                                 AS ""secuencia"",
+		    ce.scbcrse_title                                       AS ""titulo_oficial_curso"",
+		    b.ssbsect_seq_numb                                     AS ""seccion"",
+		    b.ssbsect_subj_code || b.ssbsect_crse_numb             AS ""cod_asignatura"", 
+		
+		    CASE 
+		        WHEN SUBSTR(a.svbtesd_term_code, 5, 2) IN ('10', '20') 
+		             AND TRIM(UPPER(b.ssbsect_subj_code)) = 'IAGE' 
+		            THEN 'PREGRADO'
+		        WHEN SUBSTR(a.svbtesd_term_code, 5, 2) IN ('05', '15', '25') 
+		             OR TRIM(UPPER(stv.stvlevl_desc)) = 'TRIMESTRAL PREGRADO' 
+		            THEN 'ADVANCE'
+		        ELSE stv.stvlevl_desc 
+		    END AS ""nivel"",
+		
+		    b.ssbsect_camp_code                                    AS ""cod_campus"",
+		    ce.scbcrse_coll_code                                   AS ""cod_facultad"",
+		    b.ssbsect_ssts_code                                    AS ""estado_nrc"",
+		    b.ssbsect_schd_code                                    AS ""componente"",
+		    b.ssbsect_enrl                                         AS ""inscritos"",
+		    b.ssbsect_gradable_ind                                 AS ""calificable"",
+		    a.svbtesd_faculty_pidm                                 AS ""pidm_docente"",
+		    fac.spriden_id                                         AS ""cod_docente"",
+		    fac.spriden_last_name                                  AS ""apellido_docente"",
+		    CONCAT(fac.spriden_first_name, ' ', COALESCE(fac.spriden_search_mi, '')) AS ""nombre_docente"",
+		
+		    COUNT(*)                                               AS ""total_respuestas"",
+		
+		    REPLACE(
+		        CAST(TRY_CAST(a.svbtesd_sdef_weight AS DECIMAL(10, 2)) AS VARCHAR),
+		        '.', ','
+		    )                                                      AS ""ponderación_pregunta"",
+		
+		    SUM(CASE WHEN TRY_CAST(a.svbtesd_pvac_qpoints AS INTEGER) = 0 THEN 1 ELSE 0 END) AS ""votos_nota_0"",
+		    SUM(CASE WHEN TRY_CAST(a.svbtesd_pvac_qpoints AS INTEGER) = 1 THEN 1 ELSE 0 END) AS ""votos_nota_1"",
+		    SUM(CASE WHEN TRY_CAST(a.svbtesd_pvac_qpoints AS INTEGER) = 2 THEN 1 ELSE 0 END) AS ""votos_nota_2"",
+		    SUM(CASE WHEN TRY_CAST(a.svbtesd_pvac_qpoints AS INTEGER) = 3 THEN 1 ELSE 0 END) AS ""votos_nota_3"",
+		    SUM(CASE WHEN TRY_CAST(a.svbtesd_pvac_qpoints AS INTEGER) = 4 THEN 1 ELSE 0 END) AS ""votos_nota_4"",
+		    SUM(CASE WHEN TRY_CAST(a.svbtesd_pvac_qpoints AS INTEGER) = 5 THEN 1 ELSE 0 END) AS ""votos_nota_5"",
+		    SUM(CASE WHEN TRY_CAST(a.svbtesd_pvac_qpoints AS INTEGER) = 6 THEN 1 ELSE 0 END) AS ""votos_nota_6"",
+		    SUM(CASE WHEN TRY_CAST(a.svbtesd_pvac_qpoints AS INTEGER) = 7 THEN 1 ELSE 0 END) AS ""votos_nota_7"",
+		    SUM(CASE WHEN TRY_CAST(a.svbtesd_pvac_qpoints AS INTEGER) IN (1, 2) THEN 1 ELSE 0 END) AS ""votos_1_y_2"",
+		    SUM(CASE WHEN TRY_CAST(a.svbtesd_pvac_qpoints AS INTEGER) IN (4, 5) THEN 1 ELSE 0 END) AS ""votos_4_y_5""
+		
+		FROM uss_datalake_stage.banner_oracle_saturn_svbtesd  AS a
+		INNER JOIN uss_datalake_stage.banner_oracle_saturn_svbtesh AS h
+		    ON  a.svbtesd_term_code       = h.svbtesh_term_code
+		    AND a.svbtesd_crn             = h.svbtesh_crn
+		    AND a.svbtesd_esas_temp_pidm  = h.svbtesh_esas_temp_pidm
+		INNER JOIN uss_datalake_stage.banner_oracle_saturn_ssbsect AS b
+		    ON  a.svbtesd_term_code       = b.ssbsect_term_code
+		    AND a.svbtesd_crn             = b.ssbsect_crn
+		
+		LEFT JOIN CursoEfectivo ce
+		    ON b.ssbsect_term_code = ce.ssbsect_term_code
+		   AND b.ssbsect_subj_code = ce.ssbsect_subj_code
+		   AND b.ssbsect_crse_numb = ce.ssbsect_crse_numb
+		   AND ce.rn = 1
+		
+		LEFT JOIN NivelEfectivo ne
+		    ON b.ssbsect_term_code = ne.ssbsect_term_code
+		   AND b.ssbsect_subj_code = ne.ssbsect_subj_code
+		   AND b.ssbsect_crse_numb = ne.ssbsect_crse_numb
+		   AND ne.rn = 1
+		
+		LEFT JOIN uss_datalake_stage.banner_oracle_saturn_stvlevl AS stv
+		    ON ne.scrlevl_levl_code = stv.stvlevl_code
+		
+		LEFT JOIN uss_datalake_stage.banner_oracle_saturn_spriden  AS fac
+		    ON  a.svbtesd_faculty_pidm    = fac.spriden_pidm
+		    AND fac.spriden_change_ind IS NULL
+		LEFT JOIN uss_datalake_stage.banner_oracle_saturn_svvtssc  AS e
+		    ON  a.svbtesd_tssc_code       = e.svvtssc_code
+		LEFT JOIN uss_datalake_stage.banner_oracle_saturn_svvteqa  AS f
+		    ON  a.svbtesd_teqa_code       = f.svvteqa_code
+		LEFT JOIN uss_datalake_stage.banner_oracle_saturn_svbqcod  AS g
+		    ON  a.svbtesd_qcod_code       = g.svbqcod_code
+		LEFT JOIN uss_datalake_stage.banner_oracle_saturn_stvterm  AS k
+		    ON  a.svbtesd_term_code       = k.stvterm_code
+		
+		-- ✅ FILTRO DE AÑO Y NIVEL
+		  WHERE k.stvterm_acyr_code >= '2024'
+		  and a.svbtesd_sdef_weight > 0
+		
+		GROUP BY
+		    a.svbtesd_term_code,
+		    k.stvterm_acyr_code,
+		    a.svbtesd_crn,
+		    a.svbtesd_tssc_code,
+		    e.svvtssc_desc,
+		    a.svbtesd_qcod_code,
+		    g.svbqcod_desc,
+		    f.svvteqa_desc,
+		    ce.scbcrse_coll_code,
+		    a.svbtesd_sdef_seq_num,
+		    ce.scbcrse_title,
+		    b.ssbsect_seq_numb,
+		    b.ssbsect_subj_code,
+		    b.ssbsect_crse_numb,
+		
+		    CASE 
+		        WHEN SUBSTR(a.svbtesd_term_code, 5, 2) IN ('10', '20') 
+		             AND TRIM(UPPER(b.ssbsect_subj_code)) = 'IAGE' 
+		            THEN 'PREGRADO'
+		        WHEN SUBSTR(a.svbtesd_term_code, 5, 2) IN ('05', '15', '25') 
+		             OR TRIM(UPPER(stv.stvlevl_desc)) = 'TRIMESTRAL PREGRADO' 
+		            THEN 'ADVANCE'
+		        ELSE stv.stvlevl_desc 
+		    END,
+		
+		    b.ssbsect_camp_code,
+		    b.ssbsect_ssts_code,
+		    b.ssbsect_schd_code,
+		    b.ssbsect_enrl,
+		    b.ssbsect_gradable_ind,
+		    a.svbtesd_faculty_pidm,
+		    fac.spriden_id,
+		    fac.spriden_last_name,
+		    fac.spriden_first_name,
+		    fac.spriden_search_mi,
+		    a.svbtesd_sdef_weight;"
+		
+		in
+		    Source
+		```
+	lineageTag: f5141fe3-0caa-406a-80c5-6587d8d7dc44
+	queryGroup: Queries\Dimensiones
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+
+/// Tabla técnica RAW de usuarios para RLS. Padrón fuente única (434 filas, la más reciente al 2026-08-04). No transformar aquí: ver tabla `usuarios`.
+expression raw_usuarios =
+		let
+		    Source =
+		    #table(
+		            type table [
+		                CORREO = text,
+		                FACULTAD = text,
+		                CARRERA = text,
+		                SEDE = text,
+		                NIVEL_ACADEMICO = text
+		            ],
+		            {
+		                {"lorena.boada@uss.cl", "PH", "PSIA,PSIC,PSIS", "PLO,PAP,ONL", "Pregrado,Advance"},
+		                {"marisol.mera@uss.cl", "ALL", "ALL", "CVA,ONL", "ALL"},
+		                {"roger.linarez@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"maria.vergara@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"ivanna.mateluna@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"valeria.barra@uss.cl", "PH", "PSIA,PSIC,PSIS", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"marisel.barrientos@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"andrea.salgado@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"yasna.merino@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"evelyn.sepulveda@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"mariajose.hormazabal@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"francisca.caceres@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"constanza.manqui@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"mauricio.morales@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"daniela.araneda@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"alejandro.rojas@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"erwin.vega@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"mauricio.aguayo@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"clarisa.montecinos@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"claudia.henriquez@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"jorge.melgarejo@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"lorena.silva@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"claudia.contrerasp@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"elizabeth.contreras@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"fernanda.lopezs@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"esteban.molina@uss.cl", "ALL", "ALL", "CVA,ONL", "ALL"},
+		                {"branco.diaz@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"elsa.contreras@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"nicole.briones@uss.cl", "PH", "PSIA,PSIC,PSIS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"carolina.ormazabal@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"tihare.ormazabal@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"tamara.fernandez@uss.cl", "ALL", "ALL", "CVA,ONL", "ALL"},
+		                {"marcelo.uribe@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"estefania.cea@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"diana.bilbao@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"erickson.gallardo@uss.cl", "ALL", "ALL", "PLO,PAP,ONL", "ALL"},
+		                {"tamara.cardenas@uss.cl", "ALL", "ALL", "PLO,PAP,ONL", "ALL"},
+		                {"ingrid.loncon@uss.cl", "ALL", "ALL", "PLO,PAP,ONL", "ALL"},
+		                {"pamela.quezada@uss.cl", "ALL", "ALL", "PLO,PAP,ONL", "ALL"},
+		                {"paula.santana@uss.cl", "ALL", "ALL", "PLO,PAP,ONL", "ALL"},
+		                {"valeria.vargas@uss.cl", "ALL", "ALL", "PLO,PAP,ONL", "ALL"},
+		                {"gina.bautista@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"hernan.caro@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"ignacio.alvarez@uss.cl", "ALL", "ALL", "CVA,ONL", "ALL"},
+		                {"marcela.torres@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"daniela.fernandez@uss.cl", "ALL", "ALL", "CVA,ONL", "Pregrado,Advance"},
+		                {"ursula.munoz@uss.cl", "PH", "PSIA,PSIC,PSIS", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"mariateresa.gutierrez@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"ines.neira@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"elizabeth.sanhueza@uss.cl", "PH", "PSIA,PSIC,PSIS", "CVA,ONL", "Pregrado,Advance"},
+		                {"mario.flores@uss.cl", "ALL", "ALL", "PLO,PAP,ONL", "ALL"},
+		                {"carlos.moreira@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"cristian.valdes@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"natalia.mendezc@uss.cl", "ALL", "ALL", "CVA,ONL", "ALL"},
+		                {"karina.martinez@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"gonzalo.sanhueza@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"bernabe.rivas@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"julia.allende@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"juan.nahuelpan@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"giannina.nardocci@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"ignacio.matamala@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"ivana.lincoleo@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"pablo.rubilar@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"nicolas.chamorro@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"german.barra@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"sergio.quezada@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"diego.perezp@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"marcela.quiroz@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"paulina.rodriguez@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"ivan.garrido@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"jenny.jaramillo@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"antonio.tapia@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"paula.manzo@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"camila.silva@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"ivonne.munoz@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"catalina.bravo@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"fernando.cardenas@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"francisco.cuevas@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"rafael.gonzalez@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"carolina.salinasm@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"aldo.bakit@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"joely.carrasco@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"owana.elizalde@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"juan.torres@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"alejandro.almendras@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"angelica.sanhueza@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"constanza.saez@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"carolina.mardones@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"daniela.orostegui@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"mariela.torres@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"pamela.trejos@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"angelica.tambley@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"cesar.villarroel@uss.cl", "ALL", "ALL", "PLO,PAP,ONL", "ALL"},
+		                {"macarena.solis@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"cristobal.alarcon@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"macarena.fernandez@uss.cl", "CI", "BCSA", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"marco.cedeno@uss.cl", "IN", "DCES.DCEV,DCEX", "CVA,ONL", "ALL"},
+		                {"lorena.liewald@uss.cl", "ALL", "ALL", "CVA,ONL", "ALL"},
+		                {"juan.claro@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"alvaro.espina@uss.cl", "PH", "PSIA,PSIC,PSIS", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"claudio.riquelme@uss.cl", "DC", "TRSO,TRSA,TRSE,TRSS", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"angella.arce@uss.cl", "IN", "DCES.DCEV,DCEX", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"cesar.arredondo@uss.cl", "IN", "ICMI", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"francisco.labbe@uss.cl", "EC", "ICNA,ICOA,ICOM,ICOO,ICOS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"paulette.obreque@uss.cl", "CE", "PDIA", "CVA,ONL", "Pregrado,Advance"},
+		                {"jorge.pedreros@uss.cl", "CR", "FONA", "PLO,PAP,ONL", "Pregrado"},
+		                {"rodrigo.carrasco@uss.cl", "CR", "KINE", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"katherine.araya@uss.cl", "CI", "DBIO", "PLO,PAP,ONL", "Pregrado"},
+		                {"valeria.burgos@uss.cl", "CI", "TMED", "CVA,ONL", "Pregrado"},
+		                {"carolina.mella@uss.cl", "EC", "IECO,AECO,IGEE", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"cedin.maldonado@uss.cl", "CP", "DSPU", "ALL", "ALL"},
+		                {"consuelo.ariasl@uss.cl", "ALL", "ALL", "All", "Postgrado"},
+		                {"jessica.sanmartin@uss.cl", "IN", "All", "All", "Postgrado"},
+		                {"carolina.bascur@uss.cl", "CP", "OBMA", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"claudia.fuenzalida@uss.cl", "CE", "EPAA,EDPA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"mariaangelica.aran@uss.cl", "CE", "EPAA,EDPA", "CVA,ONL", "Pregrado,Advance"},
+		                {"cristian.bahamonde@uss.cl", "EC", "ICOM", "CVA,ONL", "Pregrado"},
+		                {"manuel.cepeda@uss.cl", "IN", "ICIF", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"emilio.jofre@uss.cl", "CR", "LCAF", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"osvaldo.gaete@uss.cl", "MD", "ALL", "TPC,TP2,ONL,PVC", "Postgrado"},
+		                {"javiera.padilla@uss.cl", "IN", "ICIV", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"ignacio.saavedra@uss.cl", "AR", "ARQT", "PLO,PAP,ONL", "Pregrado"},
+		                {"alvaro.opazo@uss.cl", "MV", "MEVE", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"kenneth.bunker@uss.cl", "EC", "ALL", "ALL", "Postgrado"},
+		                {"mauricio.jaraa@uss.cl", "EC", "ICNA,ICOA,ICOM,ICOO,ICOS", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"pablo.chandia@uss.cl", "EC", "ICOA", "PLO,PAP,ONL", "Advance"},
+		                {"kristian.buhring@uss.cl", "MD", "DSPU", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"maritza.silva@uss.cl", "IN", "ICIF,ICFA,ICTO", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"carolina.moraga@uss.cl", "MD", "DSPU", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"daniela.aranedad@uss.cl", "MD", "DSPU", "PLO,PAP,ONL", "ALL"},
+		                {"thierry.desaintp@uss.cl", "IN", "All", "All", "Postgrado"},
+		                {"cintya.borroni@uss.cl", "MV", "MEVE", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"maria.bravop@uss.cl", "IN", "ICMI", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"nelson.becerra@uss.cl", "CE", "PMLC", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"ximena.fernandez@uss.cl", "MD", "DSPU", "CVA,ONL", "All"},
+		                {"rodrigo.barria@uss.cl", "IN", "ICIF", "PLO,PAP,ONL", "Pregrado"},
+		                {"arturo.vargas@uss.cl", "MD", "MEDI", "PLO,PAP,ONL", "Pregrado"},
+		                {"soledad.yermany@uss.cl", "CE", "PEMI", "PLO,PAP,ONL", "Pregrado"},
+		                {"jose.huaiquipan@uss.cl", "IN", "ICIA", "TPC,TP2,ONL,PVC", "Advance"},
+		                {"andres.ulloa@uss.cl", "EC", "ICOM", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"guillermo.fuentes@uss.cl", "EC", "ICNA,ICOA,ICOM,ICOO,ICOS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"barbara.contreras@uss.cl", "PH", "PSIA,PSIC,PSIS", "ALL", "Pregrado,Advance"},
+		                {"alejandra.diazp@uss.cl", "VR", "ALL", "ALL", "ALL"},
+		                {"ana.duran@uss.cl", "RR", "ALL", "ALL", "ALL"},
+		                {"hector.soto@uss.cl", "PR", "ALL", "ALL", "ALL"},
+		                {"jorge.campos@uss.cl", "VA", "ALL", "ALL", "ALL"},
+		                {"soledad.bahamondes@uss.cl", "VA", "ALL", "ALL", "ALL"},
+		                {"camilo.letelier@uss.cl", "CI", "BCSA", "PLO,PAP,ONL", "Pregrado"},
+		                {"maria.menchaca@uss.cl", "DC", "DERE,DERV,DERT", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"angelica.barroso@uss.cl", "ALL", "ALL", "PLO,PAP,ONL", "ALL"},
+		                {"carmen.benavente@uss.cl", "OD", "ODON", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"angelica.basoalto@uss.cl", "EC", "ADPU", "PLO,PAP,ONL", "ALL"},
+		                {"katherine.brintrup@uss.cl", "IN", "IESA", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"daniela.carrillo@uss.cl", "CI", "QYFA", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"marion.chavez@uss.cl", "CI", "QYFA", "PLO,PAP,ONL", "Pregrado"},
+		                {"mariajose.contreras@uss.cl", "IN", "ICIA,ICID,ICIO,ICIS,IIDA,IIDO,IIDV,INIS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"niksa.cottenie@uss.cl", "PH", "PSIA,PSIC,PSIS", "PLO,PAP,ONL", "Pregrado,Advance"},
+		                {"sigrid.domke@uss.cl", "CP", "OBMA", "PLO,PAP,ONL", "Pregrado"},
+		                {"grace.droguett@uss.cl", "CP", "ENFE", "PLO,PAP,ONL", "Pregrado"},
+		                {"francisca.espinosa@uss.cl", "CR", "TEOC", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"fernanda.espinoza@uss.cl", "CI", "TMED", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"pamela.fehrmann@uss.cl", "CR", "NYGA", "CVA,ONL", "Pregrado"},
+		                {"lincoyan.fernandez@uss.cl", "CR", "KINE", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"claudia.fuentes@uss.cl", "IN", "ICID", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"barbara.gonzalez@uss.cl", "EC", "COAS,CTAA,CTAO", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"juan.guerrero@uss.cl", "CR", "KINE", "PLO,PAP,ONL", "Pregrado"},
+		                {"carlos.maillet@uss.cl", "AR", "ALL", "ALL", "Postgrado"},
+		                {"gabriel.mansilla@uss.cl", "CR", "TEOC", "PLO,PAP,ONL", "Pregrado"},
+		                {"daniela.maraboli@uss.cl", "CR", "NYGA", "ALL", "Pregrado"},
+		                {"texia.medina@uss.cl", "CP", "ENFE", "CVA,ONL", "Pregrado"},
+		                {"dominique.mengin@uss.cl", "OD", "ODON", "PLO,PAP,ONL", "Pregrado"},
+		                {"alvaro.opitz@uss.cl", "CR", "NYGA", "PLO,PAP,ONL", "Pregrado"},
+		                {"eduardo.ortega@uss.cl", "MD", "MEDI", "CVA,ONL", "Pregrado"},
+		                {"gina.osorio@uss.cl", "DC", "DERE,DERV,DERT", "CVA,ONL", "Pregrado,Advance"},
+		                {"sebastian.pasten@uss.cl", "IN", "ICID", "PLO,PAP,ONL", "Pregrado"},
+		                {"nelson.jaime@uss.cl", "DC", "TRSO,TRSA,TRSE,TRSS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"cecilia.ponce@uss.cl", "CR", "TEOC", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"nathalie.rehbein@uss.cl", "IN", "ICIA", "PLO,PAP,ONL", "Advance"},
+		                {"lilian.reyes@uss.cl", "CI", "BIOQ", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"maria.riquelme@uss.cl", "OD", "ODON", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"daniel.rojas@uss.cl", "CI", "QYFA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"marcela.rojas@uss.cl", "CR", "KINE", "CVA,ONL", "Pregrado"},
+		                {"guillermo.santibanez@uss.cl", "MV", "MEVE", "PLO,PAP,ONL", "Pregrado"},
+		                {"fernando.seguel@uss.cl", "OD", "ODON", "CVA,ONL", "Pregrado"},
+		                {"ruben.soto@uss.cl", "CR", "TEOC", "CVA,ONL", "Pregrado"},
+		                {"luis.tiznado@uss.cl", "AR", "DISN", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"alexandra.torres@uss.cl", "CP", "ENFE", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"anita.zapata@uss.cl", "IN", "ICPI", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"mariadelpilar.campos@uss.cl", "CI", "BCSA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"javier.urra@uss.cl", "CI", "TMED", "PLO,PAP,ONL", "Pregrado"},
+		                {"mabel.cantuarias@uss.cl", "CE", "PHYG", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"mariapaz.olavarria@uss.cl", "DC", "DERE,DERV,DERT", "PLO,PAP,ONL", "Pregrado,Advance"},
+		                {"veronica.piriz@uss.cl", "EC", "IECO,IGEE,IESA", "PLO,PAP,ONL", "Pregrado"},
+		                {"patricio.escobar@uss.cl", "AR", "ARQT", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"manuel.rivero@uss.cl", "IN", "ICID", "CVA,ONL", "Pregrado"},
+		                {"cristobal.riffo@uss.cl", "AR", "ARQT", "CVA,ONL", "Pregrado"},
+		                {"natalia.ojeda@uss.cl", "PH", "PSIA,PSIC,PSIS", "CVA,ONL", "Pregrado,Advance"},
+		                {"solange.siegle@uss.cl", "CE", "PEGB", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"christopher.biermann@uss.cl", "CR", "FONA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"nicolas.delriol@uss.cl", "AR", "ARQT", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"gabriel.alkalay@uss.cl", "IN", "ICIA,ICID,ICIO,ICIS,IIDA,IIDO,IIDV,INIS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"karena.espinoza@uss.cl", "CI", "TMED", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"emilio.martinez@uss.cl", "MV", "MEVE", "CVA,ONL", "Pregrado"},
+		                {"pamela.ivanovic@uss.cl", "CP", "ENFE", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"romina.castro@uss.cl", "CE", "EPAA,EDPA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"david.naranjo@uss.cl", "PH", "PSIA,PSIC,PSIS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"estefania.narvaez@uss.cl", "CE", "PDIT", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"gabriela.fajardo@uss.cl", "EC", "ADPA,ADPO,ADPS,ADPU,IAEA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"carolina.heiremans@uss.cl", "PH", "BHCS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"viviana.poblete@uss.cl", "CE", "EPAA,EDPA", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"yazmina.pleticosic@uss.cl", "CE", "EDUC", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"jorge.zapata@uss.cl", "CE", "PFPM", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"carla.alvarez@uss.cl", "CE", "PEMI", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"jessica.bastias@uss.cl", "CE", "PDIT", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"maria.tapia@uss.cl", "CE", "PDIA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"adriana.mansilla@uss.cl", "CE", "PDIA", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"rodrigo.pradenas@uss.cl", "CE", "PEDI", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"lucia.bustamante@uss.cl", "CE", "PDIA", "PLO,PAP,ONL", "Pregrado,Advance"},
+		                {"loreto.ureta@uss.cl", "CE", "PEDI", "PLO,PAP,ONL", "Pregrado"},
+		                {"pia.saavedrau@uss.cl", "CE", "PDIT", "PLO,PAP,ONL", "Pregrado,Advance"},
+		                {"paulina.salas@uss.cl", "CE", "PDIT", "CVA,ONL", "Pregrado,Advance"},
+		                {"sergio.mendez@uss.cl", "MD", "ALL", "ALL", "Postgrado"},
+		                {"antonio.garrido@uss.cl", "IN", "ICID", "CVA,ONL", "Pregrado"},
+		                {"carlos.escobarza@uss.cl", "CI", "DBIO", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"marcela.sepulveda@uss.cl", "CI", "DBIO", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"hector.torres@uss.cl", "CI", "DMOR", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"jimena.vasquez@uss.cl", "CI", "DMOR", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"patricio.chavez@uss.cl", "VA", "ALL", "ALL", "ALL"},
+		                {"maria.fernandezs@uss.cl", "ALL", "ALL", "BES", "ALL"},
+		                {"berta.henriquez@uss.cl", "CI", "DBIO", "CVA,ONL", "Pregrado"},
+		                {"hector.sanmartin@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"nicolas.valenzuela@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"carolina.gatica@uss.cl", "ALL", "ALL", "ALL", "Postgrado"},
+		                {"mauricio.hidalgob@uss.cl", "IN", "ALL", "ALL", "Postgrado"},
+		                {"guillermo.tobar@uss.cl", "PH", "ALL", "PLO,PAP,ONL", "ALL"},
+		                {"sandra.ermann@uss.cl", "PH", "ALL", "ALL", "ALL"},
+		                {"jose.caro@uss.cl", "MD", "MEDI", "PLO,PAP,ONL", "Pregrado"},
+		                {"margarita.lopez@uss.cl", "EC", "ADPA,ADPO,ADPS,ADPU,IAEA", "ALL", "Pregrado,Advance"},
+		                {"rudy.carrasco@uss.cl", "IN", "ICPI", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"cecilia.aldunate@uss.cl", "AR", "ALL", "ALL", "Postgrado"},
+		                {"lucas.serrano@uss.cl", "EC", "ADPU,ADPA", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"jorge.gajardo@uss.cl", "CE", "ALL", "TPC,TP2,ONL,PVC", "Postgrado"},
+		                {"wanda.yanez@uss.cl", "CE", "PEMI", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"paola.espinoza@uss.cl", "VM", "ALL", "ALL", "Postgrado"},
+		                {"erika.poblete@uss.cl", "VM", "ALL", "ALL", "Postgrado"},
+		                {"maria.montecinos@uss.cl", "CP", "OBMA", "CVA,ONL", "Pregrado"},
+		                {"fernanda.palacios@uss.cl", "IN", "ICIV", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"maria.feuereisen@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"marietta.castro@uss.cl", "AR", "DISE", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"daniela.munoz@uss.cl", "CE", "PEDI", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"orietta.bahamondes@uss.cl", "CR", "FONA", "CVA,ONL", "Pregrado"},
+		                {"constanza.caicha@uss.cl", "EC", "ALL", "CVA,ONL", "Postgrado"},
+		                {"paola.gaytan@uss.cl", "EC", "ALL", "ALL", "Postgrado"},
+		                {"ignacio.rodriguez@uss.cl", "MD", "MEDI", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"marion.soto@uss.cl", "DC", "DERE,DERV,DERT", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"leonardo.correa@uss.cl", "EC", "ICNA,ICOA,ICOM,ICOO,ICOS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"sarai.ponce@uss.cl", "DC", "DERE,DERV,DERT", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"gonzalo.sancheza@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"mauricio.espindola@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"ruben.delpino@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"julio.sepulveda@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"carol.urrutia@uss.cl", "ALL", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"laurys.cardenas@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"catalina.ulloa@uss.cl", "ALL", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"luis.camposs@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"walter.reccius@uss.cl", "DC", "DERE,DERV,DERT", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"lina.rodriguez@uss.cl", "CR", "FONA", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"marcelo.alvarez@uss.cl", "CI", "TMED", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"ivonne.brevis@uss.cl", "MD", "MEDI", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"fabiola.latorre@uss.cl", "CI", "BCSA", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"gustavo.navarro@uss.cl", "IN", "ICIA,ICID,ICIO,ICIS,IIDA,IIDO,IIDV,INIS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"javier.neumann@uss.cl", "MV", "MEVE", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"karen.niklitschek@uss.cl", "OD", "ODON", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"juan.pacheco@uss.cl", "CI", "DMOR", "PLO,PAP,ONL", "Pregrado"},
+		                {"gonzalo.gutierrez@uss.cl", "AR", "ARQT", "PLO,PAP,ONL", "Pregrado"},
+		                {"andrea.hidalgo@uss.cl", "CR", "NYGA", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"carmen.honores@uss.cl", "MD", "PFME", "PLO,PAP,ONL", "Pregrado"},
+		                {"steffi.landskron@uss.cl", "CR", "TEOC", "CVA,ONL", "Pregrado"},
+		                {"diana.marchant@uss.cl", "OD", "ODON", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"pilar.munoz@uss.cl", "PH", "PSIA,PSIC,PSIS", "PLO,PAP,ONL", "Pregrado,Advance"},
+		                {"jessica.navarro@uss.cl", "CR", "NYGA", "PLO,PAP,ONL", "Pregrado"},
+		                {"francisca.pacheco@uss.cl", "IN", "ICPI", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"alex.rios@uss.cl", "CR", "TEOC", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"margarita.riquelme@uss.cl", "EC", "ADPU,ADPA", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"maria.rodriguezr@uss.cl", "CP", "OBMA", "PLO,PAP,ONL", "Pregrado"},
+		                {"carlos.rosas@uss.cl", "MD", "MEDI", "CVA,ONL", "Pregrado"},
+		                {"daniel.sandoval@uss.cl", "IN", "ALL", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"camila.soazo@uss.cl", "IN", "ICIA,ICID,ICIO,ICIS,IIDA,IIDO,IIDV,INIS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"cristian.solis@uss.cl", "CI", "DBIO", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"veronica.soto@uss.cl", "CI", "TMED", "PLO,PAP,ONL", "Pregrado"},
+		                {"patricia.tremont@uss.cl", "IN", "ALL", "ALL", "Advance"},
+		                {"karin.wegmann@uss.cl", "CI", "BCSA", "CVA,ONL", "Pregrado"},
+		                {"maggie.cerna@uss.cl", "MD", "MEDI", "ALL", "Pregrado"},
+		                {"marcela.silva@uss.cl", "MD", "ALL", "ALL", "ALL"},
+		                {"veronica.aguilar@uss.cl", "CR", "TEOC", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"juan.andrades@uss.cl", "CI", "QYFA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"veronica.aravena@uss.cl", "OD", "ODON", "CVA,ONL", "Pregrado"},
+		                {"sebastian.baez@uss.cl", "CR", "KINE", "CVA,ONL", "Pregrado"},
+		                {"paula.barlupo@uss.cl", "CR", "KINE", "PLO,PAP,ONL", "Pregrado"},
+		                {"karol.briceno@uss.cl", "CE", "PFPM", "PLO,PAP,ONL", "Pregrado,Advance"},
+		                {"soledad.catalan@uss.cl", "CP", "OBMA", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"maria.colarte@uss.cl", "CP", "ENFE", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"karin.delcampo@uss.cl", "CI", "TMED", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"osvaldo.dominguez@uss.cl", "MV", "MEVE", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"claudio.figueroa@uss.cl", "CI", "BIOQ", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"yonathan.fuentealba@uss.cl", "IN", "ICID", "PLO,PAP,ONL", "Pregrado"},
+		                {"carlos.fuentes@uss.cl", "EC", "ICOM", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"alfredo.torres@uss.cl", "CI", "QYFA", "CVA,ONL", "Pregrado"},
+		                {"beatriz.llanos@uss.cl", "DC", "DERE,DERV,DERT", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"jorge.rodriguez@uss.cl", "CP", "OBMA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"alejandra.sanzana@uss.cl", "CE", "EPAA,EDPA", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"milena.vonrubke@uss.cl", "AR", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"nataly.gonzalez@uss.cl", "CR", "NYGA", "CVA,ONL", "Pregrado"},
+		                {"valentina.hormazabal@uss.cl", "CP", "OBMA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"carolina.cornejoo@uss.cl", "EC", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"felipe.santana@uss.cl", "CI", "TMED", "CVA,ONL", "Pregrado"},
+		                {"jorge.castillob@uss.cl", "EC", "ICNA,ICOA,ICOM,ICOO,ICOS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"catalina.linares@uss.cl", "DC", "TRSO,TRSA,TRSE,TRSS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"vanesa.munoz@uss.cl", "EC", "ADPU", "PLO,PAP,ONL", "Pregrado"},
+		                {"karina.jimenez@uss.cl", "CE", "PEMI", "PLO,PAP,ONL", "Pregrado"},
+		                {"eduardo.oelckers@uss.cl", "EC", "ICOM", "PLO,PAP,ONL", "Pregrado"},
+		                {"maria.catalan@uss.cl", "CP", "ENFE", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"javiera.lopez@uss.cl", "AR", "ARQT", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"gustavo.salinas@uss.cl", "EC", "IECO,AECO,IGEE", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"camila.reveco@uss.cl", "AR", "DISN", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"erich.leighton@uss.cl", "CE", "PFPM", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"danny.vargas@uss.cl", "PH", "PSIA,PSIC,PSIS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"paula.cancino@uss.cl", "CR", "TEOC", "PLO,PAP,ONL", "Pregrado"},
+		                {"patricia.decarvalho@uss.cl", "CI", "DBIO", "CVA,ONL", "Pregrado"},
+		                {"jorge.devia@uss.cl", "CP", "OBMA", "CVA,ONL", "Pregrado"},
+		                {"tito.olavarria@uss.cl", "EC", "ADPA,ADPO,ADPS,ADPU,IAEA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"paula.olivera@uss.cl", "DC", "DERE,DERV,DERT", "CVA,ONL", "Pregrado,Advance"},
+		                {"marcela.munoz@uss.cl", "CI", "TMED", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"juan.palma@uss.cl", "CI", "TMED", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"carlos.roldan@uss.cl", "EC", "ICOM", "CVA,ONL", "Pregrado"},
+		                {"jessica.vidal@uss.cl", "PH", "PSIA,PSIC,PSIS", "CVA,ONL", "Pregrado,Advance"},
+		                {"camila.diaz@uss.cl", "CE", "PEMI", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"solange.barria@uss.cl", "CE", "PDIA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"natalia.ulloa@uss.cl", "CP", "ENFE", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"paola.sanchez@uss.cl", "CI", "DBIO", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"maria.delrio@uss.cl", "MD", "MEDI", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"cristobal.lagos@uss.cl", "EC", "COAS,CTAA,CTAO", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"victoria.opazo@uss.cl", "AR", "ARQT", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"nolbert.morales@uss.cl", "IN", "DCES.DCEV,DCEX", "PLO,PAP,ONL", "Pregrado,Advance"},
+		                {"marco.alsina@uss.cl", "IN", "ICIF", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"rene.ramirez@uss.cl", "MV", "MEVE", "PLO,PAP,ONL", "Pregrado"},
+		                {"exequiel.llanos@uss.cl", "CE", "PFPM", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"maria.marcos@uss.cl", "PH", "PSIA,PSIC,PSIS", "PLO,PAP,ONL", "Pregrado,Advance"},
+		                {"almeira.sampson@uss.cl", "IN", "ALL", "CVA,ONL", "Pregrado"},
+		                {"claudia.rojas@uss.cl", "IN", "ICIF", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"veronica.crisostomo@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"maripaz.rivera@uss.cl", "CR", "NYGA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"veronica.torres@uss.cl", "CI", "QYFA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"daniela.barriga@uss.cl", "CP", "ENFE", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"paz.carcamo@uss.cl", "CP", "ENFE", "CVA,ONL", "Pregrado"},
+		                {"alexander.silvaf@uss.cl", "OD", "ODON", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"fernanda.castro@uss.cl", "PH", "PSIA,PSIC,PSIS", "CVA,ONL", "Pregrado,Advance"},
+		                {"alejandra.contrerase@uss.cl", "PH", "PSIA,PSIC,PSIS", "CVA,ONL", "Pregrado,Advance"},
+		                {"diego.jara@uss.cl", "CE", "PFPM", "CVA,ONL", "Pregrado,Advance"},
+		                {"natalia.venegoni@uss.cl", "CE", "PEFI", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"paula.torres@uss.cl", "DC", "DERE,DERV,DERT", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"kevyn.lazo@uss.cl", "AR", "DISE", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"waleska.medel@uss.cl", "MD", "MEDI", "PLO,PAP,ONL", "Pregrado"},
+		                {"cristian.garcial@uss.cl", "DC", "DERE,DERV,DERT", "PLO,PAP,ONL", "Pregrado,Advance"},
+		                {"felipe.olave@uss.cl", "CI", "QYFA", "PLO,PAP,ONL", "Pregrado"},
+		                {"alejandra.hurtado@uss.cl", "EC", "ICNA,ICOA,ICOM,ICOO,ICOS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"elsa.quezada@uss.cl", "IN", "ICID", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"enrique.paredes@uss.cl", "MV", "MEVE", "CVA,ONL", "Pregrado"},
+		                {"nicolas.diban@uss.cl", "EC", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"nadia.farina@uss.cl", "EC", "ALL", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "ALL"},
+		                {"roberto.pereira@uss.cl", "EC", "ICNA,ICOA,ICOM,ICOO,ICOS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"javier.antileol@uss.cl", "CI", "QYFA", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"domingo.phillips@uss.cl", "OD", "ODON", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"patricio.delgado@uss.cl", "CE", "PFPM", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"rebeca.soto@uss.cl", "CE", "PMLC", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"belen.ortega@uss.cl", "CE", "PDIA", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"andres.parada@uss.cl", "CE", "PEGB", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"pilar.calderon@uss.cl", "PH", "ALL", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"francisca.gonzaleza@uss.cl", "CE", "PDIA", "CVA,ONL", "Pregrado,Advance"},
+		                {"tamara.espinoza@uss.cl", "CE", "EPAA,EDPA", "PLO,PAP,ONL", "Pregrado,Advance"},
+		                {"carlos.ibarra@uss.cl", "CE", "ALL", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"teresita.bustamante@uss.cl", "AR", "ARQT", "CVA,ONL", "Pregrado"},
+		                {"felipe.estay@uss.cl", "EC", "IECO,IGEE,IESA", "PLO,PAP,ONL", "Pregrado"},
+		                {"maria.bravo@uss.cl", "CI", "BIOQ", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"dayra.escudero@uss.cl", "CI", "BCSA", "ALL", "Pregrado"},
+		                {"carla.palma@uss.cl", "CE", "PEMI", "ALL", "Pregrado"},
+		                {"jaime.jaimes@uss.cl", "CE", "EPAA,EDPA", "CVA,ONL", "Pregrado,Advance"},
+		                {"lorena.ferreira@uss.cl", "EC", "ADPA,ADPO,ADPS,ADPU,IAEA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"andrea.diaz@uss.cl", "CE", "PDIT", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"tatiana.tatter@uss.cl", "CE", "EPAA,EDPA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"ricardo.paredes@uss.cl", "CE", "PDIA", "PLO,PAP,ONL", "Pregrado,Advance"},
+		                {"lizette.cenzano@uss.cl", "CE", "ALL", "CVA,ONL", "Pregrado,Advance"},
+		                {"mariluz.nieva@uss.cl", "CE", "EDUC", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"alberto.martinez@uss.cl", "EC", "ADPA,ADPO,ADPS,ADPU,IAEA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"gabriela.ludwig@uss.cl", "EC", "ICOM", "CVA,ONL", "Pregrado"},
+		                {"nicole.ortiz@uss.cl", "EC", "ICOA", "TPC,TP2,ONL,PVC", "Advance"},
+		                {"paloma.prieto@uss.cl", "PH", "PSIA,PSIC,PSIS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"valentina.ariasa@uss.cl", "DC", "DERE,DERV,DERT", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"constanza.guerra@uss.cl", "CR", "FONA", "CVA,ONL", "Pregrado"},
+		                {"paola.meza@uss.cl", "IN", "ICPI", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"paulina.moraga@uss.cl", "OD", "ODON", "PLO,PAP,ONL", "Pregrado"},
+		                {"nolvia.munoz@uss.cl", "CP", "ENFE", "PLO,PAP,ONL", "Pregrado"},
+		                {"emilia.solis@uss.cl", "CR", "KINE", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"angelica.torresr@uss.cl", "CR", "FONA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"lisette.bazignan@uss.cl", "PH", "PSIA,PSIC,PSIS", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"madeleine.benavente@uss.cl", "EC", "ADPU,ADPA", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"daisy.contreras@uss.cl", "PH", "PSIA,PSIC,PSIS", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"fabiola.obreque@uss.cl", "IN", "ICIA", "TPC,TP2,ONL,PVC", "Advance"},
+		                {"constanza.soto@uss.cl", "CR", "KINE", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"camila.toledo@uss.cl", "CE", "PEDI", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"felipe.pavez@uss.cl", "DC", "DERE,DERV,DERT", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"patricio.venegas@uss.cl", "EC", "ALL", "ALL", "Pregrado,Advance"},
+		                {"edelmira.fernandez@uss.cl", "CI", "QYFA", "TPC,TP2,ONL,PVC", "Pregrado"},
+		                {"rene.mejias@uss.cl", "IN", "ICIA,ICID,ICIO,ICIS,IIDA,IIDO,IIDV,INIS", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado,Advance"},
+		                {"olga.navarro@uss.cl", "DC", "TRSO,TRSA,TRSE,TRSS", "TPC,TP2,ONL,PVC", "Pregrado,Advance"},
+		                {"guillermo.montero@uss.cl", "CI", "QYFA", "LPS,BES,CES,RCG,OGE,ONL,CMS,CIZ", "Pregrado"},
+		                {"eliecer.yevenes@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"daniel.barbera@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"felipe.riquelme@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"natali.perez@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"vania.perez@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"ignacio.gonzalez@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"claudio.gelmi@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"guillermo.santana@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"cristian.roman@uss.cl", "ALL", "ALL", "ALL", "ALL"},
+		                {"marcela.molina@uss.cl", "ALL", "ICIA, ICIO, ITAA, FIIO, FITA, FITO, ICIAA, ICIAO, ICFA, ICTO, IESA, IIDA, IIDO, ILTA, ITCA, ITCO, IPRA", "ALL", "ALL"},
+		                {"macarena.apablaza@uss.cl", "ALL", "ICOA, IAEA, CTAA, ICNA,IAEO, IAEA, IAES, CTAO", "ALL", "ALL"},
+		                {"carola.duran@uss.cl", "ALL", "ICOA, IAEA, CTAA, ICNA,IAEO, IAEA, IAES, CTAO", "ALL", "ALL"},
+		                {"ignacio.hue@uss.cl", "PH", "FILS,CFIN,FORI,FORO", "ALL", "ALL"},
+		                {"katherine.jara@uss.cl", "PH", "FILS,CFIN,FORI,FORO", "ALL", "ALL"},
+		                {"luisfelipe.rodriguez", "PH", "FILS,CFIN,FORI,FORO", "PAP", "ALL"},
+		                {"norman.vera@uss.cl", "PH", "FILS,CFIN,FORI,FORO", "TPC,TP2,ONL,PVC", "ALL"},
+		                {"sandra.palma@uss.cl", "PH", "FILS,CFIN,FORI,FORO", "CVA,ONL", "ALL"},
+		                {"ext.carlos.munoz@uss.cl", "ALL", "ALL", "ALL", "Pregrado"},
+		                {"ext.ignacio.germain@uss.cl", "ALL", "ALL", "ALL", "Advance"}
+		            }
+		        )
+		in
+		    Source
+	lineageTag: 7b021d87-1f43-488e-90f5-4692a6cbd844
+	queryGroup: RLS
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+/// Consulta origen mongodb_dev.campus (misma fuente que MODUSS Unificado). Devuelve cod_campus/campus/sedename.
+expression query_dim_campus =
+		let
+		
+				    Source = "
+		
+				WITH ranked as (
+		
+				SELECT
+		
+				code,
+		
+				--ddress,
+		
+				name,
+		
+				sedename,
+		
+				row_number() over(partition by code order by createdat desc) as rn
+		
+				FROM uss_datalake_stage.sam_mongodb_retenciones_campus
+		
+				)
+		
+				SELECT
+		
+				code as cod_campus,
+		
+				name as campus,
+		
+				--address as direccion,
+		
+				sedename
+		
+				FROM ranked
+		
+				WHERE rn = 1
+		
+				"
+		
+				in
+		
+				    Source
+	lineageTag: b1e3c4a2-5f6d-47a8-9c2e-1a3b5c7d9e0f
+	queryGroup: Queries\Dimensiones
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

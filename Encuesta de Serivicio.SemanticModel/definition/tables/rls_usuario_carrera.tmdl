@@ -1,0 +1,47 @@
+/// Tabla tecnica RLS por carrera. Oculta del panel de campos.
+table rls_usuario_carrera
+	lineageTag: 3f405162-7384-4596-a7b8-293041526c7d
+
+	column correo
+		dataType: string
+		lineageTag: 40516273-8495-46a7-b8c9-30415263748e
+		summarizeBy: none
+		sourceColumn: correo
+
+		annotation SummarizationSetBy = Automatic
+
+	column sap_cod_carrera
+		dataType: string
+		lineageTag: 51627384-95a6-47b8-c9d0-4152637485ef
+		summarizeBy: none
+		sourceColumn: sap_cod_carrera
+
+		annotation SummarizationSetBy = Automatic
+
+	partition rls_usuario_carrera = m
+		mode: import
+		queryGroup: RLS
+		source =
+				let
+				    Source = usuarios,
+				
+				    SelectCols = Table.SelectColumns(Source, {"CORREO", "CARRERA"}),
+				
+				    Split = Table.TransformColumns(
+				        SelectCols,
+				        {{"CARRERA", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv)}}
+				    ),
+				
+				    Expand = Table.ExpandListColumn(Split, "CARRERA"),
+				
+				    Filter = Table.SelectRows(Expand, each [CARRERA] <> null and [CARRERA] <> ""),
+				
+				    Distinct = Table.Distinct(Filter),
+				    #"Renamed Columns" = Table.RenameColumns(Distinct,{{"CORREO", "correo"}, {"CARRERA", "sap_cod_carrera"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

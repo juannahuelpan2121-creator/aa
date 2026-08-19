@@ -1,0 +1,2424 @@
+cultureInfo es-ES
+
+	linguisticMetadata =
+			{
+			  "Version": "4.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "dim_facultad.sap_facultad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_facultad",
+			          "ConceptualProperty": "sap_facultad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sap facultad": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "sap_facultad": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "Facultad": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_nivelacademico.nivel_academico": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_nivelacademico",
+			          "ConceptualProperty": "nivel_academico"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nivel academico": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nivel_academico": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_carrera.carrera_banner_agrupada": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_carrera",
+			          "ConceptualProperty": "carrera_banner_agrupada"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "carrera banner agrupada": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "carrera_banner_agrupada": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_nivelacademico": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_nivelacademico"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dim nivelacademico": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "dim_nivelacademico": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_nivelacademico.cod_nivel_academico": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_nivelacademico",
+			          "ConceptualProperty": "cod_nivel_academico"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cod nivel academico": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "cod_nivel_academico": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_nivelacademico.orden": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_nivelacademico",
+			          "ConceptualProperty": "orden"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "orden": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "carga_real": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "encuesta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "carga real": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "carga_real": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_carrera": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_carrera"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dim carrera": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "dim_carrera": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_carrera.sap_cod_carrera": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_carrera",
+			          "ConceptualProperty": "sap_cod_carrera"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sap cod carrera": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "sap_cod_carrera": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "cod carrera": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "dim_carrera.banner_carrera": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_carrera",
+			          "ConceptualProperty": "banner_carrera"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "banner carrera": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "banner_carrera": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_carrera.sap_cod_facultad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_carrera",
+			          "ConceptualProperty": "sap_cod_facultad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "sap cod facultad": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "sap_cod_facultad": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_carrera.nombre_cod_carrera": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_carrera",
+			          "ConceptualProperty": "nombre_cod_carrera"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nombre cod carrera": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nombre_cod_carrera": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_carrera.sap_facultad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_carrera",
+			          "ConceptualProperty": "sap_facultad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sap facultad": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "sap_facultad": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_carrera.nivel_academico": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_carrera",
+			          "ConceptualProperty": "nivel_academico"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nivel academico": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nivel_academico": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_carrera.clasificacion_nivel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_carrera",
+			          "ConceptualProperty": "clasificacion_nivel"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "clasificacion nivel": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "clasificacion_nivel": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_carrera.cod_nivel_academico": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_carrera",
+			          "ConceptualProperty": "cod_nivel_academico"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "cod nivel academico": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "cod_nivel_academico": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_facultad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_facultad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dim facultad": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "dim_facultad": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_facultad.sap_cod_facultad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_facultad",
+			          "ConceptualProperty": "sap_cod_facultad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sap cod facultad": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "sap_cod_facultad": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_facultad.cod_banner": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_facultad",
+			          "ConceptualProperty": "cod_banner"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cod banner": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "cod_banner": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "banner": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "notable": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "outstanding": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "good": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "cod poster": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "cod streamer": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "poster": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "streamer": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "cod sign": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "cod flag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "cod standard": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        }
+			      ]
+			    },
+			    "carga_real.prefijo_materia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "encuesta",
+			          "ConceptualProperty": "Prefijo_Materia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "prefijo materia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Prefijo_Materia": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_carga_real": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas Carga Real"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "medidas carga real": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "medida carga real": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_carga_real.encabezado_carga_real": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas Carga Real",
+			          "ConceptualProperty": "Encabezado_Carga_Real"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "encabezado carga real": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Encabezado_Carga_Real": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_carga_real.horas_finale": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas Carga Real",
+			          "ConceptualProperty": "HORAS_FINALES"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "horas finale": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "HORAS_FINALES": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "hora culmination": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "hora dénouement": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "hora denouement": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "hora ending": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "hora end": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "hora climax": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "hora finish": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_carga_real.horas_programada": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas Carga Real",
+			          "ConceptualProperty": "HORAS_PROGRAMADAS"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "horas programada": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "HORAS_PROGRAMADAS": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_carga_real.incritos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas Carga Real",
+			          "ConceptualProperty": "INCRITOS"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "incritos": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "INSCRITOS": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_carga_real.vacante": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas Carga Real",
+			          "ConceptualProperty": "VACANTES"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "vacante": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "carga_real_has_tipo_horario": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.tipo_horario": {
+			          "Target": {
+			            "Entity": "carga_real.tipo_horario"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.tipo_horario"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_tipo_horarios"
+			        }
+			      ]
+			    },
+			    "carga_real_has_horas_finale": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.horas_finale": {
+			          "Target": {
+			            "Entity": "carga_real.horas_finale"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.horas_finale"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_horas_finales"
+			        }
+			      ]
+			    },
+			    "carga_real_has_horas_programada": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.horas_programada": {
+			          "Target": {
+			            "Entity": "carga_real.horas_programada"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.horas_programada"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_horas_programadas"
+			        }
+			      ]
+			    },
+			    "carga_real_has_descriptor_grado": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.descriptor_grado": {
+			          "Target": {
+			            "Entity": "carga_real.descriptor_grado"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.descriptor_grado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_descriptor_grados"
+			        }
+			      ]
+			    },
+			    "carga_real_has_grado": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.grado": {
+			          "Target": {
+			            "Entity": "carga_real.grado"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.grado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_grados"
+			        }
+			      ]
+			    },
+			    "carga_real_has_docente": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.docente": {
+			          "Target": {
+			            "Entity": "carga_real.docente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.docente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_docentes"
+			        }
+			      ]
+			    },
+			    "carga_real_has_rut_docente": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.rut_docente": {
+			          "Target": {
+			            "Entity": "carga_real.rut_docente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.rut_docente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_rut_docentes"
+			        }
+			      ]
+			    },
+			    "dim_facultad_has_cod_banner": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_facultad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_facultad": {
+			          "Target": {
+			            "Entity": "dim_facultad"
+			          }
+			        },
+			        "dim_facultad.cod_banner": {
+			          "Target": {
+			            "Entity": "dim_facultad.cod_banner"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_facultad"
+			            },
+			            "Object": {
+			              "Role": "dim_facultad.cod_banner"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_facultads_have_cod_banners"
+			        }
+			      ]
+			    },
+			    "dim_facultad_has_sap_cod_facultad": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_facultad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_facultad": {
+			          "Target": {
+			            "Entity": "dim_facultad"
+			          }
+			        },
+			        "dim_facultad.sap_cod_facultad": {
+			          "Target": {
+			            "Entity": "dim_facultad.sap_cod_facultad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_facultad"
+			            },
+			            "Object": {
+			              "Role": "dim_facultad.sap_cod_facultad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_facultads_have_sap_cod_facultads"
+			        }
+			      ]
+			    },
+			    "dim_carrera_has_clasificacion_nivel": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_carrera"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_carrera": {
+			          "Target": {
+			            "Entity": "dim_carrera"
+			          }
+			        },
+			        "dim_carrera.clasificacion_nivel": {
+			          "Target": {
+			            "Entity": "dim_carrera.clasificacion_nivel"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_carrera"
+			            },
+			            "Object": {
+			              "Role": "dim_carrera.clasificacion_nivel"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_carrera_have_clasificacion_nivels"
+			        }
+			      ]
+			    },
+			    "dim_carrera_has_nivel_academico": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_carrera"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_carrera": {
+			          "Target": {
+			            "Entity": "dim_carrera"
+			          }
+			        },
+			        "dim_carrera.nivel_academico": {
+			          "Target": {
+			            "Entity": "dim_carrera.nivel_academico"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_carrera"
+			            },
+			            "Object": {
+			              "Role": "dim_carrera.nivel_academico"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_carrera_have_nivel_academicos"
+			        }
+			      ]
+			    },
+			    "dim_carrera_has_sap_facultad": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_carrera"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_carrera": {
+			          "Target": {
+			            "Entity": "dim_carrera"
+			          }
+			        },
+			        "dim_carrera.sap_facultad": {
+			          "Target": {
+			            "Entity": "dim_carrera.sap_facultad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_carrera"
+			            },
+			            "Object": {
+			              "Role": "dim_carrera.sap_facultad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_carrera_have_sap_facultads"
+			        }
+			      ]
+			    },
+			    "dim_carrera_has_nombre_cod_carrera": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_carrera"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_carrera": {
+			          "Target": {
+			            "Entity": "dim_carrera"
+			          }
+			        },
+			        "dim_carrera.nombre_cod_carrera": {
+			          "Target": {
+			            "Entity": "dim_carrera.nombre_cod_carrera"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_carrera"
+			            },
+			            "Object": {
+			              "Role": "dim_carrera.nombre_cod_carrera"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_carrera_have_nombre_cod_carrera"
+			        }
+			      ]
+			    },
+			    "dim_carrera_has_banner_carrera": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_carrera"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_carrera": {
+			          "Target": {
+			            "Entity": "dim_carrera"
+			          }
+			        },
+			        "dim_carrera.banner_carrera": {
+			          "Target": {
+			            "Entity": "dim_carrera.banner_carrera"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_carrera"
+			            },
+			            "Object": {
+			              "Role": "dim_carrera.banner_carrera"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_carrera_have_banner_carrera"
+			        }
+			      ]
+			    },
+			    "dim_carrera_has_sap_cod_carrera": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_carrera"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_carrera": {
+			          "Target": {
+			            "Entity": "dim_carrera"
+			          }
+			        },
+			        "dim_carrera.sap_cod_carrera": {
+			          "Target": {
+			            "Entity": "dim_carrera.sap_cod_carrera"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_carrera"
+			            },
+			            "Object": {
+			              "Role": "dim_carrera.sap_cod_carrera"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_carrera_have_sap_cod_carrera"
+			        }
+			      ]
+			    },
+			    "carga_real_has_periodo": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.periodo": {
+			          "Target": {
+			            "Entity": "carga_real.periodo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.periodo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_periodos"
+			        }
+			      ]
+			    },
+			    "carga_real_has_cod_campus": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.cod_campus": {
+			          "Target": {
+			            "Entity": "carga_real.cod_campus"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.cod_campus"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_cod_campuses"
+			        }
+			      ]
+			    },
+			    "carga_real_has_campus": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.campus": {
+			          "Target": {
+			            "Entity": "carga_real.campus"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.campus"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_campuses"
+			        }
+			      ]
+			    },
+			    "carga_real_has_carrera": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.carrera": {
+			          "Target": {
+			            "Entity": "carga_real.carrera"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.carrera"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_carrera"
+			        }
+			      ]
+			    },
+			    "carga_real_has_jornada": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.jornada": {
+			          "Target": {
+			            "Entity": "carga_real.jornada"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.jornada"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_jornadas"
+			        }
+			      ]
+			    },
+			    "carga_real_has_nrc": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.nrc": {
+			          "Target": {
+			            "Entity": "carga_real.nrc"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.nrc"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_nrc"
+			        }
+			      ]
+			    },
+			    "dim_nivelacademico_has_orden": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_nivelacademico"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_nivelacademico": {
+			          "Target": {
+			            "Entity": "dim_nivelacademico"
+			          }
+			        },
+			        "dim_nivelacademico.orden": {
+			          "Target": {
+			            "Entity": "dim_nivelacademico.orden"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_nivelacademico"
+			            },
+			            "Object": {
+			              "Role": "dim_nivelacademico.orden"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_nivelacademicos_have_ordens"
+			        }
+			      ]
+			    },
+			    "dim_nivelacademico_has_cod_nivel_academico": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_nivelacademico"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_nivelacademico": {
+			          "Target": {
+			            "Entity": "dim_nivelacademico"
+			          }
+			        },
+			        "dim_nivelacademico.cod_nivel_academico": {
+			          "Target": {
+			            "Entity": "dim_nivelacademico.cod_nivel_academico"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_nivelacademico"
+			            },
+			            "Object": {
+			              "Role": "dim_nivelacademico.cod_nivel_academico"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_nivelacademicos_have_cod_nivel_academicos"
+			        }
+			      ]
+			    },
+			    "dim_carrera_has_carrera_banner_agrupada": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_carrera"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_carrera": {
+			          "Target": {
+			            "Entity": "dim_carrera"
+			          }
+			        },
+			        "dim_carrera.carrera_banner_agrupada": {
+			          "Target": {
+			            "Entity": "dim_carrera.carrera_banner_agrupada"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_carrera"
+			            },
+			            "Object": {
+			              "Role": "dim_carrera.carrera_banner_agrupada"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_carrera_have_carrera_banner_agrupadas"
+			        }
+			      ]
+			    },
+			    "dim_nivelacademico_has_nivel_academico": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_nivelacademico"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_nivelacademico": {
+			          "Target": {
+			            "Entity": "dim_nivelacademico"
+			          }
+			        },
+			        "dim_nivelacademico.nivel_academico": {
+			          "Target": {
+			            "Entity": "dim_nivelacademico.nivel_academico"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_nivelacademico"
+			            },
+			            "Object": {
+			              "Role": "dim_nivelacademico.nivel_academico"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_nivelacademicos_have_nivel_academicos"
+			        }
+			      ]
+			    },
+			    "carga_real_has_materia_curso": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.materia_curso": {
+			          "Target": {
+			            "Entity": "carga_real.materia_curso"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.materia_curso"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_materia_cursos"
+			        }
+			      ]
+			    },
+			    "carga_real_has_escuela": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.escuela": {
+			          "Target": {
+			            "Entity": "carga_real.escuela"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.escuela"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_escuelas"
+			        }
+			      ]
+			    },
+			    "carga_real_has_nombre": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.nombre": {
+			          "Target": {
+			            "Entity": "carga_real.nombre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.nombre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_nombres"
+			        }
+			      ]
+			    },
+			    "dim_facultad_has_sap_facultad": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_facultad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_facultad": {
+			          "Target": {
+			            "Entity": "dim_facultad"
+			          }
+			        },
+			        "dim_facultad.sap_facultad": {
+			          "Target": {
+			            "Entity": "dim_facultad.sap_facultad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_facultad"
+			            },
+			            "Object": {
+			              "Role": "dim_facultad.sap_facultad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_facultads_have_sap_facultads"
+			        }
+			      ]
+			    },
+			    "carga_real_has_tipo_docente": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.tipo_docente": {
+			          "Target": {
+			            "Entity": "carga_real.tipo_docente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.tipo_docente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_tipo_docentes"
+			        }
+			      ]
+			    },
+			    "carga_real_has_vacante": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.vacante": {
+			          "Target": {
+			            "Entity": "carga_real.vacante"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.vacante"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_vacantes"
+			        }
+			      ]
+			    },
+			    "carga_real_has_inscrito": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.inscrito": {
+			          "Target": {
+			            "Entity": "carga_real.inscrito"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.inscrito"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_inscritos"
+			        }
+			      ]
+			    },
+			    "carga_real_has_lista_cruzada": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.lista_cruzada": {
+			          "Target": {
+			            "Entity": "carga_real.lista_cruzada"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.lista_cruzada"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_lista_cruzadas"
+			        }
+			      ]
+			    },
+			    "carga_real_has_sobrepaso": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.sobrepaso": {
+			          "Target": {
+			            "Entity": "carga_real.sobrepaso"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.sobrepaso"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_sobrepasos"
+			        }
+			      ]
+			    },
+			    "carga_real_has_tipo_reunion": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.tipo_reunion": {
+			          "Target": {
+			            "Entity": "carga_real.tipo_reunion"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.tipo_reunion"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_tipo_reunions"
+			        }
+			      ]
+			    },
+			    "carga_real_has_fecha_inicio": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.fecha_inicio": {
+			          "Target": {
+			            "Entity": "carga_real.fecha_inicio"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.fecha_inicio"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_fecha_inicios"
+			        }
+			      ]
+			    },
+			    "carga_real_has_fecha_fin": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.fecha_fin": {
+			          "Target": {
+			            "Entity": "carga_real.fecha_fin"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.fecha_fin"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_fecha_fins"
+			        }
+			      ]
+			    },
+			    "carga_real_has_cod_cat_docente": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.cod_cat_docente": {
+			          "Target": {
+			            "Entity": "carga_real.cod_cat_docente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.cod_cat_docente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_cod_cat_docentes"
+			        }
+			      ]
+			    },
+			    "carga_real_has_categoria_docente": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.categoria_docente": {
+			          "Target": {
+			            "Entity": "carga_real.categoria_docente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.categoria_docente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_categoria_docentes"
+			        }
+			      ]
+			    },
+			    "carga_real_has_empresa": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "carga_real.empresa": {
+			          "Target": {
+			            "Entity": "carga_real.empresa"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "carga_real.empresa"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_empresas"
+			        }
+			      ]
+			    },
+			    "medidas_carga_real_has_encabezado_carga_real": {
+			      "Binding": {
+			        "ConceptualEntity": "Medidas Carga Real"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "medidas_carga_real": {
+			          "Target": {
+			            "Entity": "medidas_carga_real"
+			          }
+			        },
+			        "medidas_carga_real.encabezado_carga_real": {
+			          "Target": {
+			            "Entity": "medidas_carga_real.encabezado_carga_real"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "medidas_carga_real"
+			            },
+			            "Object": {
+			              "Role": "medidas_carga_real.encabezado_carga_real"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "medidas_carga_reals_have_encabezado_carga_real"
+			        }
+			      ]
+			    },
+			    "carga_real_has_medidas_carga_real_horas_finale": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "medidas_carga_real.horas_finale": {
+			          "Target": {
+			            "Entity": "medidas_carga_real.horas_finale"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "medidas_carga_real.horas_finale"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_horas_finale"
+			        }
+			      ]
+			    },
+			    "carga_real_has_medidas_carga_real_horas_programada": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "medidas_carga_real.horas_programada": {
+			          "Target": {
+			            "Entity": "medidas_carga_real.horas_programada"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "medidas_carga_real.horas_programada"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_horas_programada"
+			        }
+			      ]
+			    },
+			    "carga_real_has_medidas_carga_real_incritos": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "medidas_carga_real.incritos": {
+			          "Target": {
+			            "Entity": "medidas_carga_real.incritos"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "medidas_carga_real.incritos"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_incritos"
+			        }
+			      ]
+			    },
+			    "carga_real_has_medidas_carga_real_vacante": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "medidas_carga_real.vacante": {
+			          "Target": {
+			            "Entity": "medidas_carga_real.vacante"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "medidas_carga_real.vacante"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_vacante"
+			        }
+			      ]
+			    },
+			    "carga_real_has_dim_carrera": {
+			      "Binding": {
+			        "ConceptualEntity": "encuesta"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "carga_real": {
+			          "Target": {
+			            "Entity": "carga_real"
+			          }
+			        },
+			        "dim_carrera": {
+			          "Target": {
+			            "Entity": "dim_carrera"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "carga_real"
+			            },
+			            "Object": {
+			              "Role": "dim_carrera"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "carga_reals_have_dim_carrera"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_carrera"
+			            },
+			            "Object": {
+			              "Role": "carga_real"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_carrera_have_carga_reals"
+			        }
+			      ]
+			    },
+			    "dim_carrera_has_dim_facultad": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_carrera"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_carrera": {
+			          "Target": {
+			            "Entity": "dim_carrera"
+			          }
+			        },
+			        "dim_facultad": {
+			          "Target": {
+			            "Entity": "dim_facultad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_carrera"
+			            },
+			            "Object": {
+			              "Role": "dim_facultad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_carrera_have_dim_facultads"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_facultad"
+			            },
+			            "Object": {
+			              "Role": "dim_carrera"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_facultads_have_dim_carrera"
+			        }
+			      ]
+			    },
+			    "dim_carrera_has_dim_nivelacademico": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_carrera"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_carrera": {
+			          "Target": {
+			            "Entity": "dim_carrera"
+			          }
+			        },
+			        "dim_nivelacademico": {
+			          "Target": {
+			            "Entity": "dim_nivelacademico"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_carrera"
+			            },
+			            "Object": {
+			              "Role": "dim_nivelacademico"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_carrera_have_dim_nivelacademicos"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_nivelacademico"
+			            },
+			            "Object": {
+			              "Role": "dim_carrera"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_nivelacademicos_have_dim_carrera"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+

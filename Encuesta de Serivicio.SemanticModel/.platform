@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Encuesta de Serivicio"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "09d21170-ce6c-4673-b66d-d2ea2cefca02"
+  }
+}

@@ -1,0 +1,48 @@
+table dim_nivelacademico
+	lineageTag: 2ea508a7-6b7b-4898-928b-8d24fd7e46a9
+
+	column cod_nivel_academico
+		dataType: string
+		lineageTag: 0c9f203a-242c-4c98-8b20-30853d8fda37
+		summarizeBy: none
+		sourceColumn: cod_nivel_academico
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel_academico
+		dataType: string
+		lineageTag: 2d49d454-8582-4ce8-ad9f-447a1da24fb0
+		summarizeBy: none
+		sourceColumn: nivel_academico
+		sortByColumn: orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f5712a3-c02e-41b6-ab36-973c68579f48
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_nivelacademico = m
+		mode: import
+		queryGroup: Dimensiones
+		source =
+				let
+					    Source = #table(
+					        type table [cod_nivel_academico = text, nivel_academico = text, orden = Int64.Type],
+				        {
+				            {"UG", "Pregrado", 1},
+				            {"AV", "Advance", 2},
+				            {"POST", "Postgrado", 3},
+				            {"SIN_MAPEO", "Sin mapeo SIES-Banner", 99}
+				        }
+					    )
+					in
+					    Source
+
+	annotation PBI_ResultType = Table
+
