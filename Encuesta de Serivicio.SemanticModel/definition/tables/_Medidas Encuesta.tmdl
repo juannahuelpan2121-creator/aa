@@ -628,6 +628,24 @@ table '_Medidas Encuesta'
 		lineageTag: 157cde8c-0729-4150-9a77-52abd60fa080
 		displayFolder: 07 Interfaz HTML
 
+	/// Valor de cada porción del anillo de segmentación.
+	measure '% Segmentación Satisfacción' =
+			-- El anillo se alimenta de la tabla desconectada dim_segmento, por lo
+			-- que cada porción resuelve aquí su propio porcentaje. Los tres tramos
+			-- suman 100%: promotores (4-5), neutros (3) y detractores (1-2).
+			VAR _segmento = SELECTEDVALUE ( dim_segmento[segmento] )
+			RETURN
+			    SWITCH (
+			        _segmento,
+			        "% Promotores", [% Promotores],
+			        "% Detractores", [% Detractores],
+			        "% Neutros", [% Neutros],
+			        [% Promotores] + [% Neutros] + [% Detractores]
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d676b35d-2ec8-409a-ba59-a75ece013aba
+		displayFolder: 02 Neto
+
 	partition '_Medidas Encuesta' = m
 		mode: import
 		queryGroup: Medidas

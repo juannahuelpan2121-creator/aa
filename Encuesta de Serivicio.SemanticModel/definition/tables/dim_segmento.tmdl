@@ -1,0 +1,38 @@
+/// Tabla desconectada que da eje al anillo de segmentación de
+/// satisfacción. No se relaciona con el modelo: la medida
+/// '% Segmentación Satisfacción' resuelve el valor de cada porción.
+table dim_segmento
+	lineageTag: 2ba6bc32-98a0-42c6-b86e-09ce0dd347ed
+
+	column segmento
+		dataType: string
+		lineageTag: b5497513-07e1-4a55-9129-cde7d881943d
+		summarizeBy: none
+		sourceColumn: [segmento]
+		sortByColumn: orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 65b3f0cc-bd71-4235-a890-f844cf1c803b
+		summarizeBy: none
+		sourceColumn: [orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_segmento = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "segmento", STRING,
+				    "orden", INTEGER,
+				    {
+				        { "% Promotores", 1 },
+				        { "% Detractores", 2 },
+				        { "% Neutros", 3 }
+				    }
+				)
+
+	annotation PBI_Id = 2d0253c1107741f0801451218e80b9ea
