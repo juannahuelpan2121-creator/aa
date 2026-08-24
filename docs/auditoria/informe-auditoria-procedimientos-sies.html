@@ -1,0 +1,1197 @@
+<title>Auditoría de Reportabilidad SIES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+:root{
+  --ground:#F2F4F6; --surface:#FFFFFF; --surface-sunk:#EAEDF1;
+  --ink:#161E27; --ink-2:#3D4854; --ink-3:#68737F;
+  --rule:#D5DBE2; --rule-soft:#E4E9ED;
+  --accent:#1C4E5C; --accent-2:#2E7285; --accent-wash:#E7F0F2;
+  --crit:#9E2A2B; --crit-wash:#F8EAEA;
+  --major:#8A6110; --major-wash:#F8F1E2;
+  --minor:#54606C; --minor-wash:#EBEEF1;
+  --ok:#2C6048;
+  --shadow:0 1px 2px rgba(22,30,39,.05),0 8px 24px -14px rgba(22,30,39,.22);
+  --maxw:74ch;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1418; --surface:#171D23; --surface-sunk:#12181D;
+    --ink:#E3E8ED; --ink-2:#B3BDC7; --ink-3:#828E9A;
+    --rule:#2A333C; --rule-soft:#212930;
+    --accent:#6FB2C2; --accent-2:#8FC9D6; --accent-wash:#16272C;
+    --crit:#E0817D; --crit-wash:#2A1A1A;
+    --major:#D3A445; --major-wash:#272013;
+    --minor:#98A3AE; --minor-wash:#1D242A;
+    --ok:#6DB394;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1418; --surface:#171D23; --surface-sunk:#12181D;
+  --ink:#E3E8ED; --ink-2:#B3BDC7; --ink-3:#828E9A;
+  --rule:#2A333C; --rule-soft:#212930;
+  --accent:#6FB2C2; --accent-2:#8FC9D6; --accent-wash:#16272C;
+  --crit:#E0817D; --crit-wash:#2A1A1A;
+  --major:#D3A445; --major-wash:#272013;
+  --minor:#98A3AE; --minor-wash:#1D242A;
+  --ok:#6DB394;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -16px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Spectral,Georgia,"Times New Roman",serif;text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.008em}
+p{margin:0}
+a{color:var(--accent-2);text-decoration-thickness:1px;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:2px}
+code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+
+.topbar{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--rule)}
+.topbar-in{max-width:1200px;margin:0 auto;padding:.55rem clamp(1rem,4vw,2.5rem);
+  display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;
+  font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.topbar-in strong{color:var(--ink-2);font-weight:500}
+.topbar-in .sep{color:var(--rule)}
+
+.shell{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem) 5rem;display:grid;grid-template-columns:minmax(0,1fr)}
+.toc{display:none}
+@media (min-width:1120px){
+  .shell{grid-template-columns:minmax(0,1fr) 15rem;column-gap:3.5rem;align-items:start}
+  .col-main{grid-column:1}
+  .toc{grid-column:2;position:sticky;top:4.2rem;display:block;padding-top:3rem}
+}
+.toc h4{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500;margin-bottom:.7rem}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.1rem;border-left:1px solid var(--rule)}
+.toc a{display:block;padding:.28rem 0 .28rem .85rem;margin-left:-1px;border-left:2px solid transparent;font-size:.82rem;line-height:1.32;color:var(--ink-3);text-decoration:none}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--accent-2);border-left-color:var(--accent-2)}
+
+.cover{padding:clamp(2.6rem,7vw,5rem) 0 2.2rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2);margin-bottom:1.1rem}
+.cover h1{font-size:clamp(2.05rem,5.2vw,3.15rem);line-height:1.08;letter-spacing:-.022em;max-width:19ch}
+.cover .lede{margin-top:1.05rem;font-size:clamp(1.02rem,2.1vw,1.16rem);color:var(--ink-2);max-width:56ch;line-height:1.55}
+.meta{margin-top:2.4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft)}
+.meta div{background:var(--surface);padding:.85rem 1rem}
+.meta dt{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.28rem}
+.meta dd{margin:0;font-size:.9rem;color:var(--ink);line-height:1.4}
+
+.verdict{margin-top:2.2rem;border:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow)}
+.verdict-head{padding:1.1rem 1.35rem;border-bottom:1px solid var(--rule-soft);display:flex;gap:1rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.verdict-head h2{font-size:1.02rem}
+.stamp{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;color:var(--crit);border:1.5px solid var(--crit);padding:.34rem .7rem;border-radius:2px;background:var(--crit-wash)}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule-soft)}
+.score{background:var(--surface);padding:1.05rem 1.35rem}
+.score .lbl{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.score .num{font-family:Spectral,serif;font-size:2.15rem;line-height:1.05;margin-top:.3rem;font-variant-numeric:tabular-nums;font-weight:600}
+.score .num small{font-size:.95rem;color:var(--ink-3);font-weight:400}
+.score .note{font-size:.79rem;color:var(--ink-3);margin-top:.2rem}
+.n-crit{color:var(--crit)}.n-major{color:var(--major)}.n-minor{color:var(--minor)}
+
+section{padding-top:3.4rem;scroll-margin-top:4.5rem}
+.sec-head{display:flex;align-items:baseline;gap:.9rem;border-bottom:1.5px solid var(--ink);padding-bottom:.6rem;margin-bottom:1.6rem}
+.sec-num{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--accent-2);letter-spacing:.08em;padding-top:.2rem}
+.sec-head h2{font-size:clamp(1.32rem,3vw,1.66rem);letter-spacing:-.015em}
+.prose{max-width:var(--maxw)}
+.prose p+p{margin-top:1.05rem}
+.prose h3{font-size:1.1rem;margin:2.1rem 0 .75rem}
+.prose ul,.prose ol{margin:1rem 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.5rem}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:italic;color:var(--ink-2)}
+
+.reasons{display:flex;flex-direction:column;gap:1.35rem;margin:1.6rem 0;max-width:var(--maxw)}
+.reason{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:1rem;align-items:start}
+.reason .rn{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--accent-2);border-top:1.5px solid var(--accent);padding-top:.5rem;letter-spacing:.06em}
+.reason .rt{font-weight:600;color:var(--ink)}
+
+.tw{overflow-x:auto;margin:1.5rem 0;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.87rem;min-width:520px}
+th,td{text-align:left;padding:.62rem .82rem;border-bottom:1px solid var(--rule-soft);vertical-align:top;line-height:1.45}
+thead th{background:var(--surface-sunk);font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);font-weight:500;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{background:var(--surface-sunk);font-weight:600}
+
+.note{border-left:2px solid var(--accent);background:var(--accent-wash);padding:.9rem 1.1rem;margin:1.4rem 0;max-width:var(--maxw);font-size:.9rem;color:var(--ink-2)}
+.note strong{color:var(--ink)}
+
+.strengths{list-style:none;margin:1.3rem 0;padding:0;display:flex;flex-direction:column;gap:.8rem;max-width:var(--maxw)}
+.strengths li{display:grid;grid-template-columns:.55rem minmax(0,1fr);gap:.9rem;align-items:start;font-size:.93rem}
+.strengths li::before{content:"";display:block;height:.55rem;width:.55rem;border-radius:50%;background:var(--ok);margin-top:.55rem}
+
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.8rem}
+.filters button{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.42rem .8rem;border:1px solid var(--rule);background:var(--surface);color:var(--ink-3);cursor:pointer;border-radius:2px}
+.filters button:hover{color:var(--ink);border-color:var(--ink-3)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+
+.finding{background:var(--surface);border:1px solid var(--rule);border-left-width:3px;margin-bottom:1.15rem;box-shadow:var(--shadow)}
+.finding[data-sev="crit"]{border-left-color:var(--crit)}
+.finding[data-sev="major"]{border-left-color:var(--major)}
+.finding[data-sev="minor"]{border-left-color:var(--minor)}
+.f-head{padding:1.05rem 1.3rem .85rem;border-bottom:1px solid var(--rule-soft)}
+.f-tags{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.5rem}
+.f-id{font-family:"IBM Plex Mono",monospace;font-size:.76rem;font-weight:500;color:var(--ink-2);letter-spacing:.03em}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;padding:.2rem .5rem;border-radius:2px;font-weight:500}
+.chip.crit{background:var(--crit-wash);color:var(--crit)}
+.chip.major{background:var(--major-wash);color:var(--major)}
+.chip.minor{background:var(--minor-wash);color:var(--minor)}
+.chip.doc{background:var(--surface-sunk);color:var(--ink-3)}
+.f-head h3{font-size:1.06rem;line-height:1.32;letter-spacing:-.012em}
+.f-body{padding:1.05rem 1.3rem 1.25rem;display:flex;flex-direction:column;gap:.95rem}
+.f-body>div>p+p{margin-top:.75rem}
+.f-lbl{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.35rem}
+.f-body p,.f-body li{font-size:.93rem}
+.f-body ol,.f-body ul{margin:.6rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.4rem}
+.f-body .tw{margin:.6rem 0 0}
+
+blockquote{margin:0;padding:.72rem 1rem;background:var(--surface-sunk);border-left:2px solid var(--rule);font-size:.9rem;color:var(--ink-2);font-family:Spectral,serif;font-style:italic}
+blockquote+blockquote{margin-top:.55rem}
+blockquote .src{display:block;font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.35rem}
+
+.rw{margin:0 0 2.4rem;border-top:1.5px solid var(--ink);padding-top:1rem}
+.rw-head{display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.35rem}
+.rw-id{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--accent-2);font-weight:500}
+.rw-head h3{font-size:1.08rem;margin:0}
+.rw-ref{font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--ink-3);letter-spacing:.06em}
+.pair{display:grid;gap:.9rem;margin-top:1rem}
+@media (min-width:860px){.pair.two{grid-template-columns:1fr 1fr;align-items:start}}
+.panel{border:1px solid var(--rule);background:var(--surface)}
+.panel.before{background:var(--surface-sunk);border-style:dashed}
+.panel.after{border-left:2px solid var(--accent)}
+.panel-lbl{font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;padding:.5rem .95rem;border-bottom:1px solid var(--rule-soft);color:var(--ink-3)}
+.panel.after .panel-lbl{color:var(--accent-2)}
+.panel-body{padding:.9rem .95rem;font-size:.9rem;line-height:1.55}
+.panel-body p+p{margin-top:.7rem}
+.panel-body ol,.panel-body ul{margin:.6rem 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.35rem}
+.panel-body .tw{margin:.7rem 0 .2rem;border-color:var(--rule-soft)}
+.panel-body h5{font-family:"IBM Plex Sans",sans-serif;font-size:.82rem;font-weight:600;margin:1rem 0 .3rem;color:var(--ink)}
+.panel-body h5:first-child{margin-top:0}
+.crit-applied{margin-top:.95rem;font-size:.86rem;color:var(--ink-2);border-top:1px solid var(--rule-soft);padding-top:.8rem}
+.crit-applied .f-lbl{margin-bottom:.4rem}
+
+.plan h3{display:flex;align-items:center;gap:.7rem;font-size:1rem;margin:1.9rem 0 .3rem;flex-wrap:wrap}
+.pnum{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;padding:.24rem .55rem;border-radius:2px;background:var(--ink);color:var(--ground);font-weight:500}
+.plan h3 .sub{font-family:"IBM Plex Sans",sans-serif;font-size:.78rem;font-weight:400;color:var(--ink-3)}
+
+.close{margin-top:1.6rem;border:1px solid var(--rule);background:var(--surface);padding:1.6rem;box-shadow:var(--shadow)}
+.close .prose{max-width:66ch}
+footer{margin-top:2.6rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.79rem;color:var(--ink-3);max-width:var(--maxw)}
+.hidden{display:none !important}
+</style>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <strong>Auditoría de calidad documental</strong>
+    <span class="sep">/</span><span>DGCGAI</span>
+    <span class="sep">/</span><span>Reportabilidad SIES · PES</span>
+    <span class="sep">/</span><span>24-08-2026</span>
+  </div>
+</div>
+
+<div class="shell">
+<div class="col-main">
+
+<header class="cover">
+  <div class="eyebrow">Informe de auditoría · Revisión de escritorio</div>
+  <h1>Procedimientos de reportabilidad SIES/PES</h1>
+  <p class="lede">Evaluación de dos procedimientos internos de la Dirección General de Control de Gestión y Análisis Institucional bajo criterios de trazabilidad, rigor metodológico, control de riesgos y forma institucional, con vistas a su entrega a entidades reguladoras externas.</p>
+
+  <dl class="meta">
+    <div><dt>Unidad auditada</dt><dd>DGCGAI</dd></div>
+    <div><dt>Documentos</dt><dd>2 procedimientos, versión 01</dd></div>
+    <div><dt>Audiencia prevista</dt><dd>SIES · CNED · Superintendencia · INE · CNA</dd></div>
+    <div><dt>Alcance</dt><dd>Revisión documental, sin prueba de recorrido</dd></div>
+  </dl>
+
+  <div class="verdict">
+    <div class="verdict-head">
+      <h2>Dictamen</h2>
+      <span class="stamp">No apto para entrega externa sin subsanación</span>
+    </div>
+    <div class="scores">
+      <div class="score"><div class="lbl">DOC-A · Extranjeros</div><div class="num">3,1<small>&thinsp;/&thinsp;5</small></div><div class="note">Umbral de suficiencia: 4,0</div></div>
+      <div class="score"><div class="lbl">DOC-B · Infraestructura</div><div class="num">2,3<small>&thinsp;/&thinsp;5</small></div><div class="note">Umbral de suficiencia: 4,0</div></div>
+      <div class="score"><div class="lbl">Hallazgos críticos</div><div class="num n-crit">11</div><div class="note">Subsanación obligatoria</div></div>
+      <div class="score"><div class="lbl">Mayores</div><div class="num n-major">12</div><div class="note">Ciclo inmediato</div></div>
+      <div class="score"><div class="lbl">Menores</div><div class="num n-minor">8</div><div class="note">Siguiente edición</div></div>
+    </div>
+  </div>
+
+  <div class="tw" style="margin-top:1.6rem">
+    <table>
+      <thead><tr><th>Ref.</th><th>Documento</th><th>Código declarado</th><th class="num">Versión</th><th class="num">Extensión</th></tr></thead>
+      <tbody>
+        <tr><td><strong>DOC-A</strong></td><td>Reporte de Estudiantes con Nacionalidad Extranjera SIES</td><td><code>DGCGAI 01</code></td><td class="num">01</td><td class="num">20 págs.</td></tr>
+        <tr><td><strong>DOC-B</strong></td><td>Procedimiento Infraestructura y Recursos Educacionales</td><td><code>DGCGAI 01</code></td><td class="num">01</td><td class="num">16 págs.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</header>
+
+<section id="diagnostico">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Diagnóstico general</h2></div>
+  <div class="prose">
+    <p>Ambos documentos constituyen un avance sustantivo respecto de la práctica habitual de gestionar la reportabilidad al regulador sobre la base de conocimiento tácito del analista a cargo. La estructura es homogénea entre sí y responde a un modelo reconocible de procedimiento de sistema de gestión de calidad: propósito, objetivos, alcance, referencias, matriz de responsabilidades, diagrama de flujo, descripción de actividades, aspectos generales, glosario, anexos y control de versiones. Esa arquitectura es correcta y debe conservarse.</p>
+    <p>El diagnóstico, sin embargo, es que <strong>ninguno de los dos documentos se encuentra en condiciones de ser entregado a un fiscalizador externo en su estado actual</strong>, por tres razones de fondo.</p>
+  </div>
+
+  <div class="reasons">
+    <div class="reason"><div class="rn">01</div><div>
+      <p><span class="rt">No son replicables.</span> Un procedimiento de reportabilidad debe permitir que un tercero ajeno al proceso reproduzca la cifra informada partiendo de los sistemas institucionales. Ninguno de los dos documentos identifica el sistema de origen de un solo dato: no se nombra el sistema de información académica del que se extrae el universo de estudiantes extranjeros, ni el sistema de gestión bibliotecaria del que salen las colecciones, ni el inventario de activos desde el cual TI cuenta los equipos, ni el registro de inmuebles que sustenta las superficies declaradas. El DOC-A llega a exigir como evidencia una «bitácora de extracción y registro de fuentes» que en ninguna parte define ni anexa. Ante la pregunta clásica de auditoría —<em>muéstreme de dónde salió este número</em>— los procedimientos no contienen la respuesta.</p>
+    </div></div>
+    <div class="reason"><div class="rn">02</div><div>
+      <p><span class="rt">La validación está enunciada, no especificada.</span> Ambos documentos declaran controles de «completitud, consistencia y trazabilidad», pero no contienen una sola regla de validación verificable. El DOC-B incorpora incluso un nodo de decisión formal —«¿Información completa y válida?»— sin definir el criterio de aceptación que lo resuelve. Un control que no está escrito como regla no es un control: es una intención. Esta es la diferencia práctica entre un procedimiento que resiste una fiscalización y uno que la agrava, porque documenta la existencia de una etapa de validación cuya ejecución no puede evidenciarse.</p>
+    </div></div>
+    <div class="reason"><div class="rn">03</div><div>
+      <p><span class="rt">Existen contradicciones sustantivas entre ambos documentos y dentro de uno de ellos.</span> El concepto operativo más sensible de todo el proceso —el comportamiento de la carga acumulativa en la PES— está definido de dos maneras incompatibles entre el DOC-A y el DOC-B, y el DOC-B se contradice además a sí mismo dentro de una misma frase. A ello se suma un glosario en el DOC-B con al menos cuatro definiciones erróneas por arrastre de texto, incluida la definición de «Biblioteca», que reproduce literalmente la definición de «Inmueble de Uso Restringido». Dos procedimientos emitidos por la misma dirección, con el mismo código y en la misma fecha, que definen de forma distinta el mismo mecanismo de carga, constituyen por sí solos un hallazgo de control documental.</p>
+    </div></div>
+  </div>
+
+  <div class="prose">
+    <p>A esto se agrega una condición formal que antecede a todo lo anterior: <strong>ambos documentos comparten el mismo código («DGCGAI 01») y la misma versión («01»), y carecen de fecha de revisión y de fecha de aprobación</strong>. En sentido estricto, no son documentos vigentes del sistema de gestión: son borradores. Exhibir ante un fiscalizador un procedimiento sin aprobación formal es equivalente a no tener procedimiento, con el agravante de haber declarado que existe.</p>
+    <h3>Evaluación por criterio</h3>
+    <p style="font-size:.88rem;color:var(--ink-3)">Escala de 1 (insuficiente) a 5 (conforme, apto para entrega externa). Umbral de suficiencia para entrega a regulador: 4,0.</p>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Criterio</th><th class="num">DOC-A</th><th class="num">DOC-B</th><th>Observación determinante</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1.</strong> Claridad y trazabilidad</td><td class="num">2,5</td><td class="num">2,0</td><td>Sin sistemas de origen, sin método de extracción, sin responsable nominado de la extracción. No replicable.</td></tr>
+        <tr><td><strong>2.</strong> Rigor metodológico y estandarización</td><td class="num">3,5</td><td class="num">2,0</td><td>DOC-A con glosario sólido y alineado a CINE/ISCED 2011; DOC-B con definiciones erróneas y concepto de carga contradictorio.</td></tr>
+        <tr><td><strong>3.</strong> Identificación de riesgos y vacíos</td><td class="num">2,5</td><td class="num">2,0</td><td>Sin reglas de validación, sin plazos determinados, sin segregación de funciones, sin contingencias, sin conciliación cruzada.</td></tr>
+        <tr><td><strong>4.</strong> Tono y formato institucional</td><td class="num">4,0</td><td class="num">3,0</td><td>Registro formal e impersonal correcto; inconsistencias de tipología documental, régimen verbal y denominación de unidades.</td></tr>
+        <tr class="total"><td>Promedio</td><td class="num">3,1</td><td class="num">2,3</td><td>No apto para entrega externa sin subsanación previa.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <h3>Fortalezas que deben preservarse</h3>
+    <p>No se trata de documentos deficientes en su totalidad. Corresponde reconocer expresamente los siguientes elementos, que constituyen buena práctica y deben conservarse y propagarse al resto de la serie documental.</p>
+  </div>
+  <ul class="strengths">
+    <li><div><strong>DOC-A · Alcance técnicamente correcto.</strong> Delimita el período informado con precisión («entre el 1° de enero y el 31 de diciembre del año correspondiente»), extiende la cobertura a todas las sedes, campus y locales, y —lo más relevante— <strong>declara exclusiones explícitas</strong>. Un alcance que declara lo que queda fuera es notoriamente más defendible que uno que solo declara lo que queda dentro.</div></li>
+    <li><div><strong>DOC-A · Anclaje en estándares internacionales.</strong> La referencia a la Clasificación Internacional Normalizada de la Educación (CINE/ISCED, UNESCO 2011) y al <em>OECD International Handbook for Internationally Comparative Education Statistics</em> es exactamente el tipo de fundamentación que el CNED y el SIES valoran, y es coherente con el uso de «ISCED 3 o 4» en la definición del campo de estudios secundarios.</div></li>
+    <li><div><strong>DOC-A · Glosario operativo de calidad.</strong> Catorce términos definidos con observación de aplicación, incluida la advertencia correcta sobre el campo Vigencia («no indica permanencia del estudiante en el año siguiente»), que es una fuente habitual de error institucional.</div></li>
+    <li><div><strong>DOC-A · Verificación post-carga robusta.</strong> La exigencia de confirmar estado «Finalizado» en el historial y de descargar el CSV de respaldo mediante «Consultar Datos» es un control de cierre efectivo. Debe convertirse en el estándar de la serie.</div></li>
+    <li><div><strong>DOC-B · Anexos operativos declarados.</strong> Cinco anexos, incluidas plantilla de solicitud a unidades proveedoras y estructura de campos y códigos válidos. Es el modelo que el DOC-A debe adoptar.</div></li>
+    <li><div><strong>DOC-B · Retención documental explícita.</strong> Cinco años. Debe replicarse en el DOC-A.</div></li>
+    <li><div><strong>DOC-B · Criterios de exclusión precisos.</strong> La restricción de los equipos computacionales a los «disponibles para uso de los estudiantes, excluyendo equipos de uso administrativo o docente» y la exigencia de «titularidad o derecho de uso documentado» son controles sustantivos correctamente formulados.</div></li>
+    <li><div><strong>Ambos · Trazabilidad por etapa.</strong> La asociación explícita actividad → responsable → evidencia es la columna vertebral correcta de un procedimiento auditable. El problema no es el diseño, sino el nivel de especificación.</div></li>
+  </ul>
+</section>
+
+<section id="hallazgos">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Registro de hallazgos</h2></div>
+  <div class="prose" style="margin-bottom:1.6rem">
+    <p><strong>Crítico</strong> — impide la entrega externa; genera riesgo de observación formal, de información errónea al regulador o de incumplimiento normativo. <strong>Mayor</strong> — no impide la entrega, pero deja el procedimiento expuesto a observación en fiscalización o acreditación. <strong>Menor</strong> — defecto formal, de estilo o de consistencia editorial.</p>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filtrar hallazgos por severidad">
+    <button type="button" data-f="all" aria-pressed="true">Todos · 31</button>
+    <button type="button" data-f="crit" aria-pressed="false">Críticos · 11</button>
+    <button type="button" data-f="major" aria-pressed="false">Mayores · 12</button>
+    <button type="button" data-f="minor" aria-pressed="false">Menores · 8</button>
+  </div>
+
+  <div id="reg">
+
+  <article class="finding" data-sev="crit">
+    <div class="f-head">
+      <div class="f-tags"><span class="f-id">H-01</span><span class="chip crit">Crítico</span><span class="chip doc">DOC-A · DOC-B</span><span class="chip doc">Criterios 1 · 4</span></div>
+      <h3>Identificación documental duplicada</h3>
+    </div>
+    <div class="f-body">
+      <div><div class="f-lbl">Evidencia</div><blockquote><span class="src">Encabezado, ambos documentos</span>Código: DGCGAI 01 · Versión: 01</blockquote></div>
+      <div><div class="f-lbl">Análisis</div><p>Dos documentos distintos comparten el mismo código documental. La identificación unívoca es un requisito elemental del control de información documentada (ISO 9001:2015, cláusula 7.5) y la base sobre la cual se construye cualquier referencia cruzada, citación en informe de autoevaluación o respuesta a requerimiento del regulador. En su estado actual es imposible citar inequívocamente uno de los dos procedimientos.</p></div>
+      <div><div class="f-lbl">Riesgo</div><p>Observación directa en auditoría de sistema de gestión. Imposibilidad de acreditar control de versiones. Riesgo de que una actualización de uno se atribuya al otro.</p></div>
+      <div><div class="f-lbl">Recomendación</div><p>Adoptar una nomenclatura que codifique unidad, tipo documental, proceso y correlativo. Ver <a href="#r01">propuesta R-01</a>.</p></div>
+    </div>
+  </article>
+
+  <article class="finding" data-sev="crit">
+    <div class="f-head">
+      <div class="f-tags"><span class="f-id">H-02</span><span class="chip crit">Crítico</span><span class="chip doc">DOC-A · DOC-B</span><span class="chip doc">Criterios 1 · 4</span></div>
+      <h3>Documentos sin aprobación formal ni fecha de vigencia</h3>
+    </div>
+    <div class="f-body">
+      <div><div class="f-lbl">Evidencia</div><p>El bloque de firmas del pie de página registra fecha únicamente en la elaboración (24-08-2026). Los campos correspondientes a la revisión (Jefatura de Información a Entidades Externas) y a la aprobación (Dirección de Gestión de la Calidad) se encuentran <strong>sin fecha</strong>. El historial de cambios registra una única fila —«Creación de Documento»— y no consigna número de versión, fecha de entrada en vigencia ni fecha de próxima revisión.</p></div>
+      <div><div class="f-lbl">Análisis</div><p>Un procedimiento sin fecha de aprobación no tiene vigencia formal demostrable. No es posible establecer desde cuándo obliga, a qué ciclo de reportabilidad aplica, ni si la versión exhibida es la que estaba vigente al momento del hecho fiscalizado. Este último punto es el de mayor consecuencia práctica: en una fiscalización, la pregunta no es si el procedimiento existe hoy, sino si existía y regía cuando se ejecutó el proceso observado.</p></div>
+      <div><div class="f-lbl">Riesgo</div><p>El documento puede ser desestimado íntegramente como evidencia. En un proceso de acreditación institucional, un procedimiento sin aprobación se contabiliza como inexistente, y su exhibición puede interpretarse como una declaración de capacidad no respaldada.</p></div>
+      <div><div class="f-lbl">Recomendación</div><p>Completar el ciclo de revisión y aprobación antes de cualquier distribución. Incorporar en el encabezado los campos «Fecha de entrada en vigencia» y «Fecha de próxima revisión», y en el historial de cambios los campos «Versión» y «Motivo del cambio». Ver <a href="#r01">R-01</a> y <a href="#r17">R-17</a>.</p></div>
+    </div>
+  </article>
+
+  <article class="finding" data-sev="crit">
+    <div class="f-head">
+      <div class="f-tags"><span class="f-id">H-03</span><span class="chip crit">Crítico</span><span class="chip doc">DOC-A · DOC-B</span><span class="chip doc">Criterios 2 · 3</span></div>
+      <h3>Definición contradictoria del mecanismo de carga acumulativa</h3>
+    </div>
+    <div class="f-body">
+      <div><div class="f-lbl">Evidencia</div>
+        <blockquote><span class="src">DOC-A · Aspectos generales</span>La carga es acumulativa: Todos los archivos cargados como finalizados son válidos. Si se sube una combinación de claves ya existente, el sistema reemplaza la información del registro anterior.</blockquote>
+        <blockquote><span class="src">DOC-B · Aspectos generales</span>La carga en PES es de carácter acumulativo: cada archivo CSV reemplaza la carga anterior, por lo que el archivo final debe contener la totalidad de los registros del período.</blockquote>
+      </div>
+      <div><div class="f-lbl">Análisis</div>
+        <p>Las dos formulaciones describen comportamientos incompatibles del mismo sistema. El DOC-A describe una acumulación con sobrescritura a nivel de registro: los envíos previos persisten y solo se reemplazan los registros cuya clave se repite. El DOC-B describe una sustitución total a nivel de archivo: cada carga anula íntegramente la anterior. Solo una de las dos puede ser correcta.</p>
+        <p>Adicionalmente, <strong>la formulación del DOC-B es contradictoria consigo misma dentro de una sola oración</strong>: si la carga es acumulativa, por definición no reemplaza la carga anterior; si cada archivo reemplaza la carga anterior, la carga no es acumulativa sino sustitutiva. El texto afirma ambas cosas simultáneamente.</p>
+      </div>
+      <div><div class="f-lbl">Riesgo</div>
+        <p>Este es el hallazgo con mayor probabilidad de traducirse en un error material en la información reportada al regulador, y opera en ambas direcciones:</p>
+        <ul>
+          <li>Si el comportamiento real es el descrito en el DOC-A y el ejecutor sigue el DOC-B, no hay pérdida de datos pero sí reproceso innecesario.</li>
+          <li>Si el comportamiento real es el descrito en el DOC-B y el ejecutor sigue el DOC-A —cargando solo un archivo incremental con las correcciones—, <strong>el resultado es la pérdida silenciosa de todos los registros no incluidos en el último archivo</strong>, con una declaración final incompleta ante el SIES y estado «Finalizado» que no advertirá el error.</li>
+        </ul>
+      </div>
+      <div><div class="f-lbl">Recomendación</div><p>Verificar el comportamiento efectivo del formulario correspondiente contra el instructivo SIES vigente y el Manual de uso de la PES —el comportamiento puede diferir entre formularios, lo que haría correctas ambas descripciones en su respectivo ámbito— y redactar una cláusula única y unívoca, replicada literalmente en toda la serie documental. Ver <a href="#r02">R-02</a>.</p></div>
+    </div>
+  </article>
+
+  <article class="finding" data-sev="crit">
+    <div class="f-head">
+      <div class="f-tags"><span class="f-id">H-04</span><span class="chip crit">Crítico</span><span class="chip doc">DOC-B</span><span class="chip doc">Criterio 2</span></div>
+      <h3>Glosario del DOC-B con definiciones erróneas por arrastre de texto</h3>
+    </div>
+    <div class="f-body">
+      <div><div class="f-lbl">Evidencia</div>
+        <p>Cuatro entradas de la tabla «DEFINICIONES Y/O ABREVIACIONES» presentan errores sustantivos.</p>
+        <div class="tw"><table>
+          <thead><tr><th>Término</th><th>Texto actual</th><th>Defecto</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Biblioteca</strong></td><td>«Inmueble al que la Institución tiene acceso solo algunos días o en ciertos horarios, para actividades específicas, sin ser de uno propio permanente.»</td><td>Reproduce literalmente la definición de <strong>Inmueble de Uso Restringido</strong> (tipo 2). No define biblioteca. Contiene además el error «de uno propio» por «de uso propio».</td></tr>
+            <tr><td><strong>Formato SIES</strong></td><td>«Sistemas de gestión del aprendizaje, software de videoconferencia y sistemas de supervisión remota de evaluación en línea…»</td><td>Reproduce literalmente la definición de <strong>Plataformas Virtuales</strong> (tipo 6). No guarda relación con el concepto de formato de archivo.</td></tr>
+            <tr><td><strong>Libros y Bases Digitales</strong></td><td>«…suscripciones a <strong>revisar</strong> digitales…»</td><td>Error tipográfico por «revistas digitales».</td></tr>
+            <tr><td><strong>Inmueble de Uso Permanente</strong></td><td>«…sin necesidad de informar ni solicitar permiso <strong>a un terreno</strong>.»</td><td>Error tipográfico por «a un tercero». La frase resultante carece de sentido.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div><div class="f-lbl">Análisis</div>
+        <p>El glosario es el componente del procedimiento que un fiscalizador lee primero, porque establece la interpretación institucional de las categorías del instructivo. Una definición de «Biblioteca» que en realidad define un inmueble de acceso restringido es un error de clasificación tipológica con consecuencia directa: induce a declarar bibliotecas bajo el tipo 2 en lugar del tipo 3, o a excluir del reporte bibliotecas de uso permanente.</p>
+        <p>Más allá del efecto operativo, el impacto reputacional es relevante: cuatro errores de arrastre en una tabla de doce entradas evidencian que el documento no fue sometido a revisión de contenido antes de su emisión, lo que debilita la credibilidad del conjunto del sistema documental ante el revisor externo.</p>
+      </div>
+      <div><div class="f-lbl">Riesgo</div><p>Error de clasificación en el formulario ID 16770. Inconsistencia con la información de infraestructura declarada en procesos de acreditación. Cuestionamiento de la fiabilidad del sistema documental completo.</p></div>
+      <div><div class="f-lbl">Recomendación</div><p>Corrección inmediata de las cuatro entradas y revisión de contenido del glosario completo contra el instructivo SIES vigente. Ver <a href="#r03">R-03</a>.</p></div>
+    </div>
+  </article>
+
+  <article class="finding" data-sev="crit">
+    <div class="f-head">
+      <div class="f-tags"><span class="f-id">H-05</span><span class="chip crit">Crítico</span><span class="chip doc">DOC-A</span><span class="chip doc">Criterios 1 · 3</span></div>
+      <h3>Inconsistencia entre la matriz de responsabilidades y la descripción de actividades</h3>
+    </div>
+    <div class="f-body">
+      <div><div class="f-lbl">Evidencia</div>
+        <div class="tw"><table>
+          <thead><tr><th>Función</th><th>Según matriz de responsabilidades</th><th>Según descripción de actividades</th></tr></thead>
+          <tbody>
+            <tr><td>Información de estudiantes extranjeros regulares</td><td>«Vicerrectoría Académica (VRA)»</td><td>«Dirección de Registro Académico» (pasos 3 y 5)</td></tr>
+            <tr><td>Información de estudiantes de intercambio</td><td>«Dirección de Asuntos Internacionales»</td><td>«Dirección de Relaciones Internacionales <strong>o unidad equivalente</strong>» (paso 6)</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div><div class="f-lbl">Análisis</div><p>Dos funciones del proceso se atribuyen a tres denominaciones distintas de unidad. La Dirección de Registro Académico ejecuta dos de las once actividades del procedimiento —incluida la validación y complementación de los campos obligatorios, que es la actividad de mayor densidad técnica del proceso— y <strong>no figura en la matriz de responsabilidades</strong>. La expresión «o unidad equivalente» es jurídicamente indeterminada: no permite establecer quién responde, lo que anula el propósito de la matriz.</p></div>
+      <div><div class="f-lbl">Riesgo</div><p>Ante una observación del regulador sobre la calidad de un dato, no es posible determinar la unidad responsable. En términos de control interno, la responsabilidad difusa es responsabilidad inexistente. Es una de las inconsistencias que un auditor detecta con mayor facilidad, porque basta contrastar dos secciones del mismo documento.</p></div>
+      <div><div class="f-lbl">Recomendación</div><p>Armonizar ambas secciones bajo la denominación orgánica formal vigente, incorporar la Dirección de Registro Académico a la matriz y eliminar toda formulación abierta. Ver <a href="#r04">R-04</a>.</p></div>
+    </div>
+  </article>
+
+  <article class="finding" data-sev="crit">
+    <div class="f-head">
+      <div class="f-tags"><span class="f-id">H-06</span><span class="chip crit">Crítico</span><span class="chip doc">DOC-A · DOC-B</span><span class="chip doc">Criterios 1 · 4</span></div>
+      <h3>Sigla institucional incorrectamente glosada</h3>
+    </div>
+    <div class="f-body">
+      <div><div class="f-lbl">Evidencia</div>
+        <blockquote><span class="src">Encabezado · ambos documentos</span>Prorrectoría / Dirección Ejecutiva de Planificación y Desarrollo / <strong>Dirección General de Control de Gestión y Análisis Institucional</strong></blockquote>
+        <blockquote><span class="src">Matriz de responsabilidades · ambos documentos</span>DGCGAI (<strong>Dirección de Calidad y Análisis Institucional</strong>)</blockquote>
+      </div>
+      <div><div class="f-lbl">Análisis</div><p>La glosa de la sigla no corresponde a la denominación institucional consignada en el propio encabezado del documento. Adicionalmente, ni <strong>DGCGAI</strong> ni <strong>VRA</strong> figuran en las tablas de abreviaciones, pese a que ambas siglas se emplean intensivamente en el cuerpo de los textos —DGCGAI aparece en la totalidad de las actividades descritas.</p></div>
+      <div><div class="f-lbl">Riesgo</div><p>Un lector externo no puede establecer con certeza qué unidad ejecuta el procedimiento. Se introduce ambigüedad sobre la estructura orgánica institucional en un documento destinado precisamente a acreditarla.</p></div>
+      <div><div class="f-lbl">Recomendación</div><p>Unificar la denominación conforme al organigrama vigente e incorporar todas las siglas empleadas al glosario. Ver <a href="#r04">R-04</a>.</p></div>
+    </div>
+  </article>
+
+  <article class="finding" data-sev="crit">
+    <div class="f-head">
+      <div class="f-tags"><span class="f-id">H-07</span><span class="chip crit">Crítico</span><span class="chip doc">DOC-A · DOC-B</span><span class="chip doc">Criterio 1 · nuclear</span></div>
+      <h3>Ausencia de identificación de sistemas de origen y método de extracción</h3>
+    </div>
+    <div class="f-body">
+      <div><div class="f-lbl">Evidencia</div>
+        <p>Ninguno de los dos procedimientos identifica un solo sistema de origen. Las formulaciones empleadas son invariablemente indirectas.</p>
+        <blockquote><span class="src">DOC-A · paso 3</span>La DGCGAI, en coordinación con la Dirección de Registro Académico, deberá identificar el universo de estudiantes con nacionalidad extranjera que tuvieron matrícula o inscripción académica durante el año informado […] La evidencia corresponderá a la nómina preliminar clasificada, <strong>bitácora de extracción y registro de fuentes</strong>.</blockquote>
+        <blockquote><span class="src">DOC-B · pasos 3 a 5</span>La Dirección General de Infraestructura <strong>entrega la información</strong> de todos los inmuebles […] La Dirección de Biblioteca <strong>entrega la información</strong> de cada biblioteca física […] La Dirección General de TI <strong>reporta el total</strong> de PC y notebooks […]</blockquote>
+      </div>
+      <div><div class="f-lbl">Análisis</div>
+        <p>Este es el hallazgo de mayor gravedad del informe y el que compromete de manera más directa el criterio de trazabilidad, por cuatro razones acumulativas:</p>
+        <ol>
+          <li><strong>No se identifica el sistema fuente.</strong> No se nombra el sistema de información académica o ERP del que se extrae el universo de estudiantes, ni el sistema de gestión bibliotecaria, ni el inventario de activos de TI, ni el registro de administración de inmuebles.</li>
+          <li><strong>No se especifica el objeto de extracción.</strong> No se indican tablas, vistas, reportes parametrizados, consultas ni informes preexistentes.</li>
+          <li><strong>No se define el método.</strong> No se distingue entre extracción automatizada, reporte de sistema o consolidación manual en planilla —distinción determinante, porque cada modalidad exige controles diferentes.</li>
+          <li><strong>No se nomina al ejecutor de la extracción ni la fecha de corte de esta.</strong> El DOC-A fija el período informado pero no el momento de extracción; dos extracciones del mismo período en fechas distintas pueden arrojar universos diferentes.</li>
+        </ol>
+        <p>La consecuencia es directa: <strong>el procedimiento no es replicable</strong>. Un auditor externo, o un funcionario que asuma el proceso, no puede reproducir la cifra informada. El DOC-A agrava la situación al exigir como evidencia una «bitácora de extracción y registro de fuentes» cuyo contenido, formato y responsable no define en ninguna parte y cuya plantilla no anexa: se establece una obligación de evidencia sin definir la evidencia.</p>
+      </div>
+      <div><div class="f-lbl">Riesgo</div><p>Imposibilidad de reproducir la cifra reportada ante un requerimiento de verificación. Dependencia crítica del conocimiento tácito del ejecutor. Este es, con diferencia, el hallazgo con mayor probabilidad de generar una observación formal en fiscalización o en visita de pares evaluadores.</p></div>
+      <div><div class="f-lbl">Recomendación</div><p>Incorporar en ambos procedimientos una cláusula específica de fuentes de datos, con tabla de trazabilidad dato → sistema → objeto → método → responsable → periodicidad, y anexar la plantilla de bitácora de extracción. Ver <a href="#r05">R-05</a>.</p></div>
+    </div>
+  </article>
+
+  <article class="finding" data-sev="crit">
+    <div class="f-head">
+      <div class="f-tags"><span class="f-id">H-08</span><span class="chip crit">Crítico</span><span class="chip doc">DOC-A · DOC-B</span><span class="chip doc">Criterios 2 · 3</span></div>
+      <h3>Reglas de validación no especificadas</h3>
+    </div>
+    <div class="f-body">
+      <div><div class="f-lbl">Evidencia</div>
+        <blockquote><span class="src">DOC-A · actividad 8</span>La DGCGAI aplicará <strong>controles generales de completitud, consistencia y trazabilidad</strong> sobre la información consolidada, verificando el cumplimiento de los formatos, códigos y reglas establecidos en el instructivo vigente.</blockquote>
+        <blockquote><span class="src">DOC-B · actividad 6</span>…verificando completitud de campos obligatorios, uso de códigos válidos según el instructivo, <strong>consistencia entre campos relacionados (por ejemplo, superficie vs. capacidad)</strong> y coherencia con el período de corte declarado.</blockquote>
+        <blockquote><span class="src">DOC-B · actividad 7</span><strong>Decisión: ¿Información completa y válida?</strong> Si la información presenta errores u omisiones, se activa el Paso 7A. Si la información es correcta, se avanza al Paso 7B.</blockquote>
+      </div>
+      <div><div class="f-lbl">Análisis</div>
+        <p>Los controles están enunciados como categorías, no especificados como reglas. «Completitud», «consistencia» y «trazabilidad» nombran familias de validación; no son ejecutables ni verificables. El único ejemplo concreto de todo el conjunto —«superficie vs. capacidad»— se presenta como ilustración («por ejemplo») y no define ni la relación esperada ni el umbral de tolerancia.</p>
+        <p>El caso de la actividad 7 del DOC-B es el más expuesto: se formaliza un nodo de decisión en el flujo del proceso sin definir el criterio que lo resuelve. La decisión queda entregada al juicio del ejecutor, sin traza documental de los antecedentes que la fundaron.</p>
+      </div>
+      <div><div class="f-lbl">Riesgo</div><p>La ejecución de los controles no puede evidenciarse. Un auditor preguntará qué validaciones se aplicaron, con qué resultado y quién las ejecutó; el procedimiento no permite responder. Paradójicamente, un procedimiento que <strong>declara</strong> una etapa de validación cuya ejecución no puede demostrarse deja a la institución en peor posición que uno que no la declara, porque documenta un control incumplido.</p></div>
+      <div><div class="f-lbl">Recomendación</div><p>Incorporar como anexo obligatorio una matriz de validaciones campo a campo, con identificador, regla verificable, severidad (bloqueante / alerta), acción asociada y responsable, y establecer que su ejecución se registra en un checklist firmado que integra la carpeta de cierre. Ver <a href="#r06">R-06</a> y <a href="#anexos">Anexo I</a>.</p></div>
+    </div>
+  </article>
+
+  <article class="finding" data-sev="crit">
+    <div class="f-head">
+      <div class="f-tags"><span class="f-id">H-09</span><span class="chip crit">Crítico</span><span class="chip doc">DOC-A · DOC-B</span><span class="chip doc">Criterios 1 · 3</span></div>
+      <h3>Plazos indeterminados y ruta de escalamiento no definida</h3>
+    </div>
+    <div class="f-body">
+      <div><div class="f-lbl">Evidencia</div>
+        <blockquote><span class="src">DOC-A · paso 2</span>Esta planificación deberá considerar fechas de corte, <strong>plazos internos</strong> de entrega, responsables por unidad, <strong>ruta de escalamiento</strong> y mecanismos de seguimiento.</blockquote>
+        <blockquote><span class="src">DOC-A · paso 8</span>Las unidades responsables deberán remitir las versiones corregidas <strong>dentro de los plazos definidos</strong>.</blockquote>
+        <blockquote><span class="src">DOC-B · paso 1</span>…levanta el calendario interno de trabajo, define responsables por unidad, <strong>plazos de entrega</strong> y la <strong>ruta de escalamiento ante incumplimientos</strong>.</blockquote>
+      </div>
+      <div><div class="f-lbl">Análisis</div><p>Ambos documentos remiten reiteradamente a plazos y a una ruta de escalamiento que en ningún punto se definen, ni se anexan como formato, ni se sujetan a parámetro alguno. La construcción es circular: el procedimiento obliga a cumplir plazos que el propio procedimiento no establece y remite a un instrumento —el calendario interno— que no forma parte del sistema documental.</p></div>
+      <div><div class="f-lbl">Riesgo</div><p>No existe incumplimiento verificable: si una unidad entrega tarde, no hay estándar contra el cual constatar el atraso, ni gatillo objetivo de escalamiento. Se pierde el control de oportunidad, que es precisamente el atributo que el regulador fiscaliza con mayor frecuencia, dado que los plazos SIES son perentorios.</p></div>
+      <div><div class="f-lbl">Recomendación</div><p>Establecer plazos internos expresados en días hábiles y referidos a la fecha límite oficial del proceso (T), de modo que el calendario se recalcule automáticamente cada año sin modificar el procedimiento, y definir una ruta de escalamiento en tres niveles con gatillo temporal objetivo. Ver <a href="#r07">R-07</a>.</p></div>
+    </div>
+  </article>
+
+  <article class="finding" data-sev="crit">
+    <div class="f-head">
+      <div class="f-tags"><span class="f-id">H-10</span><span class="chip crit">Crítico</span><span class="chip doc">DOC-A</span><span class="chip doc">Criterio 3</span></div>
+      <h3>Ausencia de cláusula de tratamiento y protección de datos personales</h3>
+    </div>
+    <div class="f-body">
+      <div><div class="f-lbl">Evidencia</div><p>El DOC-A regula un proceso que transfiere entre unidades nóminas nominadas de estudiantes conteniendo, según su propio paso 5: «tipo de documento, número de documento, dígito verificador, apellidos, nombres, sexo, fecha de nacimiento, nacionalidad, tipo de residencia, país de origen, país donde completó estudios secundarios». El paso 6 añade, para intercambio, fechas, comuna, programa y universidad de origen. <strong>El procedimiento no contiene ninguna disposición sobre tratamiento de datos personales</strong>: no define canal de transferencia, control de acceso, cifrado, minimización, plazo de conservación de los archivos intermedios, ni destrucción de las copias de trabajo.</p></div>
+      <div><div class="f-lbl">Análisis</div>
+        <p>El conjunto descrito constituye datos personales, y la nacionalidad y el origen pueden calificar como categoría de especial protección bajo el marco aplicable. El procedimiento describe transferencias entre al menos tres unidades sin definir el medio, lo que en la práctica habitual significa correo electrónico institucional y archivos adjuntos sin cifrar, con copias residuales en múltiples buzones y estaciones de trabajo, y sin control de acceso ni registro de quién accedió al dato.</p>
+        <p>Debe considerarse además que el DOC-B fija una retención de cinco años, la que aplicada al DOC-A implicaría conservar durante ese período nóminas nominadas de estudiantes extranjeros —lo que exige base de licitud y medidas de seguridad expresas, no un archivo compartido genérico.</p>
+      </div>
+      <div><div class="f-lbl">Riesgo</div><p>Exposición ante el marco chileno de protección de datos personales, tanto bajo la Ley 19.628 como bajo la Ley 21.719, cuyo régimen sancionatorio y de obligaciones para el responsable del tratamiento es sustancialmente más exigente. <em>Se recomienda verificar con la Dirección Jurídica el estado de entrada en vigencia y el régimen transitorio aplicable a la fecha de emisión del procedimiento.</em> Adicionalmente, riesgo reputacional en caso de filtración de una nómina nominada de estudiantes extranjeros.</p></div>
+      <div><div class="f-lbl">Recomendación</div><p>Incorporar una cláusula específica de tratamiento de datos personales, con canal único de intercambio, control de acceso por rol, principio de minimización, plazo de conservación diferenciado y protocolo de eliminación de copias intermedias. Ver <a href="#r08">R-08</a>.</p></div>
+    </div>
+  </article>
+
+  <article class="finding" data-sev="crit">
+    <div class="f-head">
+      <div class="f-tags"><span class="f-id">H-11</span><span class="chip crit">Crítico</span><span class="chip doc">DOC-A · DOC-B</span><span class="chip doc">Criterio 3</span></div>
+      <h3>Ausencia de segregación de funciones y de validación independiente previa a la carga</h3>
+    </div>
+    <div class="f-body">
+      <div><div class="f-lbl">Evidencia</div><p>En ambos procedimientos, la DGCGAI concentra la totalidad del ciclo. Según el DOC-A: «coordina el proceso, descarga y depura el reporte de precarga, consolida la información, aplica controles de consistencia, gestiona observaciones, ejecuta la carga en plataforma PES y resguarda la evidencia documental del proceso». No existe en ninguno de los dos documentos un punto de control ejecutado por persona distinta de quien preparó la información, ni un visto bueno formal de jefatura previo al envío al regulador.</p></div>
+      <div><div class="f-lbl">Análisis</div>
+        <p>La unidad que consolida es la misma que valida, la misma que corrige, la misma que carga y la misma que verifica el resultado de su propia carga. Se trata de una concentración de funciones incompatible con el principio de segregación, agravada por la circunstancia de que el acto final es irreversible frente a un tercero: una vez cargada la información en la PES, la declaración se ha efectuado ante el organismo regulador.</p>
+        <p>Es importante precisar el alcance del hallazgo: ambos procedimientos establecen correctamente que la validación <em>funcional</em> corresponde a la unidad dueña del dato —el DOC-A lo declara de manera expresa y correcta: «La DGCGAI consolida, revisa consistencia y carga, pero no reemplaza la validación funcional ni documental de la unidad dueña del dato». Lo que no existe es un control independiente sobre el producto <em>consolidado</em>, que es un objeto distinto de los insumos y donde se materializan los errores de integración, de transformación y de formato de carga.</p>
+      </div>
+      <div><div class="f-lbl">Riesgo</div><p>Un error de consolidación o de conversión a CSV no tiene punto de detección antes de convertirse en declaración oficial. Observación de control interno en auditoría.</p></div>
+      <div><div class="f-lbl">Recomendación</div><p>Incorporar una actividad de validación independiente previa a la carga, ejecutada por profesional distinto del preparador, con checklist firmado, y un visto bueno formal de la jefatura de la DGCGAI que autorice la carga. Ver <a href="#r09">R-09</a>.</p></div>
+    </div>
+  </article>
+
+  <article class="finding" data-sev="major">
+    <div class="f-head"><div class="f-tags"><span class="f-id">H-12</span><span class="chip major">Mayor</span><span class="chip doc">DOC-A · DOC-B</span></div><h3>Ausencia de conciliación con otros reportes institucionales</h3></div>
+    <div class="f-body"><div><p>Ningún procedimiento establece cruce de consistencia con la restante información que la institución declara al mismo regulador o a organismos relacionados. En el caso del DOC-A, el número de estudiantes extranjeros regulares debería conciliar con la matrícula extranjera del reporte de Matrícula SIES del mismo año; en el del DOC-B, las superficies, bibliotecas y colecciones declaradas deberían conciliar con los antecedentes de infraestructura presentados en procesos de acreditación institucional y con los publicados en los Índices del CNED.</p><p>Los organismos fiscalizadores realizan estos cruces de forma rutinaria y automatizada. Una divergencia detectada por el regulador antes que por la institución tiene consecuencias sustancialmente mayores que una divergencia detectada, cuantificada y explicada internamente. Ver <a href="#r13">R-13</a>.</p></div></div>
+  </article>
+
+  <article class="finding" data-sev="major">
+    <div class="f-head"><div class="f-tags"><span class="f-id">H-13</span><span class="chip major">Mayor</span><span class="chip doc">DOC-A</span></div><h3>Anexos operativos ausentes en el DOC-A</h3></div>
+    <div class="f-body"><div><p>El apartado ANEXOS del DOC-A contiene una sola entrada —el instructivo SIES vigente—, pese a que el cuerpo del documento exige como evidencia obligatoria: cronograma interno, matriz de responsables, bitácora de extracción, registro de fuentes, checklist de control, matriz de observaciones, bases consolidadas versionadas, comprobante de carga, carpeta de cierre y minuta de lecciones aprendidas. <strong>Ninguno de estos instrumentos tiene formato definido ni plantilla anexada.</strong></p><p>El contraste con el DOC-B es directo: este último anexa cinco formatos, incluidas la estructura de campos y códigos válidos y la plantilla de solicitud a unidades proveedoras. Si cada ejecutor construye sus propias plantillas, la evidencia no será comparable entre ciclos y la trazabilidad longitudinal se pierde. Ver <a href="#anexos">Anexos II y III</a>.</p></div></div>
+  </article>
+
+  <article class="finding" data-sev="major">
+    <div class="f-head"><div class="f-tags"><span class="f-id">H-14</span><span class="chip major">Mayor</span><span class="chip doc">DOC-A</span></div><h3>Política de retención documental ausente en el DOC-A</h3></div>
+    <div class="f-body"><div><p>El DOC-B establece: «DGCGAI debe conservar las evidencias del proceso por un mínimo de 5 años, de acuerdo con la política de gestión documental institucional». El DOC-A no contiene disposición equivalente, pese a que su etapa 10 constituye íntegramente un cierre documental. Dos procedimientos de la misma unidad con criterios de retención distintos —uno explícito, otro inexistente— constituyen una inconsistencia de la serie. Ver <a href="#r16">R-16</a>.</p></div></div>
+  </article>
+
+  <article class="finding" data-sev="major">
+    <div class="f-head"><div class="f-tags"><span class="f-id">H-15</span><span class="chip major">Mayor</span><span class="chip doc">DOC-B</span></div><h3>Alcance insuficiente en el DOC-B</h3></div>
+    <div class="f-body"><div><blockquote><span class="src">DOC-B · alcance</span>Este procedimiento aplica a la Dirección General de Control de Gestión y Análisis Institucional (DGCGAI) y a las unidades proveedoras de información […] Abarca desde la recepción del instructivo SIES hasta el cierre documental del proceso de declaración.</blockquote><p style="margin-top:.75rem">Comparado con el DOC-A, omite: el período informado y la fecha de corte, la cobertura territorial (sedes, campus y locales), las tipologías de infraestructura comprendidas y —de forma especialmente relevante— <strong>las exclusiones</strong>. Tampoco resuelve el tratamiento de las altas y bajas de infraestructura ocurridas entre la fecha de corte (30 de junio) y la fecha efectiva de carga, vacío operativo con efecto directo sobre la cifra declarada. Ver <a href="#r12">R-12</a>.</p></div></div>
+  </article>
+
+  <article class="finding" data-sev="major">
+    <div class="f-head"><div class="f-tags"><span class="f-id">H-16</span><span class="chip major">Mayor</span><span class="chip doc">DOC-A · paso 9</span></div><h3>Regla de secuencia de carga anulada por cláusula abierta</h3></div>
+    <div class="f-body"><div><blockquote>La carga deberá realizarse de manera independiente para cada tipo de estudiante: primero Extranjeros Intercambio (ID 16764) y luego Extranjeros Regulares (ID 16765), <strong>o según las instrucciones del instructivo vigente</strong>.</blockquote><p style="margin-top:.75rem">La disyunción final anula la regla que la precede: el ejecutor puede optar por cualquiera de las dos alternativas sin criterio que determine cuál prevalece. Si existe una razón técnica para el orden indicado, debe explicitarse; si el orden es indiferente, debe declararse. La formulación actual documenta una secuencia y simultáneamente autoriza a no seguirla. Ver <a href="#r10">R-10</a>.</p></div></div>
+  </article>
+
+  <article class="finding" data-sev="major">
+    <div class="f-head"><div class="f-tags"><span class="f-id">H-17</span><span class="chip major">Mayor</span><span class="chip doc">DOC-A · glosario</span></div><h3>Vacío de regla en el campo «País de Origen»</h3></div>
+    <div class="f-body"><div><blockquote><span class="src">DOC-A · glosario</span><strong>País de Origen</strong> — País donde residía habitualmente el estudiante antes de venir a Chile, o donde reside mientras estudia a distancia. <em>Observación:</em> Aplica solo cuando el tipo de residencia es 2 o 3.</blockquote><p style="margin-top:.75rem">El procedimiento define cuándo el campo aplica, pero no instruye qué consignar cuando <strong>no</strong> aplica —tipo de residencia 1, estudiante con residencia previa en Chile. Las alternativas posibles (campo vacío, valor nulo, código de país «Chile», o un código convencional de no aplicabilidad) producen resultados distintos en la validación de la PES, y una de ellas puede generar rechazo del registro. Ver <a href="#anexos">Anexo I, regla V-05</a>.</p></div></div>
+  </article>
+
+  <article class="finding" data-sev="major">
+    <div class="f-head"><div class="f-tags"><span class="f-id">H-18</span><span class="chip major">Mayor</span><span class="chip doc">DOC-A</span></div><h3>Verificación de doble nacionalidad sin fuente ni documento probatorio</h3></div>
+    <div class="f-body"><div><blockquote>Los estudiantes con doble nacionalidad que incluyan la chilena no se reportan: Solo deben informarse estudiantes que no poseen nacionalidad chilena. <strong>En caso de duda, debe verificarse la condición de nacionalidad con la unidad correspondiente.</strong></blockquote><p style="margin-top:.75rem">El criterio de exclusión es correcto y está alineado con la definición del SIES. El mecanismo de verificación, en cambio, es inoperante: no identifica la unidad, no señala el documento probatorio admisible —cédula de identidad para extranjeros, pasaporte, certificado de nacionalidad—, no fija plazo y no define la evidencia que debe conservarse.</p><p>El punto tiene consecuencia cuantitativa directa: la exclusión indebida de estudiantes con doble nacionalidad reduce el universo declarado, y su inclusión indebida lo aumenta. En ambos casos la cifra oficial resulta afectada, y el procedimiento no permite reconstruir el fundamento de la decisión caso a caso. Ver <a href="#r04">R-04</a>.</p></div></div>
+  </article>
+
+  <article class="finding" data-sev="major">
+    <div class="f-head"><div class="f-tags"><span class="f-id">H-19</span><span class="chip major">Mayor</span><span class="chip doc">DOC-B · paso 8</span></div><h3>Evidencia de carga de menor robustez en el DOC-B</h3></div>
+    <div class="f-body"><div><blockquote>DGCGAI carga el archivo CSV en la PES, verifica el estado de carga, revisa que no existan errores de validación del sistema y respalda la evidencia de carga exitosa (<strong>captura de pantalla o constancia de carga</strong>).</blockquote><p style="margin-top:.75rem">El DOC-A establece un control notoriamente superior para el mismo acto: verificación del estado «Finalizado» en el historial de carga, con la advertencia expresa de que «un resultado "Con errores de datos" implica que la información no fue cargada», más verificación de lo efectivamente cargado mediante la opción «Consultar Datos» y descarga del CSV de respaldo.</p><p>Una captura de pantalla acredita que se realizó una carga; no acredita <strong>qué quedó cargado</strong>. La descarga del CSV desde la propia plataforma sí lo hace, y es la única evidencia que permite conciliar posteriormente lo declarado con lo preparado. Ver <a href="#r19">R-19</a>.</p></div></div>
+  </article>
+
+  <article class="finding" data-sev="major">
+    <div class="f-head"><div class="f-tags"><span class="f-id">H-20</span><span class="chip major">Mayor</span><span class="chip doc">DOC-B</span></div><h3>Referencia normativa con anualidad fija</h3></div>
+    <div class="f-body"><div><blockquote>Instructivo SIES: Infraestructura y Recursos Educacionales <strong>2026</strong> (ID 16770)</blockquote><p style="margin-top:.75rem">La referencia queda obsoleta al inicio del ciclo siguiente y obliga a modificar y reaprobar el procedimiento cada año por una razón que no es sustantiva. El DOC-A resuelve correctamente el mismo problema mediante la fórmula «instructivo vigente», empleada de forma sistemática. Ver <a href="#r20">R-20</a>.</p></div></div>
+  </article>
+
+  <article class="finding" data-sev="major">
+    <div class="f-head"><div class="f-tags"><span class="f-id">H-21</span><span class="chip major">Mayor</span><span class="chip doc">DOC-A · DOC-B</span></div><h3>Ausencia de gestión de contingencias</h3></div>
+    <div class="f-body"><div><p>Ningún procedimiento contempla los escenarios de excepción previsibles: indisponibilidad de la plataforma PES en la proximidad del plazo, incumplimiento de entrega por parte de una unidad proveedora, rechazo reiterado de la carga por errores de datos, detección de un error con posterioridad al cierre del proceso, o necesidad de solicitar prórroga al organismo.</p><p>El último escenario merece mención específica: <strong>ningún documento establece qué hacer si se detecta un error después de cargada y cerrada la información</strong>. Dado que la información ya fue declarada al regulador, el procedimiento de rectificación —y la trazabilidad de esa rectificación— es precisamente lo que un fiscalizador examinará con mayor atención. Ver <a href="#r14">R-14</a>.</p></div></div>
+  </article>
+
+  <article class="finding" data-sev="major">
+    <div class="f-head"><div class="f-tags"><span class="f-id">H-22</span><span class="chip major">Mayor</span><span class="chip doc">DOC-A · DOC-B</span></div><h3>Mejora continua sin indicadores</h3></div>
+    <div class="f-body"><div><p>El DOC-A dedica su etapa 11 a la retroalimentación y mejora continua, exigiendo registrar «los principales aprendizajes, brechas, reprocesos y oportunidades de mejora». El DOC-B cierra registrando «las lecciones aprendidas para la mejora del proceso en períodos futuros». Ninguno define indicador, línea base, meta ni instancia de revisión.</p><p>Sin métricas, la mejora continua no es demostrable y la comparación entre ciclos resulta imposible. La observación es relevante en el contexto de la acreditación institucional, donde el aseguramiento de la calidad se evalúa por evidencia de ciclos cerrados, no por la declaración de la intención de mejorar. Ver <a href="#r15">R-15</a>.</p></div></div>
+  </article>
+
+  <article class="finding" data-sev="major">
+    <div class="f-head"><div class="f-tags"><span class="f-id">H-23</span><span class="chip major">Mayor</span><span class="chip doc">DOC-A · DOC-B</span></div><h3>Diagramas de flujo sin versionamiento ni correspondencia verificable</h3></div>
+    <div class="f-body"><div><p>Ambos documentos incorporan el diagrama como imagen insertada. El DOC-A declara la fuente («Fuente: Bizagi»); el DOC-B no declara ninguna. En ninguno de los dos casos existe versión del diagrama, fecha de elaboración, ni correspondencia explícita entre los nodos del flujo y la numeración de las actividades descritas en el texto.</p><p>En consecuencia, no es posible verificar que el diagrama y la descripción de actividades describan el mismo proceso, ni detectar su desalineación cuando el procedimiento se actualice. La divergencia entre flujograma y texto es un hallazgo frecuente en auditorías de sistemas de gestión.</p></div></div>
+  </article>
+
+  <article class="finding" data-sev="minor">
+    <div class="f-head"><div class="f-tags"><span class="f-id">H-24 — H-31</span><span class="chip minor">Menores</span><span class="chip doc">Formales y editoriales</span></div><h3>Hallazgos menores y observaciones formales</h3></div>
+    <div class="f-body"><div>
+      <div class="tw"><table>
+        <thead><tr><th>Ref.</th><th>Hallazgo</th><th class="num">Doc.</th><th>Corrección propuesta</th></tr></thead>
+        <tbody>
+          <tr><td><strong>H-24</strong></td><td><strong>Tipología documental inconsistente.</strong> El encabezado rotula ambos como «Instructivo», el cuerpo se autodenomina «procedimiento», y el DOC-A declara expresamente que «El procedimiento no reemplaza al instructivo» —refiriéndose al instructivo del SIES. Coexisten tres usos del término.</td><td class="num">A · B</td><td>Reservar «Instructivo» para el documento del organismo externo y rotular los documentos internos como «Procedimiento». Ajustar el encabezado.</td></tr>
+          <tr><td><strong>H-25</strong></td><td><strong>Régimen verbal inconsistente entre documentos.</strong> DOC-A en futuro deóntico («deberá descargar», «deberá validar»); DOC-B en presente indicativo («DGCGAI recibe», «DGCGAI emite»).</td><td class="num">A · B</td><td>Unificar en presente indicativo con valor prescriptivo, de uso preferente en documentación de sistemas de gestión por su mayor precisión y menor extensión.</td></tr>
+          <tr><td><strong>H-26</strong></td><td><strong>Títulos inconsistentes y con puntuación impropia.</strong> «OBJETIVOS» (A) vs. «OBJETIVO» (B); «REFERENCIA» en singular encabezando una lista múltiple; «ABREVIACIONES.» y «DEFINICIONES Y/O ABREVIACIONES.» con punto final; la fórmula «Y/O» es imprecisa en un título institucional.</td><td class="num">A · B</td><td>Homologar: «OBJETIVOS», «REFERENCIAS», «DEFINICIONES Y ABREVIATURAS», sin punto final.</td></tr>
+          <tr><td><strong>H-27</strong></td><td><strong>Denominación variable de una misma unidad dentro del mismo documento.</strong> «Dirección General de Tecnologías de la Información (TI)» en el alcance vs. «Dirección General de Tecnología de la Información (TI)» en la matriz de responsabilidades.</td><td class="num">B</td><td>Unificar conforme al organigrama vigente.</td></tr>
+          <tr><td><strong>H-28</strong></td><td><strong>Sin numeración de secciones ni tabla de contenidos.</strong> Los títulos no emplean numeración automática, lo que impide la citación precisa —«cláusula 6.3»— en informes de auditoría, respuestas a requerimientos e informes de autoevaluación. El DOC-A contiene además un título de nivel 1 vacío inmediatamente antes de «ANEXOS».</td><td class="num">A · B</td><td>Aplicar numeración multinivel automática a los estilos de título, insertar índice automático y eliminar el título vacío.</td></tr>
+          <tr><td><strong>H-29</strong></td><td><strong>Metadatos del archivo sin curar.</strong> Propiedad «Título» vacía en ambos archivos; autor heredado de la plantilla original y distinto del elaborador declarado; fecha de última impresión de 2020; etiqueta de clasificación de información fechada en 2023.</td><td class="num">A · B</td><td>Curar metadatos antes de la distribución externa: título, autor, asunto y categoría conforme al documento efectivo, y verificar la etiqueta de clasificación aplicable.</td></tr>
+          <tr><td><strong>H-30</strong></td><td><strong>Historial de cambios incompleto.</strong> Registra una sola fila («Creación de Documento»), contiene dos filas vacías y carece de las columnas «Versión» y «Motivo del cambio».</td><td class="num">A · B</td><td>Adoptar el formato propuesto en <a href="#r17">R-17</a> y eliminar las filas vacías.</td></tr>
+          <tr><td><strong>H-31</strong></td><td><strong>Campos de paginación con valores en caché desactualizados.</strong> El encabezado emplea correctamente campos automáticos, pero los valores almacenados muestran «Página 6 de 6» frente a extensiones reales de 20 y 16 páginas.</td><td class="num">A · B</td><td>Actualizar los campos antes de generar el PDF de distribución. Observación de bajo impacto, subsanable en la conversión.</td></tr>
+        </tbody>
+      </table></div>
+    </div></div>
+  </article>
+
+  </div>
+
+  <h3 style="font-family:Spectral,serif;font-size:1.1rem;margin:2.4rem 0 .8rem">Distribución por criterio de evaluación</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Criterio</th><th class="num">Críticos</th><th class="num">Mayores</th><th class="num">Menores</th></tr></thead>
+      <tbody>
+        <tr><td>1. Claridad y trazabilidad</td><td class="num">5</td><td class="num">4</td><td class="num">3</td></tr>
+        <tr><td>2. Rigor metodológico y estandarización</td><td class="num">3</td><td class="num">5</td><td class="num">2</td></tr>
+        <tr><td>3. Identificación de riesgos y vacíos</td><td class="num">5</td><td class="num">6</td><td class="num">0</td></tr>
+        <tr><td>4. Tono y formato institucional</td><td class="num">3</td><td class="num">1</td><td class="num">6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.82rem;color:var(--ink-3);max-width:var(--maxw)">Un hallazgo puede afectar más de un criterio, por lo que la suma por columna excede el total del registro.</p>
+</section>
+
+<section id="transversal">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Oportunidades de mejora transversales</h2></div>
+  <div class="prose">
+    <p>Más allá de la corrección de hallazgos, se identifican cinco líneas de fortalecimiento aplicables al conjunto de la serie documental de reportabilidad de la DGCGAI.</p>
+    <h3>3.1 · Documento matriz de reportabilidad institucional</h3>
+    <p>Los dos procedimientos revisados comparten aproximadamente un 40% de contenido —recepción del instructivo, planificación, solicitud a unidades, consolidación, control, carga en PES, verificación, cierre documental, mejora continua. Cada proceso adicional que se documente replicará ese contenido, multiplicando el riesgo de divergencia, que es exactamente el mecanismo que produjo el hallazgo H-03. Se recomienda emitir un <strong>procedimiento general de reportabilidad a organismos externos</strong> que fije de una vez las definiciones comunes, los principios, los plazos tipo, la ruta de escalamiento, el tratamiento de datos personales, la retención documental y los controles transversales; y reducir cada procedimiento específico a lo propio de su proceso: unidades proveedoras, fuentes de datos, campos, reglas de validación, formulario de carga y anexos. El beneficio es doble: elimina estructuralmente la posibilidad de definiciones contradictorias y reduce sustantivamente el costo de mantención de la serie.</p>
+    <h3>3.2 · Catálogo institucional de reportabilidad</h3>
+    <p>Se recomienda mantener un registro único de todos los reportes obligatorios a organismos externos —SIES, CNED, Superintendencia, INE, CNA— con organismo, formulario, periodicidad, fecha de corte, plazo legal, unidad responsable, unidades proveedoras, procedimiento asociado y estado del último ciclo. Este catálogo es habitualmente el primer documento que un fiscalizador o un par evaluador solicita, y su sola existencia constituye evidencia de madurez en el gobierno de la información.</p>
+    <h3>3.3 · Diccionario de datos de reportabilidad</h3>
+    <p>Los conceptos que ambos procedimientos definen en sus glosarios —estudiante extranjero regular, tipo de residencia, país de origen, inmueble de uso permanente, situación de tenencia— son definiciones de datos institucionales, no meras aclaraciones de lectura. Se recomienda consolidarlos en un diccionario único con nombre del dato, definición, dominio de valores válidos, sistema de origen, unidad dueña del dato y reportes en que se emplea. Es el instrumento que permite responder de forma consistente cuando dos organismos solicitan la misma variable con definiciones ligeramente distintas.</p>
+    <h3>3.4 · Automatización de las validaciones</h3>
+    <p>Una vez formalizada la matriz de validaciones (H-08), su ejecución es automatizable en su mayor parte. La institución dispone de capacidad instalada en herramientas de análisis y visualización; un tablero de control de calidad de datos que ejecute las reglas sobre la base consolidada y produzca el informe de excepciones convierte el checklist en evidencia generada por sistema —cualitativamente más robusta ante un auditor que una lista de verificación completada manualmente— y reduce el tiempo de control.</p>
+    <h3>3.5 · Ejercicio de reproducción independiente</h3>
+    <p>Se recomienda incorporar al ciclo, con periodicidad anual, un ejercicio en que un profesional distinto del ejecutor habitual reproduzca la cifra declarada partiendo únicamente del procedimiento escrito y de los accesos a los sistemas, sin apoyo del ejecutor. Es la prueba más directa del criterio de replicabilidad y anticipa internamente el resultado de una verificación externa. La brecha detectada en ese ejercicio constituye, además, el insumo natural de la etapa de mejora continua y la métrica que hoy falta (H-22).</p>
+  </div>
+</section>
+
+<section id="redaccion">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Propuestas de redacción corregida</h2></div>
+  <div class="prose" style="margin-bottom:2rem">
+    <p>Las propuestas se presentan en formato de contraste, con el texto vigente y la redacción sugerida. Los campos entre corchetes <code>[ ]</code> deben completarse con la información institucional efectiva.</p>
+  </div>
+
+  <div class="rw" id="r01">
+    <div class="rw-head"><span class="rw-id">R-01</span><h3>Identificación y control documental</h3><span class="rw-ref">H-01 · H-02</span></div>
+    <div class="pair two">
+      <div class="panel before"><div class="panel-lbl">Texto actual · encabezado</div><div class="panel-body">
+        <p>Instructivo: «Reporte Estudiantes con Nacionalidad Extranjera SIES» · Versión: 01 · Código: DGCGAI 01</p>
+      </div></div>
+      <div class="panel after"><div class="panel-lbl">Redacción propuesta</div><div class="panel-body">
+        <div class="tw"><table><tbody>
+          <tr><td><strong>Título</strong></td><td>Reporte de Estudiantes con Nacionalidad Extranjera al SIES</td></tr>
+          <tr><td><strong>Código</strong></td><td><code>PR-DGCGAI-REP-002</code></td></tr>
+          <tr><td><strong>Versión</strong></td><td>01</td></tr>
+          <tr><td><strong>Fecha de entrada en vigencia</strong></td><td>[dd-mm-aaaa]</td></tr>
+          <tr><td><strong>Fecha de próxima revisión</strong></td><td>[dd-mm-aaaa]</td></tr>
+          <tr><td><strong>Unidad responsable</strong></td><td>Dirección General de Control de Gestión y Análisis Institucional</td></tr>
+          <tr><td><strong>Clasificación de la información</strong></td><td>[Uso interno / Uso público]</td></tr>
+          <tr><td><strong>Proceso asociado</strong></td><td>Reportabilidad a organismos externos</td></tr>
+        </tbody></table></div>
+      </div></div>
+    </div>
+    <div class="crit-applied">
+      <div class="f-lbl">Nomenclatura sugerida</div>
+      <p><code>PR-DGCGAI-REP-nnn</code>, donde <code>PR</code> identifica el tipo documental (Procedimiento), <code>DGCGAI</code> la unidad emisora, <code>REP</code> el macroproceso (Reportabilidad) y <code>nnn</code> el correlativo. Asignación propuesta: <code>PR-DGCGAI-REP-001</code> para Infraestructura y Recursos Educacionales, <code>PR-DGCGAI-REP-002</code> para Estudiantes con Nacionalidad Extranjera.</p>
+      <p style="margin-top:.6rem"><strong>Nota sobre la aprobación.</strong> El bloque de firmas debe completarse íntegramente antes de la distribución. Mientras la revisión y la aprobación carezcan de fecha, el documento debe rotularse expresamente como <strong>BORRADOR — NO VIGENTE</strong> en el encabezado, de modo que su eventual circulación no genere expectativa de vigencia.</p>
+    </div>
+  </div>
+
+  <div class="rw" id="r02">
+    <div class="rw-head"><span class="rw-id">R-02</span><h3>Comportamiento de la carga en la plataforma PES</h3><span class="rw-ref">H-03</span></div>
+    <div class="prose" style="font-size:.9rem;color:var(--ink-2);margin-top:.6rem">
+      <p>Cláusula unificada, de redacción idéntica en ambos procedimientos. Se presentan dos formulaciones alternativas; <strong>debe adoptarse la que corresponda al comportamiento efectivo del formulario, previa verificación contra el instructivo SIES vigente y el Manual de uso de la PES.</strong></p>
+    </div>
+    <div class="pair">
+      <div class="panel before"><div class="panel-lbl">Texto actual · DOC-B</div><div class="panel-body">
+        <p>La carga en PES es de carácter acumulativo: cada archivo CSV reemplaza la carga anterior, por lo que el archivo final debe contener la totalidad de los registros del período.</p>
+      </div></div>
+    </div>
+    <div class="pair two" style="margin-top:.9rem">
+      <div class="panel after"><div class="panel-lbl">Alternativa A · acumulativa con sobrescritura por clave</div><div class="panel-body">
+        <p><strong>Comportamiento de la carga.</strong> La carga en la plataforma PES opera de forma acumulativa a nivel de registro. La totalidad de los archivos que alcancen estado «Finalizado» permanece vigente en el sistema; cuando un archivo posterior contiene un registro cuya combinación de campos clave coincide con la de un registro previamente cargado, el sistema sustituye el registro anterior por el nuevo. Los registros no incluidos en el archivo posterior <strong>no</strong> se eliminan y conservan la información de su última carga válida.</p>
+        <p>En consecuencia, la corrección de registros individuales puede efectuarse mediante la carga de un archivo que contenga exclusivamente los registros corregidos. <strong>La eliminación de un registro no se produce por su omisión en cargas posteriores</strong>, sino únicamente mediante el mecanismo dispuesto para tal efecto en el instructivo vigente. La verificación de lo efectivamente registrado se realiza en todos los casos conforme a la actividad [n].</p>
+      </div></div>
+      <div class="panel after"><div class="panel-lbl">Alternativa B · sustitutiva a nivel de archivo</div><div class="panel-body">
+        <p><strong>Comportamiento de la carga.</strong> La carga en la plataforma PES opera de forma sustitutiva: cada archivo que alcanza estado «Finalizado» reemplaza íntegramente la carga precedente del mismo formulario. En consecuencia, <strong>todo archivo cargado debe contener la totalidad de los registros del período informado</strong>, incluidos aquellos que no requieren modificación.</p>
+        <p>Queda expresamente prohibida la carga de archivos parciales o incrementales: la omisión de un registro en el archivo cargado produce su eliminación del sistema. La verificación de lo efectivamente registrado se realiza en todos los casos conforme a la actividad [n].</p>
+      </div></div>
+    </div>
+    <div class="note"><strong>Observación técnica.</strong> El comportamiento puede diferir entre formularios de la PES, en cuyo caso ambas descripciones serían correctas en su respectivo ámbito. De confirmarse esa situación, cada procedimiento debe consignar la formulación aplicable a su formulario y declarar expresamente la diferencia: <em>«El comportamiento descrito corresponde al formulario ID [nnnnn]. Otros formularios de la PES pueden operar bajo una modalidad de carga distinta; el criterio aplicable debe verificarse en el instructivo vigente de cada proceso y no puede extrapolarse entre formularios.»</em></div>
+  </div>
+
+  <div class="rw" id="r03">
+    <div class="rw-head"><span class="rw-id">R-03</span><h3>Corrección del glosario del DOC-B</h3><span class="rw-ref">H-04</span></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Término</th><th>Texto actual</th><th>Redacción propuesta</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Biblioteca</strong></td><td>«Inmueble al que la Institución tiene acceso solo algunos días o en ciertos horarios, para actividades específicas, sin ser de uno propio permanente.»</td><td>«Recinto destinado a la conservación, gestión y consulta de material bibliográfico y a la provisión de servicios de apoyo al aprendizaje, dotado de puestos de estudio para uso de los estudiantes.» · <em>Observación:</em> Tipo de infraestructura 3. Se informan identificación, superficie en metros cuadrados, número de puestos de estudio y servicios disponibles, con corte al 30 de junio del año informado.</td></tr>
+          <tr><td><strong>Formato SIES</strong></td><td>«Sistemas de gestión del aprendizaje, software de videoconferencia y sistemas de supervisión remota de evaluación en línea utilizados por la Institución.»</td><td>«Estructura de campos, orden, tipos de dato y códigos válidos definida por el instructivo vigente para la construcción del archivo de carga del formulario ID 16770.» · <em>Observación:</em> La DGCGAI consolida en este formato la información entregada por las unidades proveedoras y la convierte a CSV previo a la carga.</td></tr>
+          <tr><td><strong>Libros y Bases Digitales</strong></td><td>«…suscripciones a <strong>revisar</strong> digitales…»</td><td>«…suscripciones a <strong>revistas</strong> digitales…»</td></tr>
+          <tr><td><strong>Inmueble de Uso Permanente</strong></td><td>«…sin necesidad de informar ni solicitar permiso <strong>a un terreno</strong>.»</td><td>«…sin necesidad de informar ni solicitar autorización <strong>a un tercero</strong>.»</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="rw" id="r04">
+    <div class="rw-head"><span class="rw-id">R-04</span><h3>Matriz de responsabilidades y denominación de unidades</h3><span class="rw-ref">H-05 · H-06 · H-18</span></div>
+    <div class="pair">
+      <div class="panel before"><div class="panel-lbl">Texto actual · extracto</div><div class="panel-body">
+        <p><strong>Matriz:</strong> DGCGAI (Dirección de Calidad y Análisis Institucional) · Vicerrectoría Académica (VRA) · Dirección de Asuntos Internacionales</p>
+        <p><strong>Actividad 6:</strong> La Dirección de Relaciones Internacionales <strong>o unidad equivalente</strong> deberá entregar a la DGCGAI la nómina de estudiantes con nacionalidad extranjera de intercambio […]</p>
+      </div></div>
+    </div>
+    <div class="pair" style="margin-top:.9rem">
+      <div class="panel after"><div class="panel-lbl">Redacción propuesta · matriz de responsabilidades</div><div class="panel-body">
+        <div class="tw"><table>
+          <thead><tr><th>Unidad</th><th>Rol</th><th>Responsabilidad principal</th><th>Entregable / Evidencia</th></tr></thead>
+          <tbody>
+            <tr><td>Dirección General de Control de Gestión y Análisis Institucional (DGCGAI)</td><td>Coordinador del proceso</td><td>Coordinar el proceso y administrar el calendario interno; descargar y depurar el reporte de precarga; requerir y consolidar antecedentes; ejecutar las validaciones de la matriz del Anexo I; gestionar observaciones; preparar y cargar los archivos en la PES; verificar el resultado de la carga; y resguardar la evidencia documental.</td><td>Cronograma, solicitudes formales, reportes de precarga depurados, bitácora de extracción, bases consolidadas versionadas, checklist de validación firmado, matriz de observaciones, archivos de carga, comprobante de carga, CSV de verificación y carpeta de cierre.</td></tr>
+            <tr><td>Vicerrectoría Académica (VRA)</td><td>Dueño del dato — regulares</td><td>Validar y aprobar formalmente la información de estudiantes con nacionalidad extranjera regulares matriculados durante el año informado, y responder por su calidad, completitud y respaldo documental.</td><td>Nómina validada con aprobación formal de la Vicerrectoría.</td></tr>
+            <tr><td>Dirección de Registro Académico</td><td>Proveedor de datos — regulares</td><td>Extraer desde [sistema de información académica] el universo de estudiantes con nacionalidad extranjera del año informado; complementar los campos obligatorios definidos en el instructivo vigente; e incorporar los casos no contenidos en el reporte de precarga. Registrar la extracción en la bitácora del Anexo II.</td><td>Nómina con la totalidad de los campos obligatorios completos, bitácora de extracción y respaldos documentales.</td></tr>
+            <tr><td>Dirección de Asuntos Internacionales</td><td>Dueño del dato y proveedor — intercambio</td><td>Entregar y validar la información de estudiantes con nacionalidad extranjera de intercambio, incluyendo identificación, programa, convenio, jornada, duración y fechas, conforme al instructivo vigente.</td><td>Nómina de intercambio con la totalidad de los campos obligatorios completos, bitácora de extracción y respaldos documentales.</td></tr>
+            <tr><td>[Unidad competente en registro de nacionalidad]</td><td>Verificador de nacionalidad</td><td>Verificar, ante requerimiento fundado de la DGCGAI, la condición de nacionalidad de los estudiantes respecto de los cuales exista discrepancia entre las fuentes, sobre la base del documento de identidad vigente.</td><td>Informe de verificación de nacionalidad, con individualización del documento probatorio tenido a la vista.</td></tr>
+            <tr><td>Jefatura DGCGAI</td><td>Autorizador de la carga</td><td>Otorgar la autorización formal previa a la carga en la PES, sobre la base del checklist de validación independiente.</td><td>Visto bueno de autorización de carga.</td></tr>
+          </tbody>
+        </table></div>
+        <h5>Actividad 6 · primer párrafo</h5>
+        <p><strong>6. Identificación y registro de estudiantes de intercambio.</strong> La Dirección de Asuntos Internacionales entrega a la DGCGAI, dentro del plazo establecido en la cláusula [n], la nómina de estudiantes con nacionalidad extranjera de intercambio inscritos en la Institución durante el año informado, con la totalidad de los campos requeridos por el instructivo vigente: […]</p>
+      </div></div>
+    </div>
+    <div class="crit-applied">
+      <div class="f-lbl">Criterios aplicados</div>
+      <ol style="margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.4rem;font-size:.88rem">
+        <li>La denominación de cada unidad se consigna en su forma orgánica completa, unificada con la del encabezado y con el organigrama vigente. Toda sigla empleada se incorpora al glosario.</li>
+        <li>Se elimina la expresión «o unidad equivalente» y toda formulación abierta.</li>
+        <li>Se distingue el <strong>dueño del dato</strong> —que valida y responde— del <strong>proveedor</strong> —que extrae y entrega—, distinción que el procedimiento vigente enuncia en sus aspectos generales pero no refleja en la matriz.</li>
+        <li>Se incorpora la Dirección de Registro Académico, que ejecuta actividades del procedimiento y no figuraba en la matriz.</li>
+        <li>Se resuelve el vacío de H-18 mediante la incorporación de un verificador de nacionalidad con documento probatorio y evidencia definidos.</li>
+        <li>Se incorpora la jefatura como autorizador de la carga, en respuesta a H-11.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="rw" id="r05">
+    <div class="rw-head"><span class="rw-id">R-05</span><h3>Nueva cláusula · Fuentes de datos, sistemas de origen y método de extracción</h3><span class="rw-ref">H-07</span></div>
+    <div class="prose" style="font-size:.9rem;color:var(--ink-2);margin-top:.6rem"><p>Cláusula nueva, a incorporar en ambos procedimientos inmediatamente después de «Alcance». Es la subsanación de mayor prioridad del informe.</p></div>
+    <div class="pair"><div class="panel after"><div class="panel-lbl">Redacción propuesta</div><div class="panel-body">
+      <h5>[n]. FUENTES DE DATOS Y SISTEMAS DE ORIGEN</h5>
+      <p>La información reportada en el marco del presente procedimiento proviene exclusivamente de los sistemas institucionales identificados en la tabla siguiente. <strong>No se admite el uso de fuentes distintas de las señaladas</strong>; la incorporación de una fuente adicional requiere su previa incorporación a esta cláusula mediante actualización del procedimiento.</p>
+      <div class="tw"><table>
+        <thead><tr><th>Conjunto de datos</th><th>Sistema de origen</th><th>Objeto de extracción</th><th>Método</th><th>Ejecutor</th><th>Fecha de corte</th></tr></thead>
+        <tbody>
+          <tr><td>Universo de estudiantes con nacionalidad extranjera con matrícula o inscripción académica en el año informado</td><td>[Sistema de información académica / ERP]</td><td>[Reporte, vista o consulta]</td><td>[Reporte parametrizado / consulta SQL / extracción automatizada]</td><td>Dirección de Registro Académico</td><td>31 de diciembre del año informado</td></tr>
+          <tr><td>Estudiantes de intercambio</td><td>[Sistema o registro de la Dirección de Asuntos Internacionales]</td><td>[Objeto]</td><td>[Método]</td><td>Dirección de Asuntos Internacionales</td><td>31 de diciembre del año informado</td></tr>
+          <tr><td>Reporte de precarga de extranjeros regulares</td><td>Plataforma de Educación Superior (PES)</td><td>«Reporte Precarga del Proceso Extranjeros Regulares», sección «Reportes Asociados»</td><td>Descarga directa</td><td>DGCGAI</td><td>Según disponibilidad de la plataforma</td></tr>
+          <tr><td>Oferta académica y códigos únicos de carreras y programas</td><td>[Sistema o registro institucional]</td><td>[Objeto]</td><td>[Método]</td><td>[Unidad]</td><td>Año informado</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>[n].1 Registro de la extracción.</strong> Toda extracción se registra en la bitácora del Anexo [II], consignando: identificación del conjunto de datos, sistema de origen, objeto extraído, parámetros o filtros aplicados, fecha y hora de ejecución, nombre y versión del archivo generado, número de registros obtenidos y responsable de la ejecución. La bitácora integra la carpeta de cierre del proceso.</p>
+      <p><strong>[n].2 Reproducibilidad.</strong> Los parámetros de extracción se documentan con el detalle necesario para que un tercero pueda reproducir el mismo resultado sobre el mismo sistema y período. Cuando la extracción se realice mediante consulta o reporte parametrizado, se conserva el texto o la definición de la consulta como parte de la evidencia.</p>
+      <p><strong>[n].3 Congruencia entre extracciones.</strong> Cuando el proceso requiera más de una extracción del mismo sistema en fechas distintas, se deja constancia de la fecha de cada una y se documenta la diferencia de universo resultante. La cifra reportada corresponde a la extracción declarada como definitiva en la bitácora.</p>
+    </div></div></div>
+    <div class="note"><strong>Nota de aplicación.</strong> La tabla debe completarse con la información efectiva de los sistemas institucionales. Es preferible una identificación aproximada pero verificable —«reporte de matrícula del módulo académico»— a la omisión: la ausencia total de identificación de fuentes es el vacío de trazabilidad de mayor exposición en fiscalización.</div>
+  </div>
+
+  <div class="rw" id="r06">
+    <div class="rw-head"><span class="rw-id">R-06</span><h3>Controles y reglas de validación</h3><span class="rw-ref">H-08 · H-17</span></div>
+    <div class="pair two">
+      <div class="panel before"><div class="panel-lbl">Texto actual · DOC-A, actividad 8</div><div class="panel-body">
+        <p>La DGCGAI aplicará controles generales de completitud, consistencia y trazabilidad sobre la información consolidada, verificando el cumplimiento de los formatos, códigos y reglas establecidos en el instructivo vigente.</p>
+      </div></div>
+      <div class="panel after"><div class="panel-lbl">Redacción propuesta</div><div class="panel-body">
+        <p><strong>8. Control de consistencia y gestión de observaciones.</strong> La DGCGAI aplica sobre la información consolidada la totalidad de las reglas de validación contenidas en la <strong>matriz de validaciones del Anexo [I]</strong>, la que comprende controles de completitud, dominio, formato, unicidad, consistencia interna, integridad referencial y conciliación externa.</p>
+        <p>Cada regla se clasifica según su severidad:</p>
+        <ul>
+          <li><strong>Bloqueante:</strong> su incumplimiento impide la carga. El registro debe corregirse o excluirse fundadamente antes de continuar.</li>
+          <li><strong>Alerta:</strong> su incumplimiento no impide la carga, pero exige verificación documentada por la unidad dueña del dato y registro de la conclusión en la matriz de observaciones.</li>
+        </ul>
+        <p>El resultado se consigna en el <strong>checklist de validación</strong> del Anexo [III], suscrito por quien ejecuta el control, con indicación del número de registros evaluados, número de excepciones por regla y estado de resolución de cada una. Ninguna carga se ejecuta sin checklist completo y sin la totalidad de las excepciones bloqueantes resueltas.</p>
+        <p>Las observaciones detectadas se comunican formalmente a la unidad dueña del dato mediante la matriz de observaciones del Anexo [IV], con indicación de la regla incumplida, los registros afectados y el plazo de corrección conforme a la cláusula [n]. Las versiones corregidas se someten nuevamente a la totalidad de la matriz de validaciones; no se admite la validación parcial de los registros modificados.</p>
+      </div></div>
+    </div>
+    <div class="pair two" style="margin-top:.9rem">
+      <div class="panel before"><div class="panel-lbl">Texto actual · DOC-B, actividad 7</div><div class="panel-body">
+        <p>Decisión: ¿Información completa y válida? Si la información presenta errores u omisiones, se activa el Paso 7A. Si la información es correcta, se avanza al Paso 7B.</p>
+      </div></div>
+      <div class="panel after"><div class="panel-lbl">Redacción propuesta · criterio de aceptación</div><div class="panel-body">
+        <p><strong>7. Decisión: ¿la información cumple el criterio de aceptación?</strong> Se considera que la información entregada por una unidad proveedora cumple el criterio de aceptación cuando concurren copulativamente las siguientes condiciones:</p>
+        <ol>
+          <li>No presenta excepciones bloqueantes pendientes conforme a la matriz de validaciones del Anexo [I].</li>
+          <li>La totalidad de las excepciones de severidad «alerta» se encuentra verificada y documentada.</li>
+          <li>La información declara expresamente la fecha de corte al 30 de junio del año informado.</li>
+          <li>La entrega cuenta con la validación formal de la jefatura de la unidad proveedora.</li>
+        </ol>
+        <p>De no verificarse alguna de estas condiciones, se activa la actividad 7A. Verificadas todas ellas, se avanza a la actividad 7B. El resultado de la decisión y sus fundamentos se consignan en el checklist del Anexo [III].</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="rw" id="r07">
+    <div class="rw-head"><span class="rw-id">R-07</span><h3>Nueva cláusula · Plazos y ruta de escalamiento</h3><span class="rw-ref">H-09</span></div>
+    <div class="pair"><div class="panel after"><div class="panel-lbl">Redacción propuesta</div><div class="panel-body">
+      <h5>[n].1 Plazos internos</h5>
+      <p>Los plazos del proceso se expresan en días hábiles referidos a <strong>T</strong>, definido como la fecha límite oficial de entrega establecida por el SIES para el proceso del año correspondiente. La DGCGAI determina las fechas efectivas al inicio de cada ciclo y las comunica formalmente a las unidades participantes mediante el cronograma del Anexo [V].</p>
+      <div class="tw"><table>
+        <thead><tr><th>Hito</th><th class="num">Plazo</th><th>Responsable</th></tr></thead>
+        <tbody>
+          <tr><td>Comunicación del cronograma interno a las unidades participantes</td><td class="num">T − 30</td><td>DGCGAI</td></tr>
+          <tr><td>Solicitud formal de información a las unidades proveedoras</td><td class="num">T − 30</td><td>DGCGAI</td></tr>
+          <tr><td>Entrega de información por las unidades proveedoras</td><td class="num">T − 20</td><td>Unidades proveedoras</td></tr>
+          <tr><td>Aplicación de la matriz de validaciones y comunicación de observaciones</td><td class="num">T − 15</td><td>DGCGAI</td></tr>
+          <tr><td>Entrega de versiones corregidas</td><td class="num">T − 10</td><td>Unidades proveedoras</td></tr>
+          <tr><td>Validación independiente y autorización de carga</td><td class="num">T − 7</td><td>DGCGAI</td></tr>
+          <tr><td>Carga en la plataforma PES</td><td class="num">T − 5</td><td>DGCGAI</td></tr>
+          <tr><td>Verificación de la carga y descarga del respaldo</td><td class="num">T − 3</td><td>DGCGAI</td></tr>
+          <tr><td>Cierre documental del proceso</td><td class="num">T + 5</td><td>DGCGAI</td></tr>
+          <tr><td>Informe de cierre e indicadores del ciclo</td><td class="num">T + 15</td><td>DGCGAI</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:.83rem;color:var(--ink-3)">Plazos expresados en días hábiles respecto de T.</p>
+      <p>La carga se ejecuta con una holgura mínima de cinco días hábiles respecto de T, a fin de permitir la corrección y recarga en caso de que el sistema arroje estado «Con errores de datos».</p>
+      <h5>[n].2 Ruta de escalamiento</h5>
+      <p>El incumplimiento de un plazo de entrega activa la siguiente secuencia, sin que la ausencia de respuesta en un nivel suspenda el paso al siguiente:</p>
+      <div class="tw"><table>
+        <thead><tr><th class="num">Nivel</th><th>Gatillo</th><th>Acción</th><th>Destinatario</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>1 día hábil de atraso</td><td>Recordatorio formal por escrito, con copia a la contraparte designada de la unidad.</td><td>Contraparte técnica de la unidad proveedora</td></tr>
+          <tr><td class="num">2</td><td>3 días hábiles de atraso</td><td>Comunicación formal de incumplimiento, con indicación del riesgo sobre el plazo legal.</td><td>Jefatura de la unidad proveedora</td></tr>
+          <tr><td class="num">3</td><td>5 días hábiles de atraso</td><td>Informe de riesgo de incumplimiento del plazo regulatorio.</td><td>Dirección Ejecutiva de Planificación y Desarrollo</td></tr>
+        </tbody>
+      </table></div>
+      <p>Cada acción de escalamiento se registra en la bitácora del proceso y forma parte de la carpeta de cierre.</p>
+    </div></div></div>
+    <div class="note"><strong>Nota de aplicación.</strong> Los plazos propuestos deben calibrarse conforme a la experiencia institucional efectiva. El valor del instrumento no reside en el número de días, sino en que este sea determinado, verificable y no dependa de un calendario externo al sistema documental.</div>
+  </div>
+
+  <div class="rw" id="r08">
+    <div class="rw-head"><span class="rw-id">R-08</span><h3>Nueva cláusula · Tratamiento y protección de datos personales</h3><span class="rw-ref">H-10</span></div>
+    <div class="pair"><div class="panel after"><div class="panel-lbl">Redacción propuesta</div><div class="panel-body">
+      <p>El presente procedimiento comprende el tratamiento de datos personales de estudiantes. Su ejecución se sujeta a la normativa vigente sobre protección de datos personales y a la política institucional de la materia, conforme a las siguientes disposiciones:</p>
+      <p><strong>[n].1 Finalidad y licitud.</strong> Los datos personales tratados en el marco de este procedimiento se emplean <strong>exclusivamente</strong> para el cumplimiento de la obligación legal de información a la Subsecretaría de Educación Superior a través del SIES. Se prohíbe su uso para finalidad distinta, incluidos análisis internos no relacionados con este reporte.</p>
+      <p><strong>[n].2 Minimización.</strong> Las nóminas intercambiadas entre unidades contienen únicamente los campos exigidos por el instructivo vigente. Se prohíbe la incorporación de campos adicionales, aun cuando se encuentren disponibles en el sistema de origen.</p>
+      <p><strong>[n].3 Canal de intercambio.</strong> La transferencia de información entre unidades se efectúa exclusivamente a través de [repositorio institucional designado], con control de acceso por rol y registro de accesos. <strong>Se prohíbe el envío de nóminas con datos personales como archivo adjunto de correo electrónico</strong>, así como su almacenamiento en unidades locales, dispositivos removibles o servicios no institucionales.</p>
+      <p><strong>[n].4 Control de acceso.</strong> El acceso a las bases del proceso se restringe a los funcionarios expresamente designados en el cronograma del ciclo. La DGCGAI mantiene el registro nominado de accesos otorgados y de su revocación al cierre del proceso.</p>
+      <p><strong>[n].5 Conservación y eliminación.</strong> La evidencia de cierre se conserva por [n] años conforme a la cláusula [n]. Los archivos de trabajo, versiones intermedias y copias de respaldo que contengan datos personales se eliminan dentro de los [n] días hábiles siguientes al cierre documental, dejándose constancia de la eliminación en la bitácora del proceso.</p>
+      <p><strong>[n].6 Incidentes.</strong> Todo acceso no autorizado, pérdida o divulgación indebida de información del proceso se comunica de inmediato a [unidad responsable de seguridad de la información / oficial de protección de datos], conforme al protocolo institucional de gestión de incidentes.</p>
+    </div></div></div>
+    <div class="note"><strong>Nota de aplicación.</strong> Se recomienda someter esta cláusula a revisión de la Dirección Jurídica, a efectos de precisar la base de licitud invocada, el régimen aplicable a la fecha de entrada en vigencia del procedimiento y los plazos de conservación, y de verificar su consistencia con la política institucional de protección de datos personales.</div>
+  </div>
+
+  <div class="rw" id="r09">
+    <div class="rw-head"><span class="rw-id">R-09</span><h3>Nueva actividad · Validación independiente y autorización de carga</h3><span class="rw-ref">H-11</span></div>
+    <div class="pair"><div class="panel after"><div class="panel-lbl">Redacción propuesta · a incorporar antes de la actividad de carga</div><div class="panel-body">
+      <p><strong>[n]. Validación independiente y autorización de carga.</strong> Con carácter previo a la carga, un profesional de la DGCGAI <strong>distinto de quien preparó la información consolidada</strong> ejecuta la validación independiente sobre el archivo definitivo, verificando:</p>
+      <ol>
+        <li>Correspondencia entre el número de registros del archivo de carga y el de la base consolidada validada.</li>
+        <li>Aplicación completa de la matriz de validaciones del Anexo [I] y resolución de la totalidad de las excepciones bloqueantes.</li>
+        <li>Conformidad del archivo con la estructura, orden de campos y formato exigidos por el instructivo vigente.</li>
+        <li>Conciliación de los totales con las fuentes institucionales de referencia, conforme a la cláusula [n].</li>
+        <li>Trazabilidad completa del archivo respecto de las entregas de las unidades proveedoras.</li>
+      </ol>
+      <p>El resultado se consigna en el checklist del Anexo [III], suscrito por el validador. Sobre esa base, la jefatura de la DGCGAI otorga la <strong>autorización formal de carga</strong>. Ninguna carga se ejecuta sin checklist de validación independiente y sin autorización de jefatura.</p>
+      <p>Cuando la dotación de la unidad impida la separación entre preparador y validador, la validación independiente se solicita a [unidad designada], dejándose constancia del fundamento en la bitácora del proceso.</p>
+    </div></div></div>
+  </div>
+
+  <div class="rw" id="r10">
+    <div class="rw-head"><span class="rw-id">R-10</span><h3>Secuencia de carga</h3><span class="rw-ref">H-16</span></div>
+    <div class="pair two">
+      <div class="panel before"><div class="panel-lbl">Texto actual · DOC-A, actividad 9</div><div class="panel-body">
+        <p>La carga deberá realizarse de manera independiente para cada tipo de estudiante: primero Extranjeros Intercambio (ID 16764) y luego Extranjeros Regulares (ID 16765), o según las instrucciones del instructivo vigente.</p>
+      </div></div>
+      <div class="panel after"><div class="panel-lbl">Redacción propuesta</div><div class="panel-body">
+        <p>La carga se efectúa de manera independiente para cada tipo de estudiante, en el orden siguiente: primero Extranjeros Intercambio (ID 16764) y a continuación Extranjeros Regulares (ID 16765). [Fundamento del orden, cuando exista razón técnica: p. ej., la carga de intercambio genera los códigos temporales requeridos por la carga de regulares.]</p>
+        <p>Si el instructivo vigente del año correspondiente estableciera una secuencia distinta, prevalece esta última. La aplicación de una secuencia diferente a la señalada en el párrafo precedente se registra en la bitácora del proceso, con indicación de la disposición del instructivo que la fundamenta.</p>
+      </div></div>
+    </div>
+    <div class="crit-applied"><div class="f-lbl">Criterio aplicado</div><p>Se conserva la deferencia al instructivo del organismo —que efectivamente prevalece— pero se transforma la disyunción abierta en una regla de precedencia con condición determinada y traza documental de su aplicación.</p></div>
+  </div>
+
+  <div class="rw" id="r12">
+    <div class="rw-head"><span class="rw-id">R-12</span><h3>Alcance del DOC-B</h3><span class="rw-ref">H-15</span></div>
+    <div class="pair two">
+      <div class="panel before"><div class="panel-lbl">Texto actual</div><div class="panel-body">
+        <p>Este procedimiento aplica a la Dirección General de Control de Gestión y Análisis Institucional (DGCGAI) y a las unidades proveedoras de información: Dirección General de Infraestructura, Biblioteca y Dirección General de Tecnologías de la Información (TI). Abarca desde la recepción del instructivo SIES hasta el cierre documental del proceso de declaración.</p>
+      </div></div>
+      <div class="panel after"><div class="panel-lbl">Redacción propuesta</div><div class="panel-body">
+        <p>El presente procedimiento aplica a la declaración anual de infraestructura física, bibliotecas, colecciones bibliográficas y recursos computacionales que la Institución efectúa ante el SIES mediante el formulario ID 16770, respecto de la totalidad de sus sedes, campus, locales y predios en Chile.</p>
+        <p>Comprende las tipologías de infraestructura definidas en el instructivo vigente: inmuebles de uso permanente (tipo 1), inmuebles de uso restringido (tipo 2), bibliotecas (tipo 3), colecciones bibliográficas físicas y digitales (tipo 4), predios (tipo 5) y plataformas virtuales (tipo 6), así como los equipos computacionales disponibles para uso de los estudiantes en inmuebles de uso permanente.</p>
+        <p>La información declarada corresponde a la situación vigente al <strong>30 de junio del año informado</strong>, fecha de corte del proceso.</p>
+        <p>El procedimiento abarca desde la recepción del instructivo SIES vigente hasta el cierre documental del proceso, comprendiendo la solicitud de información a las unidades proveedoras, su entrega y validación, la consolidación institucional, la carga en la plataforma PES y el resguardo de las evidencias.</p>
+        <p><strong>Se excluyen del presente procedimiento:</strong></p>
+        <ol>
+          <li>Los equipos computacionales de uso administrativo o docente exclusivo, no disponibles para los estudiantes.</li>
+          <li>Los terrenos en que se emplazan inmuebles ya informados, los que no se declaran como predios.</li>
+          <li>Los inmuebles y recursos respecto de los cuales la Institución no acredite titularidad ni derecho de uso documentado.</li>
+          <li>Las altas y bajas de infraestructura ocurridas con posterioridad a la fecha de corte, las que se incorporan al proceso del año siguiente. Cuando una variación posterior al corte revista materialidad, se deja constancia en la bitácora del proceso y se informa conforme a lo dispuesto en el instructivo vigente.</li>
+        </ol>
+      </div></div>
+    </div>
+    <div class="crit-applied"><div class="f-lbl">Criterio aplicado</div><p>Se replica la estructura del alcance del DOC-A —que es correcta— incorporando período, cobertura territorial, tipologías comprendidas y, especialmente, exclusiones expresas. El punto 4 resuelve el vacío operativo relativo al tratamiento de las variaciones posteriores a la fecha de corte.</p></div>
+  </div>
+
+  <div class="rw" id="r13">
+    <div class="rw-head"><span class="rw-id">R-13</span><h3>Nueva cláusula · Conciliación con otras fuentes institucionales</h3><span class="rw-ref">H-12</span></div>
+    <div class="pair"><div class="panel after"><div class="panel-lbl">Redacción propuesta</div><div class="panel-body">
+      <p>Con carácter previo a la carga, la DGCGAI concilia la información consolidada con las restantes fuentes institucionales que declaran datos relacionados, a fin de asegurar la consistencia de la información que la Institución entrega a organismos externos.</p>
+      <h5>Conciliaciones aplicables · DOC-A</h5>
+      <div class="tw"><table>
+        <thead><tr><th>Cifra a conciliar</th><th>Fuente de contraste</th><th>Tolerancia</th></tr></thead>
+        <tbody>
+          <tr><td>N° de estudiantes extranjeros regulares del año informado</td><td>Matrícula extranjera del reporte de Matrícula Total SIES del mismo año</td><td>Toda diferencia se explica y documenta</td></tr>
+          <tr><td>Distribución por carrera y programa</td><td>Oferta académica vigente y códigos únicos SIES del año informado</td><td>Sin diferencias admisibles</td></tr>
+          <tr><td>N° de estudiantes extranjeros por sede</td><td>Registros institucionales de matrícula por sede</td><td>Toda diferencia se explica y documenta</td></tr>
+        </tbody>
+      </table></div>
+      <h5>Conciliaciones aplicables · DOC-B</h5>
+      <div class="tw"><table>
+        <thead><tr><th>Cifra a conciliar</th><th>Fuente de contraste</th><th>Tolerancia</th></tr></thead>
+        <tbody>
+          <tr><td>N° de inmuebles y superficie total declarada</td><td>Declaración del año inmediatamente anterior</td><td>Variación superior al 10% requiere nota explicativa</td></tr>
+          <tr><td>Superficies, bibliotecas y colecciones</td><td>Antecedentes de infraestructura declarados en procesos de acreditación institucional</td><td>Toda diferencia se explica y documenta</td></tr>
+          <tr><td>Datos publicados de infraestructura</td><td>Índices del CNED del período correspondiente</td><td>Toda diferencia se explica y documenta</td></tr>
+        </tbody>
+      </table></div>
+      <p>Las diferencias detectadas y su explicación se consignan en el <strong>informe de conciliación</strong>, que integra la carpeta de cierre y constituye evidencia ante requerimientos de verificación externa. Cuando una diferencia obedezca a criterios de medición distintos entre procesos, la explicación identifica expresamente ambos criterios.</p>
+    </div></div></div>
+  </div>
+
+  <div class="rw" id="r14">
+    <div class="rw-head"><span class="rw-id">R-14</span><h3>Nueva cláusula · Contingencias y rectificaciones</h3><span class="rw-ref">H-21</span></div>
+    <div class="pair"><div class="panel after"><div class="panel-lbl">Redacción propuesta</div><div class="panel-body">
+      <p><strong>[n].1 Indisponibilidad de la plataforma PES.</strong> Constatada la indisponibilidad de la plataforma dentro de los cinco días hábiles previos al plazo oficial, la DGCGAI registra la incidencia con evidencia —fecha, hora y captura del mensaje del sistema—, la comunica a la contraparte del SIES por el canal oficial y deja constancia en la bitácora del proceso. La información se carga apenas se restablezca el servicio, conservándose la evidencia de la indisponibilidad como respaldo de la oportunidad de la gestión institucional.</p>
+      <p><strong>[n].2 Incumplimiento de entrega de una unidad proveedora.</strong> Agotada la ruta de escalamiento de la cláusula [n] sin obtener la información, la DGCGAI informa a la Dirección Ejecutiva de Planificación y Desarrollo, deja constancia expresa del alcance de la información faltante y <strong>no reemplaza el dato faltante mediante estimación</strong>. Toda información declarada sobre base distinta de la entregada por la unidad dueña del dato se identifica expresamente en la bitácora, con indicación de su origen y fundamento.</p>
+      <p><strong>[n].3 Rechazo reiterado de la carga.</strong> Cuando el sistema arroje estado «Con errores de datos» en tres intentos sucesivos, se suspende la carga, se documenta el error reportado por la plataforma y se solicita apoyo técnico a la contraparte del SIES antes de un nuevo intento. Se prohíbe la modificación de datos sustantivos con la única finalidad de superar una validación de la plataforma; toda corrección se efectúa sobre la base del dato correcto validado por la unidad dueña.</p>
+      <p><strong>[n].4 Rectificación posterior al cierre.</strong> Detectado un error en la información ya cargada y cerrada, la DGCGAI: (i) documenta el error, su origen, su magnitud y los registros afectados; (ii) informa a la jefatura y a la unidad dueña del dato; (iii) evalúa la materialidad del error; y (iv) tratándose de un error material, gestiona la rectificación ante el SIES por el canal oficial dentro de los cinco días hábiles siguientes a su detección. <strong>La detección de un error con posterioridad al cierre no exime de su rectificación.</strong> Toda rectificación genera una nueva entrada en la bitácora del proceso y se incorpora al informe de cierre del ciclo.</p>
+    </div></div></div>
+  </div>
+
+  <div class="rw" id="r15">
+    <div class="rw-head"><span class="rw-id">R-15</span><h3>Nueva cláusula · Indicadores del proceso</h3><span class="rw-ref">H-22</span></div>
+    <div class="pair"><div class="panel after"><div class="panel-lbl">Redacción propuesta</div><div class="panel-body">
+      <p>La DGCGAI mide el desempeño del proceso mediante los siguientes indicadores, cuyo resultado se consigna en el informe de cierre de cada ciclo y se compara con el de los ciclos precedentes:</p>
+      <div class="tw"><table>
+        <thead><tr><th>Indicador</th><th>Fórmula</th><th class="num">Meta</th></tr></thead>
+        <tbody>
+          <tr><td>Cumplimiento de plazos de entrega</td><td>Unidades que entregan dentro de plazo / total de unidades proveedoras</td><td class="num">100%</td></tr>
+          <tr><td>Completitud en primera entrega</td><td>Registros sin excepciones bloqueantes en la primera entrega / total de registros</td><td class="num">≥ 95%</td></tr>
+          <tr><td>Ciclos de corrección</td><td>N° de iteraciones de corrección requeridas por unidad</td><td class="num">≤ 1</td></tr>
+          <tr><td>Intentos de carga</td><td>N° de intentos hasta obtener estado «Finalizado»</td><td class="num">1</td></tr>
+          <tr><td>Holgura respecto del plazo oficial</td><td>Días hábiles entre la carga exitosa y la fecha límite SIES</td><td class="num">≥ 5</td></tr>
+          <tr><td>Rectificaciones posteriores al cierre</td><td>N° de rectificaciones gestionadas tras el cierre documental</td><td class="num">0</td></tr>
+          <tr><td>Conciliación externa</td><td>N° de diferencias no explicadas con fuentes de contraste</td><td class="num">0</td></tr>
+        </tbody>
+      </table></div>
+      <p>Los indicadores que no alcancen su meta generan una acción de mejora con responsable y plazo definidos, cuyo seguimiento se verifica al inicio del ciclo siguiente.</p>
+    </div></div></div>
+  </div>
+
+  <div class="rw" id="r16">
+    <div class="rw-head"><span class="rw-id">R-16</span><h3>Retención documental en el DOC-A</h3><span class="rw-ref">H-14</span></div>
+    <div class="pair"><div class="panel after"><div class="panel-lbl">Redacción propuesta · nueva cláusula</div><div class="panel-body">
+      <h5>[n]. RESGUARDO Y RETENCIÓN DE LA EVIDENCIA</h5>
+      <p>La DGCGAI conserva la evidencia del proceso por un plazo mínimo de cinco (5) años contados desde el cierre documental, conforme a la política de gestión documental institucional, en el repositorio institucional designado y con control de acceso por rol.</p>
+      <p>Integran la carpeta de cierre: el oficio e instructivo que dieron origen al proceso, el cronograma del ciclo, las solicitudes formales a las unidades, las bitácoras de extracción, las entregas de las unidades proveedoras con su validación formal, las bases consolidadas versionadas, el checklist de validación independiente, la matriz de observaciones, el informe de conciliación, la autorización de carga, los archivos efectivamente cargados, el comprobante de carga, el CSV de verificación descargado desde la plataforma y el informe de cierre con indicadores y lecciones aprendidas.</p>
+      <p>Los archivos de trabajo y versiones intermedias que contengan datos personales se eliminan conforme a la cláusula [n] sobre tratamiento y protección de datos personales.</p>
+    </div></div></div>
+  </div>
+
+  <div class="rw" id="r17">
+    <div class="rw-head"><span class="rw-id">R-17</span><h3>Historial de cambios</h3><span class="rw-ref">H-30</span></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th class="num">Versión</th><th>Fecha de vigencia</th><th>Descripción del cambio</th><th>Motivo</th><th>Elaborado por</th><th>Revisado por</th><th>Aprobado por</th></tr></thead>
+        <tbody><tr><td class="num">01</td><td>[dd-mm-aaaa]</td><td>Creación del documento.</td><td>Formalización del proceso de reportabilidad.</td><td>[Nombre / Cargo]</td><td>[Nombre / Cargo]</td><td>[Nombre / Cargo]</td></tr></tbody>
+      </table>
+    </div>
+    <p style="font-size:.86rem;color:var(--ink-2);max-width:var(--maxw)">Se eliminan las filas vacías. Las versiones sucesivas se incorporan como filas adicionales, sin sustituir el registro anterior.</p>
+  </div>
+
+  <div class="rw" id="r19">
+    <div class="rw-head"><span class="rw-id">R-19</span><h3>Verificación de la carga en el DOC-B</h3><span class="rw-ref">H-19</span></div>
+    <div class="pair two">
+      <div class="panel before"><div class="panel-lbl">Texto actual</div><div class="panel-body">
+        <p>DGCGAI carga el archivo CSV en la PES, verifica el estado de carga, revisa que no existan errores de validación del sistema y respalda la evidencia de carga exitosa (captura de pantalla o constancia de carga).</p>
+      </div></div>
+      <div class="panel after"><div class="panel-lbl">Redacción propuesta</div><div class="panel-body">
+        <p><strong>8. Carga y verificación en la plataforma PES.</strong> La DGCGAI carga el archivo CSV correspondiente al formulario ID 16770 y verifica el resultado en el historial de carga de la plataforma. El estado <strong>«Finalizado»</strong> es el único que confirma la carga efectiva; el estado <strong>«Con errores de datos»</strong> implica que la información <strong>no fue cargada</strong>, en cuyo caso se corrige el archivo y se repite la carga hasta obtener estado «Finalizado», conforme a la cláusula [n] sobre contingencias.</p>
+        <p>Obtenido el estado «Finalizado», se verifica la información efectivamente registrada mediante la opción <strong>«Consultar Datos»</strong> de la plataforma y se descarga el archivo CSV de respaldo. La DGCGAI concilia el número de registros y los totales del archivo descargado con los del archivo cargado, dejando constancia del resultado.</p>
+        <p>Constituyen evidencia de esta actividad: el archivo cargado con su identificación de versión, el comprobante de carga emitido por la plataforma, el registro del historial de carga con estado «Finalizado», el CSV descargado mediante «Consultar Datos» y el registro de la conciliación entre ambos.</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="rw" id="r20">
+    <div class="rw-head"><span class="rw-id">R-20</span><h3>Referencias del DOC-B</h3><span class="rw-ref">H-20</span></div>
+    <div class="pair two">
+      <div class="panel before"><div class="panel-lbl">Texto actual</div><div class="panel-body">
+        <p>Instructivo SIES: Infraestructura y Recursos Educacionales 2026 (ID 16770), disponible en la Plataforma de Educación Superior (PES).</p>
+      </div></div>
+      <div class="panel after"><div class="panel-lbl">Redacción propuesta</div><div class="panel-body">
+        <ol>
+          <li>Instructivo vigente del proceso «Infraestructura y Recursos Educacionales» (formulario ID 16770), emitido por la Subsecretaría de Educación Superior y disponible en la Plataforma de Educación Superior (PES). La versión aplicable al ciclo en curso se individualiza en el Anexo 1.</li>
+          <li>Manual de uso de la Plataforma de Educación Superior (PES).</li>
+          <li>Normativa institucional sobre aseguramiento de la calidad y gestión documental.</li>
+          <li>Normativa institucional y legal vigente sobre protección de datos personales.</li>
+        </ol>
+      </div></div>
+    </div>
+    <div class="crit-applied"><div class="f-lbl">Criterio aplicado</div><p>El cuerpo del procedimiento se desancla de la anualidad, de modo que su vigencia no dependa del ciclo. La identificación de la versión específica del instructivo se traslada al anexo, cuya actualización no requiere reaprobación del procedimiento.</p></div>
+  </div>
+</section>
+
+<section id="anexos">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Anexos propuestos</h2></div>
+  <div class="prose"><p>Se presentan a modo de modelo estructural. La matriz definitiva debe construirse contra el instructivo SIES vigente y validarse con las unidades dueñas del dato.</p></div>
+
+  <h3 style="font-family:Spectral,serif;font-size:1.05rem;margin:2rem 0 .3rem">Anexo I · Matriz de validaciones</h3>
+  <p style="font-size:.85rem;color:var(--ink-3);margin-bottom:.6rem">Proceso: Estudiantes con Nacionalidad Extranjera (DOC-A)</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th class="num">ID</th><th>Campo / Ámbito</th><th>Regla de validación</th><th>Severidad</th><th>Acción ante excepción</th></tr></thead>
+      <tbody>
+        <tr><td class="num">V-01</td><td>Campos obligatorios</td><td>Ningún campo obligatorio del instructivo vigente presenta valor nulo o vacío.</td><td>Bloqueante</td><td>Devolver a la unidad dueña del dato.</td></tr>
+        <tr><td class="num">V-02</td><td>Unicidad</td><td>La combinación de campos clave definida por el instructivo no se repite dentro del archivo.</td><td>Bloqueante</td><td>Depurar duplicados con la unidad dueña.</td></tr>
+        <tr><td class="num">V-03</td><td>Nacionalidad</td><td>El valor pertenece al catálogo de países del instructivo y es distinto de Chile.</td><td>Bloqueante</td><td>Excluir o corregir el registro.</td></tr>
+        <tr><td class="num">V-04</td><td>Tipo de residencia</td><td>El valor pertenece al conjunto {1, 2, 3}. El valor 3 se admite únicamente en la planilla Extranjeros_Regulares.</td><td>Bloqueante</td><td>Corregir con la unidad dueña.</td></tr>
+        <tr><td class="num">V-05</td><td>País de origen</td><td>Si tipo de residencia ∈ {2, 3}, el campo es obligatorio y distinto de Chile. Si tipo de residencia = 1, el campo se consigna conforme al criterio único definido en el procedimiento <em>(resuelve H-17)</em>.</td><td>Bloqueante</td><td>Completar o normalizar.</td></tr>
+        <tr><td class="num">V-06</td><td>Código único de carrera</td><td>El código pertenece a la oferta académica vigente del año informado, o corresponde a un código temporal autorizado por el SIES.</td><td>Bloqueante</td><td>Solicitar código temporal o corregir.</td></tr>
+        <tr><td class="num">V-07</td><td>Fecha de nacimiento</td><td>Fecha válida; edad al 31 de diciembre del año informado comprendida entre 15 y 90 años.</td><td>Alerta</td><td>Verificar con la unidad dueña y documentar.</td></tr>
+        <tr><td class="num">V-08</td><td>Documento de identidad</td><td>El dígito verificador es consistente con el número de documento cuando el tipo corresponde a RUN.</td><td>Bloqueante</td><td>Corregir con la unidad dueña.</td></tr>
+        <tr><td class="num">V-09</td><td>Vigencia</td><td>El valor pertenece al conjunto {0, 1}.</td><td>Bloqueante</td><td>Corregir.</td></tr>
+        <tr><td class="num">V-10</td><td>Año de ingreso</td><td>El año de ingreso es menor o igual al año informado.</td><td>Bloqueante</td><td>Corregir.</td></tr>
+        <tr><td class="num">V-11</td><td>Exclusión por nacionalidad</td><td>No se incluyen registros de estudiantes con nacionalidad chilena ni con doble nacionalidad que incluya la chilena. Los casos de discrepancia entre fuentes cuentan con informe de verificación <em>(resuelve H-18)</em>.</td><td>Bloqueante</td><td>Excluir con respaldo documentado.</td></tr>
+        <tr><td class="num">V-12</td><td>Intercambio — fechas</td><td>La fecha de término es igual o posterior a la de inicio, y ambas se sitúan dentro del año informado.</td><td>Bloqueante</td><td>Corregir con la unidad dueña.</td></tr>
+        <tr><td class="num">V-13</td><td>Intercambio — convenio</td><td>Si se declara existencia de convenio, el nombre y el país de la universidad de origen son obligatorios.</td><td>Bloqueante</td><td>Completar.</td></tr>
+        <tr><td class="num">V-14</td><td>Intercambio — modalidad</td><td>Se excluyen los estudiantes que cursaron el programa íntegramente en línea desde su país de residencia.</td><td>Bloqueante</td><td>Excluir con respaldo documentado.</td></tr>
+        <tr><td class="num">V-15</td><td>Conciliación externa</td><td>El total de estudiantes extranjeros regulares concilia con la matrícula extranjera del reporte de Matrícula Total SIES del mismo año.</td><td>Alerta</td><td>Documentar la diferencia en el informe de conciliación.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="font-size:.85rem;color:var(--ink-3);margin:1.4rem 0 .6rem">Proceso: Infraestructura y Recursos Educacionales (DOC-B)</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th class="num">ID</th><th>Campo / Ámbito</th><th>Regla de validación</th><th>Severidad</th><th>Acción ante excepción</th></tr></thead>
+      <tbody>
+        <tr><td class="num">V-01</td><td>Campos obligatorios por tipo</td><td>Cada registro presenta completos los campos obligatorios de su tipo de infraestructura.</td><td>Bloqueante</td><td>Devolver a la unidad proveedora.</td></tr>
+        <tr><td class="num">V-02</td><td>Tipo de infraestructura</td><td>El valor pertenece al conjunto {1, 2, 3, 4, 5, 6}.</td><td>Bloqueante</td><td>Corregir.</td></tr>
+        <tr><td class="num">V-03</td><td>Tipo 2</td><td>Los registros de tipo 2 no consignan los campos de características propios del tipo 1.</td><td>Bloqueante</td><td>Depurar.</td></tr>
+        <tr><td class="num">V-04</td><td>Situación de tenencia</td><td>El valor pertenece al conjunto {1,…,6}. Si el valor es 6, se consigna la especificación. Si el valor es 1, las fechas de inicio y término se registran vacías.</td><td>Bloqueante</td><td>Corregir con la unidad proveedora.</td></tr>
+        <tr><td class="num">V-05</td><td>Superficies</td><td>La suma de las superficies por recinto no excede la superficie total declarada del inmueble.</td><td>Bloqueante</td><td>Revisar con la unidad proveedora.</td></tr>
+        <tr><td class="num">V-06</td><td>Rangos</td><td>Los metros cuadrados son mayores que cero en los tipos 1 y 3; las hectáreas son mayores que cero en el tipo 5.</td><td>Bloqueante</td><td>Corregir.</td></tr>
+        <tr><td class="num">V-07</td><td>Integridad referencial</td><td>Cada registro de equipos computacionales se asocia a un inmueble de tipo 1 declarado en la misma carga.</td><td>Bloqueante</td><td>Corregir con TI e Infraestructura.</td></tr>
+        <tr><td class="num">V-08</td><td>Unicidad</td><td>El código identificador de inmueble no se repite dentro del archivo.</td><td>Bloqueante</td><td>Depurar.</td></tr>
+        <tr><td class="num">V-09</td><td>Tipo 6</td><td>Las plataformas virtuales se informan en una única fila, asociada a la sede central o administrativa principal.</td><td>Bloqueante</td><td>Consolidar.</td></tr>
+        <tr><td class="num">V-10</td><td>Tipo 4</td><td>Las colecciones digitales se asignan a la biblioteca digital o, en su defecto, a la casa central.</td><td>Bloqueante</td><td>Reasignar.</td></tr>
+        <tr><td class="num">V-11</td><td>Fecha de corte</td><td>La totalidad de la información declara corte al 30 de junio del año informado.</td><td>Bloqueante</td><td>Solicitar reemisión a la unidad proveedora.</td></tr>
+        <tr><td class="num">V-12</td><td>Respaldo de tenencia</td><td>Los inmuebles declarados cuentan con acreditación documentada de titularidad o derecho de uso.</td><td>Bloqueante</td><td>Excluir o acreditar.</td></tr>
+        <tr><td class="num">V-13</td><td>Variación interanual</td><td>La variación del número de inmuebles y de la superficie total respecto del año anterior no excede el 10%.</td><td>Alerta</td><td>Documentar la explicación en el informe de conciliación.</td></tr>
+        <tr><td class="num">V-14</td><td>Conciliación externa</td><td>La información concilia con los antecedentes de infraestructura declarados en procesos de acreditación y con los Índices del CNED.</td><td>Alerta</td><td>Documentar la diferencia.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pair two" style="margin-top:1.6rem">
+    <div class="panel"><div class="panel-lbl">Anexo II · Bitácora de extracción · estructura mínima</div><div class="panel-body">
+      <div class="tw"><table><tbody>
+        <tr><td><strong>Identificador de la extracción</strong></td><td>Correlativo del ciclo</td></tr>
+        <tr><td><strong>Conjunto de datos</strong></td><td>Denominación conforme a la cláusula de fuentes de datos</td></tr>
+        <tr><td><strong>Sistema de origen</strong></td><td>Denominación e instancia</td></tr>
+        <tr><td><strong>Objeto extraído</strong></td><td>Reporte, vista, consulta o informe</td></tr>
+        <tr><td><strong>Parámetros y filtros</strong></td><td>Período, sedes, estados, criterios de selección</td></tr>
+        <tr><td><strong>Fecha y hora de ejecución</strong></td><td>dd-mm-aaaa hh:mm</td></tr>
+        <tr><td><strong>Archivo generado</strong></td><td>Nombre y versión</td></tr>
+        <tr><td><strong>N° de registros obtenidos</strong></td><td>Cifra</td></tr>
+        <tr><td><strong>Ejecutor</strong></td><td>Nombre y cargo</td></tr>
+        <tr><td><strong>Observaciones</strong></td><td>Incidencias, reprocesos, diferencias respecto de extracciones previas</td></tr>
+      </tbody></table></div>
+    </div></div>
+    <div class="panel"><div class="panel-lbl">Anexo III · Checklist de validación independiente · estructura mínima</div><div class="panel-body">
+      <div class="tw"><table><tbody>
+        <tr><td><strong>Proceso y ciclo</strong></td><td>Denominación y año</td></tr>
+        <tr><td><strong>Archivo validado</strong></td><td>Nombre y versión</td></tr>
+        <tr><td><strong>N° de registros evaluados</strong></td><td>Cifra</td></tr>
+        <tr><td><strong>Resultado por regla</strong></td><td>Identificador · N° de excepciones · Estado de resolución</td></tr>
+        <tr><td><strong>Excepciones bloqueantes pendientes</strong></td><td>Debe ser cero para autorizar la carga</td></tr>
+        <tr><td><strong>Conciliaciones ejecutadas</strong></td><td>Resultado y diferencias documentadas</td></tr>
+        <tr><td><strong>Preparador</strong></td><td>Nombre y cargo</td></tr>
+        <tr><td><strong>Validador independiente</strong></td><td>Nombre, cargo y firma</td></tr>
+        <tr><td><strong>Autorización de carga</strong></td><td>Jefatura DGCGAI · Nombre y firma · Fecha</td></tr>
+      </tbody></table></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Plan de acción priorizado</h2></div>
+  <div class="plan">
+    <h3><span class="pnum">Prioridad 1</span> <span class="sub">Subsanación obligatoria previa a cualquier entrega externa</span></h3>
+    <div class="tw"><table>
+      <thead><tr><th>Acción</th><th>Hallazgos</th><th>Referencia</th></tr></thead>
+      <tbody>
+        <tr><td>Verificar contra el instructivo SIES vigente el comportamiento efectivo de la carga y unificar la cláusula en ambos documentos.</td><td>H-03</td><td><a href="#r02">R-02</a></td></tr>
+        <tr><td>Corregir las cuatro definiciones erróneas del glosario del DOC-B y revisar el glosario completo.</td><td>H-04</td><td><a href="#r03">R-03</a></td></tr>
+        <tr><td>Asignar códigos documentales únicos y completar el ciclo de revisión y aprobación con fecha.</td><td>H-01 · H-02</td><td><a href="#r01">R-01</a></td></tr>
+        <tr><td>Armonizar la matriz de responsabilidades con la descripción de actividades y unificar la denominación de las unidades.</td><td>H-05 · H-06</td><td><a href="#r04">R-04</a></td></tr>
+        <tr><td>Incorporar la cláusula de fuentes de datos y sistemas de origen.</td><td>H-07</td><td><a href="#r05">R-05</a></td></tr>
+        <tr><td>Incorporar la matriz de validaciones y el criterio de aceptación.</td><td>H-08 · H-17</td><td><a href="#r06">R-06</a> · <a href="#anexos">Anexo I</a></td></tr>
+        <tr><td>Incorporar la cláusula de tratamiento y protección de datos personales, previa revisión jurídica.</td><td>H-10</td><td><a href="#r08">R-08</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3><span class="pnum">Prioridad 2</span> <span class="sub">Ciclo inmediato</span></h3>
+    <div class="tw"><table>
+      <thead><tr><th>Acción</th><th>Hallazgos</th><th>Referencia</th></tr></thead>
+      <tbody>
+        <tr><td>Establecer plazos internos referidos a T y ruta de escalamiento.</td><td>H-09</td><td><a href="#r07">R-07</a></td></tr>
+        <tr><td>Incorporar la validación independiente y la autorización formal de carga.</td><td>H-11</td><td><a href="#r09">R-09</a></td></tr>
+        <tr><td>Incorporar la cláusula de conciliación con otras fuentes institucionales.</td><td>H-12</td><td><a href="#r13">R-13</a></td></tr>
+        <tr><td>Incorporar la cláusula de contingencias y rectificaciones.</td><td>H-21</td><td><a href="#r14">R-14</a></td></tr>
+        <tr><td>Elaborar y anexar los formatos operativos del DOC-A.</td><td>H-13</td><td><a href="#anexos">Anexos II y III</a></td></tr>
+        <tr><td>Ampliar el alcance del DOC-B y homologar la verificación de carga al estándar del DOC-A.</td><td>H-15 · H-19</td><td><a href="#r12">R-12</a> · <a href="#r19">R-19</a></td></tr>
+        <tr><td>Corregir la regla de secuencia de carga y desanclar las referencias de la anualidad.</td><td>H-16 · H-20</td><td><a href="#r10">R-10</a> · <a href="#r20">R-20</a></td></tr>
+        <tr><td>Incorporar retención documental en el DOC-A.</td><td>H-14</td><td><a href="#r16">R-16</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3><span class="pnum">Prioridad 3</span> <span class="sub">Consolidación</span></h3>
+    <div class="tw"><table>
+      <thead><tr><th>Acción</th><th>Hallazgos</th><th>Referencia</th></tr></thead>
+      <tbody>
+        <tr><td>Definir indicadores del proceso y su seguimiento entre ciclos.</td><td>H-22</td><td><a href="#r15">R-15</a></td></tr>
+        <tr><td>Numerar y versionar los diagramas de flujo en correspondencia con las actividades.</td><td>H-23</td><td><a href="#hallazgos">§ 2</a></td></tr>
+        <tr><td>Homologar tipología documental, régimen verbal, títulos y denominaciones.</td><td>H-24 — H-27</td><td><a href="#hallazgos">§ 2</a></td></tr>
+        <tr><td>Aplicar numeración automática de secciones, índice y curación de metadatos.</td><td>H-28 · H-29 · H-31</td><td><a href="#hallazgos">§ 2</a></td></tr>
+        <tr><td>Adoptar el formato de historial de cambios propuesto.</td><td>H-30</td><td><a href="#r17">R-17</a></td></tr>
+        <tr><td>Emitir el procedimiento general de reportabilidad a organismos externos.</td><td>Transversal</td><td><a href="#transversal">§ 3.1</a></td></tr>
+        <tr><td>Constituir el catálogo institucional de reportabilidad y el diccionario de datos.</td><td>Transversal</td><td><a href="#transversal">§ 3.2 · 3.3</a></td></tr>
+        <tr><td>Automatizar la ejecución de la matriz de validaciones.</td><td>Transversal</td><td><a href="#transversal">§ 3.4</a></td></tr>
+        <tr><td>Ejecutar el ejercicio anual de reproducción independiente.</td><td>Transversal</td><td><a href="#transversal">§ 3.5</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="conclusion">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Conclusión</h2></div>
+  <div class="close">
+    <div class="prose">
+      <p>Los dos procedimientos revisados constituyen una base estructuralmente correcta. La arquitectura documental es adecuada, la asociación entre actividad, responsable y evidencia es la apropiada, y el DOC-A contiene elementos de calidad destacable —particularmente su alcance, su anclaje en la Clasificación Internacional Normalizada de la Educación y su control de verificación posterior a la carga— que deben propagarse al resto de la serie.</p>
+      <p>La brecha no está en el diseño, sino en el <strong>nivel de especificación</strong>. Ambos documentos describen correctamente <em>qué</em> se hace y <em>quién</em> lo hace, pero no especifican <em>de dónde sale el dato</em>, <em>contra qué regla se valida</em>, <em>en qué plazo</em> y <em>quién controla al que controla</em>. Esas cuatro omisiones son, precisamente, las que un fiscalizador del SIES, de la Superintendencia o un par evaluador de acreditación examina, porque son las que distinguen un proceso gobernado de un proceso ejecutado por costumbre.</p>
+      <p>A ello se suma una condición previa de carácter formal: mientras los documentos compartan código, carezcan de aprobación fechada y definan de manera contradictoria el mecanismo de carga en la plataforma, su exhibición ante un tercero produce un efecto contrario al buscado. Estas tres condiciones son subsanables en plazo breve y no requieren rediseñar el proceso.</p>
+      <p>Subsanados los once hallazgos críticos, ambos procedimientos alcanzan un estándar adecuado para su entrega a entidades reguladoras externas. Incorporadas además las mejoras de prioridad 2, la serie documental de la DGCGAI queda en condiciones de sostener no solo la fiscalización, sino la argumentación de capacidad institucional en materia de análisis institucional y gobierno de datos ante un proceso de acreditación.</p>
+    </div>
+  </div>
+
+  <footer>
+    Informe elaborado sobre la base de la revisión documental de los archivos entregados. No comprende verificación en terreno, prueba de recorrido del proceso, ni contraste con los sistemas de información institucionales. Las referencias normativas señaladas deben validarse en su vigencia y aplicabilidad con la Dirección Jurídica de la Institución.
+  </footer>
+</section>
+
+</div>
+
+<nav class="toc" aria-label="Índice del informe">
+  <h4>Contenido</h4>
+  <ol>
+    <li><a href="#diagnostico">01 · Diagnóstico general</a></li>
+    <li><a href="#hallazgos">02 · Registro de hallazgos</a></li>
+    <li><a href="#transversal">03 · Mejoras transversales</a></li>
+    <li><a href="#redaccion">04 · Redacción corregida</a></li>
+    <li><a href="#anexos">05 · Anexos propuestos</a></li>
+    <li><a href="#plan">06 · Plan de acción</a></li>
+    <li><a href="#conclusion">07 · Conclusión</a></li>
+  </ol>
+</nav>
+
+</div>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.filters button');
+  var items=document.querySelectorAll('#reg .finding');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.dataset.f;
+      btns.forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');});
+      items.forEach(function(it){
+        it.classList.toggle('hidden', f!=='all' && it.dataset.sev!==f);
+      });
+    });
+  });
+  var links=Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  if('IntersectionObserver' in window && secs.length){
+    var vis={};
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){vis[e.target.id]=e.isIntersecting;});
+      var cur=null;
+      secs.forEach(function(s){if(vis[s.id]&&!cur)cur=s.id;});
+      links.forEach(function(a){a.classList.toggle('on', a.getAttribute('href')==='#'+cur);});
+    },{rootMargin:'-72px 0px -65% 0px'});
+    secs.forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
