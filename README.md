@@ -15,6 +15,9 @@ docs/
   plan-interfaz.md                      retícula y plan de ensamblaje visual
   viabilidad-demo-efectividad-comercial.md   análisis del demo de admisión y matrícula
   presentacion-admision-2027.html            landing de pitch para la Vicerrectoría de Admisión
+  revision-admision-2027.html                hoja de revisión interna previa a esa presentación
+tools/
+  build-revision.mjs                         genera la hoja de revisión
 ```
 
 Se abre con **Power BI Desktop → Abrir → `Encuesta de Serivicio.pbip`**. El PBIP
