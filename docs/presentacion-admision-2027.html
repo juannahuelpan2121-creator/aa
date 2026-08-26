@@ -1,0 +1,743 @@
+<title>Torre de Control Admisión 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    color-scheme:light;
+    --ground:#F4F6F8;
+    --surface:#FFFFFF;
+    --surface-2:#E9EEF2;
+    --ink:#1B2733;
+    --ink-2:#455663;
+    --ink-3:#71848F;
+    --line:#DBE1E6;
+    --line-2:#C3CDD4;
+    --brand:#3E5266;
+    --accent:#8A6A22;
+    --accent-2:#96700A;
+    --alert:#B0492A;
+    --ok:#2F6247;
+    /* series — validados contra superficie clara */
+    --s1:#2F6DA8;
+    --s2:#96700A;
+    --grid:#E4E9ED;
+    /* banda oscura: fija en ambos temas */
+    --band:#28343F;
+    --band-2:#25313E;
+    --band-line:#3B4A57;
+    --band-ink:#EEF2F5;
+    --band-ink-2:#AFC0CC;
+    --band-ink-3:#8496A3;
+    --band-gold:#CFB47C;
+    /* series sobre banda oscura — validados contra #25313E */
+    --bs1:#5B8FC9;
+    --bs2:#B98C2A;
+    --bs-alert:#F0997A;
+    --band-grid:#37454F;
+    --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --ground:#151D25;
+      --surface:#1B242D;
+      --surface-2:#232E38;
+      --ink:#E9EFF3;
+      --ink-2:#B5C3CD;
+      --ink-3:#8595A2;
+      --line:#2D3A45;
+      --line-2:#3D4C58;
+      --brand:#8FA8BF;
+      --accent:#CFB47C;
+      --accent-2:#CFB47C;
+      --alert:#F0997A;
+      --ok:#79B99B;
+      --s1:#5B8FC9;
+      --s2:#B98C2A;
+      --grid:#2A363F;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --ground:#151D25;
+    --surface:#1B242D;
+    --surface-2:#232E38;
+    --ink:#E9EFF3;
+    --ink-2:#B5C3CD;
+    --ink-3:#8595A2;
+    --line:#2D3A45;
+    --line-2:#3D4C58;
+    --brand:#8FA8BF;
+    --accent:#CFB47C;
+    --accent-2:#CFB47C;
+    --alert:#F0997A;
+    --ok:#79B99B;
+    --s1:#5B8FC9;
+    --s2:#B98C2A;
+    --grid:#2A363F;
+  }
+
+  body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .band{background:var(--band);color:var(--band-ink);}
+  .inner{max-width:1080px;margin:0 auto;padding:0 30px;}
+  @media (max-width:640px){ .inner{padding:0 18px;} }
+  section{padding:74px 0;}
+  section.band{padding:70px 0;}
+
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);}
+  .band .eyebrow{color:var(--band-ink-3);}
+  .disp{font-family:var(--sans);font-stretch:118%;font-weight:600;letter-spacing:-.018em;line-height:1.06;text-wrap:balance;}
+  h1{font-size:clamp(2.25rem,5.6vw,3.9rem);}
+  h2{font-size:clamp(1.7rem,3.6vw,2.5rem);}
+  h3{font-size:clamp(1.15rem,2vw,1.35rem);font-stretch:112%;font-weight:600;letter-spacing:-.01em;line-height:1.2;}
+  p{max-width:64ch;color:var(--ink-2);}
+  .band p{color:var(--band-ink-2);}
+  .lead{font-size:clamp(1.02rem,1.7vw,1.16rem);line-height:1.6;}
+  strong{font-weight:600;color:var(--ink);}
+  .band strong{color:var(--band-ink);}
+  em{font-style:italic;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:78px 0 74px;border-bottom:1px solid var(--band-line);}
+  .badge{
+    display:inline-flex;gap:9px;align-items:center;font-family:var(--mono);font-size:11px;
+    letter-spacing:.11em;text-transform:uppercase;color:var(--band-gold);
+    border:1px solid var(--band-line);border-radius:2px;padding:6px 12px;margin-top:18px;
+  }
+  .badge i{width:5px;height:5px;border-radius:50%;background:var(--band-gold);display:block;}
+  .hero h1{margin-top:26px;color:var(--band-ink);max-width:19ch;}
+  .hero .lead{margin-top:22px;max-width:60ch;}
+  .heroGrid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:18px;margin-top:44px;align-items:stretch;}
+  .heroGrid > *{min-width:0;}
+  @media (max-width:860px){ .heroGrid{grid-template-columns:1fr;} }
+
+  .rail{display:flex;flex-direction:column;gap:12px;}
+  .tile{
+    background:var(--band-2);border:1px solid var(--band-line);border-radius:4px;padding:18px 20px 19px;flex:1;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .tile .fig{
+    font-family:var(--sans);font-stretch:112%;font-weight:600;letter-spacing:-.02em;line-height:1;
+    font-size:clamp(2rem,4.2vw,2.65rem);
+  }
+  .tile.a .fig{color:var(--bs-alert);}
+  .tile.b .fig{color:var(--band-ink);}
+  .tile.c .fig{color:var(--bs1);}
+  .tile p{margin-top:9px;font-size:13.5px;line-height:1.45;color:var(--band-ink-2);max-width:26ch;}
+
+  /* ---------- chart card ---------- */
+  .chart{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:20px 20px 16px;min-width:0;}
+  .chart.on-band{background:var(--band-2);border-color:var(--band-line);}
+  .chart h4{font-family:var(--sans);font-stretch:106%;font-weight:600;font-size:.95rem;color:var(--ink);letter-spacing:-.005em;}
+  .chart.on-band h4{color:var(--band-ink);}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:11px;font-family:var(--mono);font-size:11px;color:var(--ink-3);}
+  .chart.on-band .legend{color:var(--band-ink-3);}
+  .legend span{display:inline-flex;align-items:center;gap:7px;}
+  .legend i{width:11px;height:2.5px;border-radius:1px;display:block;}
+  .plot{margin-top:14px;position:relative;max-width:100%;}
+  .plot svg{display:block;width:100%;height:auto;overflow:visible;}
+  @media (max-width:760px){
+    .plot{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;}
+    .plot svg{min-width:620px;}
+  }
+  .cap{margin-top:12px;font-family:var(--mono);font-size:10.5px;line-height:1.5;color:var(--ink-3);letter-spacing:.02em;max-width:none;}
+  .chart.on-band .cap{color:var(--band-ink-3);}
+  details.tv{margin-top:10px;}
+  details.tv summary{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-3);cursor:pointer;padding:4px 0;
+  }
+  .chart.on-band details.tv summary{color:var(--band-ink-3);}
+  details.tv .tvw{overflow-x:auto;margin-top:8px;}
+  details.tv table{border-collapse:collapse;font-family:var(--mono);font-size:11.5px;font-variant-numeric:tabular-nums;min-width:100%;}
+  details.tv th{text-align:left;padding:5px 14px 5px 0;color:var(--ink-3);font-weight:500;border-bottom:1px solid var(--line);white-space:nowrap;}
+  details.tv td{padding:5px 14px 5px 0;color:var(--ink-2);border-bottom:1px solid var(--line);white-space:nowrap;}
+  .chart.on-band details.tv th{color:var(--band-ink-3);border-color:var(--band-line);}
+  .chart.on-band details.tv td{color:var(--band-ink-2);border-color:var(--band-line);}
+
+  .tip{
+    position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-100%);
+    background:var(--ink);color:var(--ground);border-radius:3px;padding:7px 10px;
+    font-family:var(--mono);font-size:11px;line-height:1.5;white-space:nowrap;z-index:5;
+    transition:opacity .12s ease;
+  }
+  .chart.on-band .tip{background:#0F161C;color:#EEF2F5;border:1px solid var(--band-line);}
+  .tip b{font-weight:500;}
+  .tip .r{display:flex;justify-content:space-between;gap:14px;}
+
+  /* ---------- generic grids ---------- */
+  .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:14px;margin-top:34px;}
+  .box{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px 22px 26px;}
+  .band .box{background:var(--band-2);border-color:var(--band-line);}
+  .box .q{font-family:var(--sans);font-stretch:110%;font-weight:600;font-size:1.06rem;color:var(--ink);letter-spacing:-.01em;line-height:1.25;}
+  .band .box .q{color:var(--band-ink);}
+  .box p{margin-top:11px;font-size:14.5px;line-height:1.55;max-width:none;}
+
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;margin-top:34px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+  .feat > div{background:var(--surface);padding:24px 22px 26px;}
+  .feat dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2);}
+  .feat b{display:block;margin-top:10px;font-family:var(--sans);font-stretch:110%;font-weight:600;font-size:1.04rem;color:var(--ink);letter-spacing:-.01em;line-height:1.25;}
+  .feat p{margin-top:9px;font-size:14.5px;line-height:1.55;max-width:none;}
+
+  .scope{
+    margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;
+  }
+  .scope span{
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-2);
+    border:1px solid var(--line-2);border-radius:2px;padding:6px 11px;background:var(--surface);
+  }
+  .band .scope span{color:var(--band-ink-2);border-color:var(--band-line);background:var(--band-2);}
+
+  .vistas{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;margin-top:30px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+  .vistas div{background:var(--surface);padding:17px 18px;}
+  .vistas b{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.3;}
+  .vistas small{display:block;margin-top:5px;font-size:12.5px;color:var(--ink-3);line-height:1.45;}
+
+  /* ---------- split ---------- */
+  .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:34px;}
+  .col{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px 22px 26px;}
+  .col.have{border-top:3px solid var(--ok);}
+  .col.need{border-top:3px solid var(--accent-2);}
+  .col h3{font-size:1.12rem;}
+  .col > p{margin-top:7px;font-size:13.5px;color:var(--ink-3);max-width:none;}
+  .col ul{margin-top:18px;display:flex;flex-direction:column;gap:12px;list-style:none;}
+  .col li{font-size:14.5px;color:var(--ink-2);padding-left:23px;position:relative;line-height:1.45;}
+  .col li i{position:absolute;left:0;top:1px;font-family:var(--mono);font-size:12px;font-style:normal;}
+  .col.have li i{color:var(--ok);}
+  .col.need li i{color:var(--accent-2);}
+  .col li b{display:block;color:var(--ink);font-weight:600;}
+  .col li small{color:var(--ink-3);font-size:12.5px;}
+
+  /* ---------- timeline ---------- */
+  .tl{margin-top:34px;}
+  .tl-row{display:grid;grid-template-columns:118px 1fr;gap:20px;padding-bottom:24px;}
+  .tl-row:last-child{padding-bottom:0;}
+  .tl-when{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);text-align:right;padding-top:3px;}
+  .tl-b{border-left:1px solid var(--line-2);padding-left:22px;position:relative;}
+  .tl-row:last-child .tl-b{border-left-color:transparent;}
+  .tl-b::before{content:"";position:absolute;left:-4.5px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--ground);border:1.5px solid var(--line-2);}
+  .tl-row.gate .tl-b::before{background:var(--accent-2);border-color:var(--accent-2);}
+  .tl-row.key .tl-b::before{background:var(--s1);border-color:var(--s1);}
+  .tl-b b{display:block;font-size:.98rem;font-weight:600;color:var(--ink);line-height:1.3;}
+  .tl-row.gate .tl-b b{color:var(--accent-2);}
+  .tl-row.key .tl-b b{color:var(--s1);}
+  .tl-b p{margin-top:6px;font-size:14.5px;max-width:54ch;}
+  @media (max-width:640px){
+    .tl-row{grid-template-columns:1fr;gap:5px;}
+    .tl-when{text-align:left;}
+    .tl-b{border-left:none;padding-left:0;}
+    .tl-b::before{display:none;}
+  }
+
+  /* ---------- ask ---------- */
+  .ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px;margin-top:36px;background:var(--band-line);border:1px solid var(--band-line);border-radius:4px;overflow:hidden;}
+  .ask > div{background:var(--band-2);padding:26px 24px 28px;}
+  .ask dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--band-gold);}
+  .ask ol{margin-top:14px;padding-left:17px;display:flex;flex-direction:column;gap:9px;}
+  .ask li{font-size:14.5px;color:var(--band-ink-2);line-height:1.45;}
+  .ask li::marker{color:var(--band-ink-3);font-family:var(--mono);font-size:12px;}
+  .ask p{margin-top:14px;font-size:14.5px;max-width:none;}
+  .closing{margin-top:34px;padding-top:26px;border-top:1px solid var(--band-line);}
+  .closing p{font-size:15.5px;max-width:58ch;}
+
+  footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 0 52px;}
+  footer .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;}
+  footer h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);}
+  footer p{margin-top:9px;font-size:13px;line-height:1.6;color:var(--ink-3);max-width:none;}
+  footer b{color:var(--ink-2);font-weight:500;}
+
+  :focus-visible{outline:2px solid var(--s1);outline-offset:3px;}
+  .band :focus-visible{outline-color:var(--bs1);}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .anim{animation:rise .6s cubic-bezier(.2,.7,.3,1) both;}
+  .anim.d1{animation-delay:.06s;} .anim.d2{animation-delay:.13s;} .anim.d3{animation-delay:.2s;}
+  .draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:dash 1.5s cubic-bezier(.3,.7,.3,1) .35s forwards;}
+  @keyframes dash{to{stroke-dashoffset:0;}}
+  @media (prefers-reduced-motion:reduce){
+    .anim,.draw{animation:none!important;}
+    .draw{stroke-dashoffset:0;}
+  }
+</style>
+
+<!-- ============ HERO ============ -->
+<div class="band hero">
+  <div class="inner">
+    <div class="eyebrow anim">Universidad San Sebastián · Dirección de Calidad y Análisis Institucional</div>
+    <div class="badge anim d1"><i></i> Propuesta de piloto · Admisión 2027 · Pregrado</div>
+    <h1 class="disp anim d1">En enero se decide el año. Hoy lo confirmamos en abril.</h1>
+    <p class="lead anim d2">La matrícula de pregrado se resuelve en menos de dos semanas. Durante esos días la institución avanza sin una cifra común y sin señales de alerta: los resultados se explican después, cuando ya no se pueden mover. <strong>La Torre de Control muestra, día a día, cómo va la matrícula contra el año anterior, contra la meta y contra el mercado</strong> — mientras todavía se puede corregir.</p>
+
+    <div class="heroGrid anim d3">
+      <div class="chart on-band">
+        <h4>Matrícula nueva de pregrado, acumulada por día de proceso</h4>
+        <div class="legend">
+          <span><i style="background:#5B8FC9"></i> Admisión 2027 · en curso</span>
+          <span><i style="background:#B98C2A"></i> Admisión 2026 · cerrada</span>
+        </div>
+        <div class="plot" id="p1">
+          <svg viewBox="0 0 720 290" role="img" aria-label="Curva acumulada de matrícula nueva de pregrado por día de proceso: 2027 en curso hasta el día 4 con 4.180 matrículas, contra 2026 que a esa altura llevaba 4.980 y cerró en 9.740.">
+            <!-- grid -->
+            <g stroke="#37454F" stroke-width="1">
+              <line x1="56" y1="240" x2="610" y2="240"></line>
+              <line x1="56" y1="185" x2="610" y2="185"></line>
+              <line x1="56" y1="130" x2="610" y2="130"></line>
+              <line x1="56" y1="75"  x2="610" y2="75"></line>
+              <line x1="56" y1="20"  x2="610" y2="20"></line>
+            </g>
+            <!-- y labels -->
+            <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#8496A3" text-anchor="end">
+              <text x="46" y="244">0</text>
+              <text x="46" y="189">2.500</text>
+              <text x="46" y="134">5.000</text>
+              <text x="46" y="79">7.500</text>
+              <text x="46" y="24">10.000</text>
+            </g>
+            <!-- hoy -->
+            <line x1="207" y1="20" x2="207" y2="240" stroke="#4E606E" stroke-width="1"></line>
+            <text x="207" y="13" font-family="IBM Plex Mono, monospace" font-size="10" fill="#AFC0CC" text-anchor="middle" letter-spacing="1">HOY · DÍA 4</text>
+            <!-- área 2027 -->
+            <path d="M56,240 L56,229 L106,203 L157,175 L207,148 L207,240 Z" fill="#5B8FC9" fill-opacity=".16"></path>
+            <!-- brecha acumulada d1-d4 -->
+            <path d="M56,226 L106,196 L157,162 L207,130 L207,148 L157,175 L106,203 L56,229 Z" fill="#F0997A" fill-opacity=".22"></path>
+            <!-- 2026 -->
+            <polyline class="draw" points="56,226 106,196 157,162 207,130 257,105 308,86 358,71 409,59 459,50 509,40 560,31 610,26"
+              fill="none" stroke="#B98C2A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            <!-- 2027 -->
+            <polyline class="draw" points="56,229 106,203 157,175 207,148"
+              fill="none" stroke="#5B8FC9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            <!-- endpoints -->
+            <circle cx="610" cy="26" r="4" fill="#B98C2A" stroke="#25313E" stroke-width="2"></circle>
+            <circle cx="207" cy="148" r="5" fill="#5B8FC9" stroke="#25313E" stroke-width="2"></circle>
+            <!-- direct labels -->
+            <g font-family="IBM Plex Mono, monospace" font-size="10.5">
+              <text x="620" y="22" fill="#8496A3">2026</text>
+              <text x="620" y="37" fill="#EEF2F5" font-size="12">9.740</text>
+              <text x="218" y="157" fill="#8496A3">2027</text>
+              <text x="218" y="172" fill="#EEF2F5" font-size="12">4.180</text>
+              <text x="218" y="189" fill="#F0997A">−800 vs. 2026</text>
+            </g>
+            <!-- x labels -->
+            <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#8496A3" text-anchor="middle">
+              <text x="56" y="258">Día 1</text>
+              <text x="207" y="258">4</text>
+              <text x="409" y="258">8</text>
+              <text x="610" y="258">12</text>
+            </g>
+            <line id="cross1" x1="0" y1="20" x2="0" y2="240" stroke="#7C8F9C" stroke-width="1" opacity="0"></line>
+            <!-- hit areas -->
+            <g id="h1" fill="transparent"></g>
+          </svg>
+          <div class="tip" id="t1"></div>
+        </div>
+        <p class="cap">Datos ilustrativos, construidos para mostrar la vista. No corresponden a cifras institucionales.</p>
+        <details class="tv">
+          <summary>Ver tabla de datos</summary>
+          <div class="tvw">
+            <table>
+              <thead><tr><th>Día</th><th>2027</th><th>2026</th><th>Dif.</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>520</td><td>620</td><td>−100</td></tr>
+                <tr><td>2</td><td>1.660</td><td>1.980</td><td>−320</td></tr>
+                <tr><td>3</td><td>2.960</td><td>3.550</td><td>−590</td></tr>
+                <tr><td>4</td><td>4.180</td><td>4.980</td><td>−800</td></tr>
+                <tr><td>5</td><td>—</td><td>6.120</td><td>—</td></tr>
+                <tr><td>6</td><td>—</td><td>7.010</td><td>—</td></tr>
+                <tr><td>7</td><td>—</td><td>7.690</td><td>—</td></tr>
+                <tr><td>8</td><td>—</td><td>8.210</td><td>—</td></tr>
+                <tr><td>9</td><td>—</td><td>8.630</td><td>—</td></tr>
+                <tr><td>10</td><td>—</td><td>9.100</td><td>—</td></tr>
+                <tr><td>11</td><td>—</td><td>9.480</td><td>—</td></tr>
+                <tr><td>12</td><td>—</td><td>9.740</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="rail">
+        <div class="tile a"><div class="fig">−800</div><p>matrículas bajo el mismo día del proceso anterior</p></div>
+        <div class="tile b"><div class="fig">Día 4</div><p>de un proceso que dura doce</p></div>
+        <div class="tile c"><div class="fig">8 días</div><p>de margen para reaccionar, si el dato llega hoy</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROBLEMA ============ -->
+<section>
+  <div class="inner">
+    <div class="eyebrow">El punto de partida</div>
+    <h2 class="disp" style="margin-top:14px;">Tres preguntas que hoy no llegan a tiempo</h2>
+    <div class="g3">
+      <div class="box">
+        <div class="q">¿Cómo vamos hoy?</div>
+        <p>La respuesta existe, pero llega con días de retraso y a veces con tres cifras distintas en la misma reunión, según quién la calculó y con qué corte. No es un problema de esfuerzo: es que no hay una definición única publicada.</p>
+      </div>
+      <div class="box">
+        <div class="q">¿Es nuestro o es del mercado?</div>
+        <p>Una caída de 8% en una sede no significa lo mismo si el mercado regional cayó 11%. Hoy cada resultado se lee solo, sin punto de comparación, y eso deja a la Vicerrectoría explicando cifras sin el contexto que las respalda.</p>
+      </div>
+      <div class="box">
+        <div class="q">¿Y después qué pasó con ellos?</div>
+        <p>Nadie cierra el círculo entre la vía de ingreso, el origen del contacto y la retención de primer año. Es el dato que distingue una captación eficiente de una que solo adelantó una deserción.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUÉ ES ============ -->
+<section style="background:var(--surface-2);">
+  <div class="inner">
+    <div class="eyebrow">La propuesta</div>
+    <h2 class="disp" style="margin-top:14px;">Un panel del ciclo de admisión, solo pregrado</h2>
+    <p class="lead" style="margin-top:20px;">No es un tablero de marketing ni una evaluación de campañas. Es la vista operativa del ciclo: qué está entrando, dónde, por qué vía, contra qué meta y contra qué mercado. La versión 1 se alimenta de una carga periódica, no de una integración automática, y cubre <strong>exclusivamente pregrado</strong>, porque sus tres vías de ingreso no se comportan igual y mezclarlas con postgrado invalida el análisis.</p>
+    <div class="scope">
+      <span>Admisión regular · PAES / SUA</span>
+      <span>Admisión especial y directa</span>
+      <span>Continuidad de estudios · Advance</span>
+    </div>
+    <div class="vistas">
+      <div><b>Curva diaria</b><small>Matrícula acumulada contra el mismo día del año anterior, por sede y carrera.</small></div>
+      <div><b>Cumplimiento de meta</b><small>Contra vacantes ofertadas y tasa de llenado, no solo contra la meta.</small></div>
+      <div><b>Embudo por vía</b><small>Separado, con las etapas que faltaban: beneficio asignado y retracto.</small></div>
+      <div><b>Sedes y mercado</b><small>Cada resultado leído contra su región y su área, con datos públicos.</small></div>
+      <div><b>Facultades y carreras</b><small>Clasificación de desempeño y alertas tempranas por carrera.</small></div>
+      <div><b>Hallazgos y acciones</b><small>Registro con responsable y plazo. Evidencia lista para acreditación.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUÉ ENTREGA ============ -->
+<section>
+  <div class="inner">
+    <div class="eyebrow">Qué gana la Vicerrectoría</div>
+    <h2 class="disp" style="margin-top:14px;">Cinco cosas que hoy no existen</h2>
+    <div class="feat">
+      <div>
+        <dt>Definición</dt>
+        <b>Una sola cifra oficial</b>
+        <p>Una definición de matrícula nueva y de matrícula efectiva, con fuente, corte y fórmula declarados en pantalla. Se terminan las tres versiones del mismo número.</p>
+      </div>
+      <div>
+        <dt>Oportunidad</dt>
+        <b>Alerta temprana, no autopsia</b>
+        <p>Al día 4 del proceso, no el 30 de abril. Alertas por sede y carrera cuando la curva se separa del año anterior, con margen para mover recursos.</p>
+      </div>
+      <div>
+        <dt>Contexto</dt>
+        <b>El mercado como referencia</b>
+        <p>Cada resultado leído contra su región y su área con datos públicos del SIES. Sirve para defender resultados hacia arriba, no solo para explicarlos.</p>
+      </div>
+      <div>
+        <dt>Método</dt>
+        <b>El embudo correcto</b>
+        <p>Separado por vía de ingreso, porque en la vía regular la postulación y la selección no dependen de la universidad. Con las dos etapas que faltaban: asignación de beneficios y retracto.</p>
+      </div>
+      <div>
+        <dt>Cierre</dt>
+        <b>El círculo completo</b>
+        <p>Retención de primer año cruzada con vía de ingreso y origen del contacto. Ese dato está en el data lake y hoy nadie lo cruza con admisión.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MERCADO ============ -->
+<section style="background:var(--surface-2);">
+  <div class="inner">
+    <div class="eyebrow">Por qué el contexto cambia la conversación</div>
+    <h2 class="disp" style="margin-top:14px;">Un resultado no se lee solo</h2>
+    <p class="lead" style="margin-top:20px;">«Valdivia cayó 8%» es un reproche. «Valdivia cayó 8% en un mercado regional que cayó 11%, ganando participación» es una defensa. Es el mismo número con la capa que hoy falta, y se construye con datos públicos que no hay que pedirle a nadie.</p>
+
+    <div class="chart" style="margin-top:32px;">
+      <h4>Variación de matrícula nueva de pregrado 2026 vs 2025, por sede</h4>
+      <div class="legend">
+        <span><i style="background:var(--s1)"></i> USS</span>
+        <span><i style="background:var(--s2)"></i> Mercado regional comparable</span>
+      </div>
+      <div class="plot" id="p2">
+        <svg viewBox="0 0 720 262" role="img" aria-label="Variación de matrícula nueva por sede contra el mercado regional: Santiago USS más 2,1 por ciento contra mercado más 0,4; Concepción menos 3,5 contra menos 5,2; Valdivia menos 8,0 contra menos 11,0; Puerto Montt menos 1,2 contra menos 4,8.">
+          <g stroke="var(--grid)" stroke-width="1">
+            <line x1="231" y1="28" x2="231" y2="224"></line>
+            <line x1="398" y1="28" x2="398" y2="224"></line>
+          </g>
+          <line x1="566" y1="24" x2="566" y2="228" stroke="var(--line-2)" stroke-width="1"></line>
+          <g font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-3)" text-anchor="middle">
+            <text x="231" y="244">−10%</text>
+            <text x="398" y="244">−5%</text>
+            <text x="566" y="244">0</text>
+          </g>
+          <g font-family="Archivo, sans-serif" font-size="13" font-weight="500" fill="var(--ink)" text-anchor="end">
+            <text x="112" y="59">Santiago</text>
+            <text x="112" y="107">Concepción</text>
+            <text x="112" y="155">Valdivia</text>
+            <text x="112" y="203">Puerto Montt</text>
+          </g>
+          <g fill="var(--s1)">
+            <path d="M566 42 L633 42 Q636 42 636 45 L636 50 Q636 53 633 53 L566 53 Z"></path>
+            <path d="M566 90 L452 90 Q449 90 449 93 L449 98 Q449 101 452 101 L566 101 Z"></path>
+            <path d="M566 138 L301 138 Q298 138 298 141 L298 146 Q298 149 301 149 L566 149 Z"></path>
+            <path d="M566 186 L529 186 Q526 186 526 189 L526 194 Q526 197 529 197 L566 197 Z"></path>
+          </g>
+          <g fill="var(--s2)">
+            <path d="M566 55 L576 55 Q579 55 579 58 L579 63 Q579 66 576 66 L566 66 Z"></path>
+            <path d="M566 103 L395 103 Q392 103 392 106 L392 111 Q392 114 395 114 L566 114 Z"></path>
+            <path d="M566 151 L200 151 Q197 151 197 154 L197 159 Q197 162 200 162 L566 162 Z"></path>
+            <path d="M566 199 L408 199 Q405 199 405 202 L405 207 Q405 210 408 210 L566 210 Z"></path>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" font-variant-numeric="tabular-nums">
+            <text x="644" y="51" fill="var(--ink)">+2,1%</text>
+            <text x="441" y="99" fill="var(--ink)" text-anchor="end">−3,5%</text>
+            <text x="290" y="147" fill="var(--ink)" text-anchor="end">−8,0%</text>
+            <text x="518" y="195" fill="var(--ink)" text-anchor="end">−1,2%</text>
+            <text x="587" y="64" fill="var(--ink-3)">+0,4%</text>
+            <text x="384" y="112" fill="var(--ink-3)" text-anchor="end">−5,2%</text>
+            <text x="189" y="160" fill="var(--ink-3)" text-anchor="end">−11,0%</text>
+            <text x="397" y="208" fill="var(--ink-3)" text-anchor="end">−4,8%</text>
+          </g>
+          <g id="h2" fill="transparent"></g>
+        </svg>
+        <div class="tip" id="t2"></div>
+      </div>
+      <p class="cap">Datos ilustrativos. En operación, el mercado comparable se construye con la matrícula de primer año publicada por el SIES para la misma región y grupo de áreas.</p>
+      <details class="tv">
+        <summary>Ver tabla de datos</summary>
+        <div class="tvw">
+          <table>
+            <thead><tr><th>Sede</th><th>USS</th><th>Mercado</th><th>Brecha</th></tr></thead>
+            <tbody>
+              <tr><td>Santiago</td><td>+2,1%</td><td>+0,4%</td><td>+1,7 pts</td></tr>
+              <tr><td>Concepción</td><td>−3,5%</td><td>−5,2%</td><td>+1,7 pts</td></tr>
+              <tr><td>Valdivia</td><td>−8,0%</td><td>−11,0%</td><td>+3,0 pts</td></tr>
+              <tr><td>Puerto Montt</td><td>−1,2%</td><td>−4,8%</td><td>+3,6 pts</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONSTRUIDO / PEDIMOS ============ -->
+<section>
+  <div class="inner">
+    <div class="eyebrow">Punto de partida</div>
+    <h2 class="disp" style="margin-top:14px;">La mitad ya está construida</h2>
+    <p class="lead" style="margin-top:20px;">La Dirección ya opera un panel institucional sobre el data lake, con la conexión probada y en producción. Matrícula, tendencia, curva diaria, retención y contexto de mercado se pueden levantar sin pedirle nada a nadie. Lo que falta es exactamente lo que solo la Vicerrectoría tiene.</p>
+    <div class="split">
+      <div class="col have">
+        <h3 class="disp">Disponible hoy</h3>
+        <p>Sin dependencias. Sin presupuesto.</p>
+        <ul>
+          <li><i>✓</i><b>Matrícula nueva por sede, facultad y carrera</b><small>Data lake institucional</small></li>
+          <li><i>✓</i><b>Tendencia de cinco años, anotada</b><small>Data lake institucional</small></li>
+          <li><i>✓</i><b>Curva diaria de matrícula</b><small>Data lake institucional</small></li>
+          <li><i>✓</i><b>Retención de primer año</b><small>Data lake institucional</small></li>
+          <li><i>✓</i><b>Mercado por región y área</b><small>SIES · dato público</small></li>
+        </ul>
+      </div>
+      <div class="col need">
+        <h3 class="disp">Lo que pedimos</h3>
+        <p>Cuatro insumos. Nada más.</p>
+        <ul>
+          <li><i>→</i><b>Metas por sede, facultad y carrera</b><small>Vicerrectoría de Admisión</small></li>
+          <li><i>→</i><b>Vacantes, puntaje de corte y lista de espera</b><small>Admisión · Dirección Académica</small></li>
+          <li><i>→</i><b>Contactos del ciclo por carrera, sede, origen y fecha</b><small>CRM de Admisión</small></li>
+          <li><i>→</i><b>Inversión por canal, campaña y mes</b><small>Marketing</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GOBERNANZA ============ -->
+<section class="band">
+  <div class="inner">
+    <div class="eyebrow">Reglas del juego</div>
+    <h2 class="disp" style="margin-top:14px;color:var(--band-ink);">Quién es dueño de qué</h2>
+    <p class="lead" style="margin-top:20px;">Un panel de admisión construido por Calidad solo funciona si la gobernanza está clara desde el primer día. Estas son las condiciones que proponemos, y quedan por escrito antes de cargar el primer dato.</p>
+    <div class="g3">
+      <div class="box">
+        <div class="q">La Vicerrectoría es la dueña</div>
+        <p>Define qué se publica, a quién y con qué frecuencia. El panel no circula fuera de esta mesa sin su visto bueno.</p>
+      </div>
+      <div class="box">
+        <div class="q">Calidad custodia las definiciones</div>
+        <p>Fuente, corte y fórmula documentadas por indicador, visibles junto a la cifra. Ninguna métrica entra sin ficha metodológica.</p>
+      </div>
+      <div class="box">
+        <div class="q">Nadie se entera aquí de su propio número</div>
+        <p>Toda cifra sensible se valida con el área responsable antes de mostrarse en cualquier reunión.</p>
+      </div>
+    </div>
+    <div class="scope" style="margin-top:24px;">
+      <span>Sin ranking de canales en la v1</span>
+      <span>Sin RUT ni datos de contacto en pantalla</span>
+      <span>Sin presupuesto adicional</span>
+      <span>Sin integración automática comprometida</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALENDARIO ============ -->
+<section>
+  <div class="inner">
+    <div class="eyebrow">Plan</div>
+    <h2 class="disp" style="margin-top:14px;">El calendario manda</h2>
+    <p class="lead" style="margin-top:20px;">El ciclo 2027 ya está corriendo. Las fechas no las ponemos nosotros.</p>
+    <div class="tl">
+      <div class="tl-row">
+        <div class="tl-when">Septiembre</div>
+        <div class="tl-b"><b>Acuerdo de definiciones</b><p>Dos reuniones de 45 minutos con Admisión y Marketing. Ficha metodológica firmada.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-when">Octubre</div>
+        <div class="tl-b"><b>Cierre analítico del ciclo 2026</b><p>Primer informe completo, con el ciclo anterior cargado de forma retrospectiva. Sirve como validación del método.</p></div>
+      </div>
+      <div class="tl-row gate">
+        <div class="tl-when">Nov – Dic</div>
+        <div class="tl-b"><b>Instrumentación · punto de no retorno</b><p>Panel operativo antes de la PAES. Si no está listo aquí, el ciclo 2027 también se analiza en retrospectiva y hay que esperar a 2028.</p></div>
+      </div>
+      <div class="tl-row key">
+        <div class="tl-when">Enero 2027</div>
+        <div class="tl-b"><b>Operación en vivo</b><p>Curva diaria durante las dos semanas que deciden el año. Es la prueba de valor real del piloto.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-when">Abril 2027</div>
+        <div class="tl-b"><b>Cierre oficial</b><p>Corte al 30 de abril, informe de ciclo y matriz de hallazgos con responsables y plazos.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-when">Junio 2027</div>
+        <div class="tl-b"><b>El círculo cerrado</b><p>Retención de primer año cruzada con vía de ingreso y origen del contacto.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EL PEDIDO ============ -->
+<section class="band">
+  <div class="inner">
+    <div class="eyebrow">La decisión</div>
+    <h2 class="disp" style="margin-top:14px;color:var(--band-ink);">Lo que pedimos hoy</h2>
+    <p class="lead" style="margin-top:20px;">No pedimos una plataforma institucional ni un proyecto con presupuesto. Pedimos un piloto acotado, con una contraparte y una fecha.</p>
+    <div class="ask">
+      <div>
+        <dt>Cuatro insumos</dt>
+        <ol>
+          <li>Metas de matrícula 2026 y 2027 por sede, facultad y carrera.</li>
+          <li>Vacantes, puntaje de corte y lista de espera del ciclo 2026.</li>
+          <li>Extracción de contactos del ciclo 2026 por carrera, sede, origen y fecha.</li>
+          <li>Inversión comercial 2026 por canal, campaña y mes.</li>
+        </ol>
+        <p>Cada uno con responsable y fecha comprometida.</p>
+      </div>
+      <div>
+        <dt>Una decisión</dt>
+        <p><strong>Autorizar un piloto acotado</strong> —una sede, o la vía de continuidad de estudios— para el ciclo 2027, con la Vicerrectoría de Admisión como contraparte formal y dueña del tablero.</p>
+        <p>Acotarlo es deliberado: permite probar el método completo en un ciclo real sin comprometer a toda la institución en algo que todavía no se ha visto funcionar.</p>
+      </div>
+      <div>
+        <dt>Una fecha</dt>
+        <p><strong>Primera semana de noviembre</strong>: revisión conjunta del piloto, antes de la PAES.</p>
+        <p>Es el último punto en que todavía alcanza a servir para el ciclo 2027.</p>
+      </div>
+    </div>
+    <div class="closing">
+      <p><strong>Lo que está en juego no es un tablero.</strong> Es la diferencia entre entrar a enero sabiendo cómo vamos y entrar a abril explicando por qué pasó.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="inner fg">
+    <div>
+      <h5>Alcance</h5>
+      <p>Piloto acotado a <b>pregrado</b>, en sus tres vías de ingreso. No incluye postgrado, educación continua ni programas de formación técnica.</p>
+    </div>
+    <div>
+      <h5>Sobre las cifras</h5>
+      <p>Todos los datos de esta presentación son <b>ilustrativos</b> y existen únicamente para mostrar las vistas propuestas. No corresponden a cifras institucionales ni deben citarse como tales.</p>
+    </div>
+    <div>
+      <h5>Versión 1</h5>
+      <p>Carga periódica de datos, sin integración automática, sin autenticación institucional y sin modelo predictivo. Sin datos personales identificables en pantalla.</p>
+    </div>
+    <div>
+      <h5>Por confirmar</h5>
+      <p>Calendario definitivo del proceso de admisión 2027, vigencia de la Ley 21.719 sobre datos personales y criterios CNA aplicables a la evidencia de admisión y progresión.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var D=[{d:1,a:520,b:620},{d:2,a:1660,b:1980},{d:3,a:2960,b:3550},{d:4,a:4180,b:4980},
+         {d:5,b:6120},{d:6,b:7010},{d:7,b:7690},{d:8,b:8210},{d:9,b:8630},{d:10,b:9100},
+         {d:11,b:9480},{d:12,b:9740}];
+  var X=[56,106,157,207,257,308,358,409,459,509,560,610];
+  var YB=[226,196,162,130,105,86,71,59,50,40,31,26];
+  var YA=[229,203,175,148];
+  function fmt(n){ return n.toLocaleString('es-CL').replace('-','−'); }
+
+  function mount(sel,hitId,tipId,items,build,crossId){
+    var plot=document.querySelector(sel); if(!plot) return;
+    var g=plot.querySelector('#'+hitId), tip=document.getElementById(tipId);
+    if(!g||!tip) return;
+    var svg=g.ownerSVGElement, NS='http://www.w3.org/2000/svg';
+    var cross=crossId?plot.querySelector('#'+crossId):null;
+    function place(it){
+      tip.innerHTML=build(it);
+      tip.style.opacity='1';
+      var box=svg.getBoundingClientRect(), pb=plot.getBoundingClientRect(), vb=svg.viewBox.baseVal;
+      var sx=box.width/vb.width, sy=box.height/vb.height;
+      var left=(box.left-pb.left)+it.cx*sx;
+      tip.style.left=Math.max(70,Math.min(pb.width-70,left))+'px';
+      tip.style.top=((box.top-pb.top)+it.cy*sy-14)+'px';
+      if(cross){ cross.setAttribute('x1',it.cx); cross.setAttribute('x2',it.cx); cross.setAttribute('opacity','.55'); }
+    }
+    function hide(){ tip.style.opacity='0'; if(cross) cross.setAttribute('opacity','0'); }
+    items.forEach(function(it){
+      var r=document.createElementNS(NS,'rect');
+      r.setAttribute('x',it.x); r.setAttribute('y',it.y);
+      r.setAttribute('width',it.w); r.setAttribute('height',it.h);
+      r.setAttribute('tabindex','0'); r.setAttribute('aria-label',it.aria);
+      r.addEventListener('mouseenter',function(){place(it);});
+      r.addEventListener('focus',function(){place(it);});
+      r.addEventListener('mouseleave',hide);
+      r.addEventListener('blur',hide);
+      g.appendChild(r);
+    });
+    plot.addEventListener('mouseleave',hide);
+  }
+
+  mount('#p1','h1','t1', D.map(function(p,i){
+    return {x:X[i]-25,y:20,w:50,h:220,cx:X[i],cy:(i<YA.length?YA[i]:YB[i]),
+      d:p.d,a:p.a,b:p.b,
+      aria:'Día '+p.d+': 2026 '+fmt(p.b)+(p.a?', 2027 '+fmt(p.a)+', diferencia '+fmt(p.a-p.b):', 2027 sin dato')};
+  }), function(it){
+    var h='<div class="r"><span>Día '+it.d+'</span></div>';
+    if(it.a!==undefined) h+='<div class="r"><span style="color:#5B8FC9">2027</span><b>'+fmt(it.a)+'</b></div>';
+    h+='<div class="r"><span style="color:#B98C2A">2026</span><b>'+fmt(it.b)+'</b></div>';
+    if(it.a!==undefined) h+='<div class="r"><span style="color:#F0997A">dif.</span><b>'+fmt(it.a-it.b)+'</b></div>';
+    return h;
+  }, 'cross1');
+
+  var S=[{s:'Santiago',u:'+2,1%',m:'+0,4%',g:'+1,7 pts',y:34},
+         {s:'Concepción',u:'−3,5%',m:'−5,2%',g:'+1,7 pts',y:82},
+         {s:'Valdivia',u:'−8,0%',m:'−11,0%',g:'+3,0 pts',y:130},
+         {s:'Puerto Montt',u:'−1,2%',m:'−4,8%',g:'+3,6 pts',y:178}];
+  mount('#p2','h2','t2', S.map(function(p){
+    return {x:130,y:p.y,w:570,h:46,cx:400,cy:p.y+18,s:p.s,u:p.u,m:p.m,g:p.g,
+      aria:p.s+': USS '+p.u+', mercado '+p.m+', brecha '+p.g};
+  }), function(it){
+    return '<div class="r"><span>'+it.s+'</span></div>'+
+           '<div class="r"><span style="color:#5B8FC9">USS</span><b>'+it.u+'</b></div>'+
+           '<div class="r"><span style="color:#B98C2A">Mercado</span><b>'+it.m+'</b></div>'+
+           '<div class="r"><span style="color:#8496A3">brecha</span><b>'+it.g+'</b></div>';
+  });
+})();
+</script>

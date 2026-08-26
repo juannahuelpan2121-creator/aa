@@ -14,6 +14,7 @@ docs/
   medidas-dax.md                        catálogo de medidas, con código y criterio
   plan-interfaz.md                      retícula y plan de ensamblaje visual
   viabilidad-demo-efectividad-comercial.md   análisis del demo de admisión y matrícula
+  presentacion-admision-2027.html            landing de pitch para la Vicerrectoría de Admisión
 ```
 
 Se abre con **Power BI Desktop → Abrir → `Encuesta de Serivicio.pbip`**. El PBIP
