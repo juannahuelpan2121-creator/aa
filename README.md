@@ -13,6 +13,7 @@ Encuesta de Serivicio.Report/           reporte (PBIR)
 docs/
   medidas-dax.md                        catálogo de medidas, con código y criterio
   plan-interfaz.md                      retícula y plan de ensamblaje visual
+  contexto-sesion.md                    traspaso: decisiones, supuestos y pendientes
 ```
 
 Se abre con **Power BI Desktop → Abrir → `Encuesta de Serivicio.pbip`**. El PBIP
