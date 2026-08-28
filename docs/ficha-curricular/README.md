@@ -33,6 +33,35 @@ Tarjeta canónica: fondo blanco, `border:1px solid #D9DEE7`,
 `border-left:4px solid #C6B27F`, `border-radius:9px`,
 `box-shadow:0 3px 10px rgba(17,43,66,.06)`.
 
+## Dónde se aplica cada cambio
+
+Un PBIP son tres piezas y ninguno de los tres cambios vive en una sola:
+
+```
+Ficha Curricular/
+├── Ficha Curricular.pbip              apunta a las otras dos
+├── Ficha Curricular.SemanticModel/    modelo: tablas, medidas, relaciones (TMDL)
+└── Ficha Curricular.Report/           visuales: páginas, tema, marcadores (PBIR)
+```
+
+| Cambio | En `.SemanticModel` | En `.Report` |
+| --- | --- | --- |
+| 1 · Tarjeta | `tables/«_Medidas Ficha».tmdl` → `Ficha Académica HTML`, `Encabezado Ficha`, `_diag Ficha` | `pages/«ficha»/visuals/«tarjeta»/visual.json` → el HTML Content y la fusión de las dos tarjetas en una |
+| 2 · Malla + CAPP | `expressions.tmdl` (consultas M), `tables/malla_estado.tmdl` (tabla nueva), `relationships.tmdl` (`«alumno»` → `malla_estado`), medidas de avance | `visuals/«matriz»/visual.json` → proyecciones, formato condicional con `[Color Estado]`, subtotales, orden |
+| 3 · Rendimiento | `model.tmdl` (fecha/hora automática), `tables/*.tmdl` (columnas fuera, tipos, `isHidden`), `relationships.tmdl` (sacar bidireccional) | `page.json` (interacciones entre visuales), `visual.json` de matriz y tarjetas |
+
+El cambio 2 es el más repartido: `malla_estado` todavía no existe, así que hay
+que crearla en el modelo **y** reapuntar la matriz en el reporte.
+
+Al verificar que el proyecto viajó completo:
+
+- `.Report/definition.pbir` apunta al `.SemanticModel` por ruta relativa; si
+  falta una de las dos carpetas, el proyecto no abre.
+- `.Report/StaticResources/RegisteredResources/` trae el tema y el logo USS. De
+  ahí salen los colores institucionales.
+- `.pbi/` (`localSettings.json`, `cache.abf`) queda fuera por `.gitignore`, y
+  está bien: es estado local de la máquina.
+
 ## Convención de nombres en estos documentos
 
 El PBIP de Ficha Curricular no está en este repositorio, así que las
