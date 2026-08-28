@@ -38,3 +38,12 @@ Las respuestas 0, 6 y 7 quedan excluidas.
 `segmento_alumno` (Nuevos / Antiguos) se deduce del texto de `nombre_encuesta`,
 el único discriminador disponible en el modelo actual. Ver el cierre de
 `docs/plan-interfaz.md`.
+
+## Ficha Curricular
+
+`docs/ficha-curricular/` contiene el diseño de las mejoras pedidas para la hoja
+**Ficha** del panel Ficha Curricular: corrección de la tarjeta «Ficha
+Académica», construcción de aprobadas/reprobadas desde la malla rellenada con
+CAPP, y optimización de carga. El PBIP de ese panel no vive en este
+repositorio; los documentos usan marcadores `«tabla»` para los nombres del
+modelo.
