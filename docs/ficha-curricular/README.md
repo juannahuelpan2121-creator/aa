@@ -9,6 +9,10 @@ Tres cambios, en este orden de dependencia:
 | 2 | [`02-malla-capp.md`](02-malla-capp.md) | Aprobadas y reprobadas se arman desde la **malla** del estudiante y se rellenan con **CAPP** (usadas → aprobadas) y **CAPP no usadas** (→ reprobadas). |
 | 3 | [`03-rendimiento.md`](03-rendimiento.md) | Tarjetas y tablas tardan en cargar. |
 
+Para **ejecutar** el trabajo hay un documento aparte: [`INSTRUCCIONES-CLAUDE-CODE.md`](INSTRUCCIONES-CLAUDE-CODE.md),
+la lista de actividades lista para entregar a una sesión de Claude Code con
+acceso a la carpeta del proyecto.
+
 El orden importa: el cambio 2 mueve la resolución malla × CAPP desde DAX hacia
 Power Query, y esa misma decisión es la mitad del cambio 3.
 
